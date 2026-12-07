@@ -1,0 +1,5 @@
+rapidocr==3.10.0
+onnxruntime==1.32.0
+opencv-python-headless==4.13.0.92
+numpy==2.2.6
+pillow-heif==1.8.1

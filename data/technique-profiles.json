@@ -1,0 +1,990 @@
+{
+  "version": 1,
+  "note": "Trace's technique library. Cues are what a student can see on a work (look) or read on its label (context). Each technique scores cues from -2 (contradicts) to 2 (strong fit) and links one public source that opened when imported. Edit, then run `npm run db:techniques`.",
+  "cues": [
+    {
+      "id": "raised_paint",
+      "kind": "look",
+      "label": "Thick, raised paint",
+      "zh": "厚涂|颜料很厚|堆起|凸起|厚厚的颜料",
+      "en": "thick paint|raised paint|impasto|ridges of paint|paint stands up|textured paint"
+    },
+    {
+      "id": "visible_strokes",
+      "kind": "look",
+      "label": "Visible brushstrokes",
+      "zh": "笔触|刷痕|笔痕",
+      "en": "visible brush ?(strokes|marks)|brushwork|brush ?marks|brushstrokes"
+    },
+    {
+      "id": "smooth_surface",
+      "kind": "look",
+      "label": "Smooth surface, no visible strokes",
+      "zh": "光滑|看不到笔触|很平滑|没有笔触",
+      "en": "smooth surface|no visible brush|glassy|enamel-like"
+    },
+    {
+      "id": "luminous_depth",
+      "kind": "look",
+      "label": "Glowing, see-through color",
+      "zh": "透明|发光|通透|透出光|宝石般",
+      "en": "luminous|glow(s|ing)?|translucent|jewel-like|depth of colou?r"
+    },
+    {
+      "id": "soft_edges",
+      "kind": "look",
+      "label": "Soft, smoky edges",
+      "zh": "模糊|边缘柔和|朦胧|烟雾般|过渡很柔",
+      "en": "soft edges|blurr(ed|y)|hazy|smoky|soft transitions?"
+    },
+    {
+      "id": "strong_contrast",
+      "kind": "look",
+      "label": "Dramatic light against dark",
+      "zh": "明暗对比|强烈的光|很暗的背景|聚光",
+      "en": "dramatic light|strong contrast|dark background|spotlit|light and shadow"
+    },
+    {
+      "id": "broken_veil",
+      "kind": "look",
+      "label": "A thin, broken veil of paint",
+      "zh": "干擦|薄薄一层|蒙了一层",
+      "en": "dry ?brush|scumbl|veil of|broken layer"
+    },
+    {
+      "id": "underlayer_shows",
+      "kind": "look",
+      "label": "An underlayer showing through",
+      "zh": "底色透出|下面的颜色|底稿|底层",
+      "en": "underlayer|under-?painting|ground (shows|showing)|colou?r underneath"
+    },
+    {
+      "id": "wet_blending",
+      "kind": "look",
+      "label": "Colors blended wet on the surface",
+      "zh": "湿画|颜色在画面上混|一次画完|湿接湿",
+      "en": "wet[- ]on[- ]wet|wet into wet|blended on the canvas|one sitting|single session"
+    },
+    {
+      "id": "dots",
+      "kind": "look",
+      "label": "Separate dots of color",
+      "zh": "圆点|点点|点彩|小点",
+      "en": "dots|dotted|stippl|dabs of (pure )?colou?r"
+    },
+    {
+      "id": "distant_fade",
+      "kind": "look",
+      "label": "Distance turns paler or bluer",
+      "zh": "远处.{0,6}(淡|蓝|模糊|灰)|远山|远景",
+      "en": "distant (hills|mountains|background)|bluer in the distance|haze in the distance|recede"
+    },
+    {
+      "id": "pasted_pieces",
+      "kind": "look",
+      "label": "Pieces pasted onto the surface",
+      "zh": "拼贴|贴上去|纸片|剪下来",
+      "en": "pasted|collage|cut[- ]paper|glued (on|paper)"
+    },
+    {
+      "id": "rubbed_texture",
+      "kind": "look",
+      "label": "Texture taken by rubbing",
+      "zh": "拓印|拓出来|摩擦出.{0,4}纹理",
+      "en": "rubbing|rubbed texture|frottage"
+    },
+    {
+      "id": "scratched_lines",
+      "kind": "look",
+      "label": "Lines scratched through a top layer",
+      "zh": "刮出|划痕|刮掉|刻划",
+      "en": "scratch(ed)?|scraped|incised|sgraffito"
+    },
+    {
+      "id": "drips_pours",
+      "kind": "look",
+      "label": "Drips, pours or splatters",
+      "zh": "滴|泼|流淌|甩出",
+      "en": "drips?|dripped|poured|splatter|flung paint"
+    },
+    {
+      "id": "color_blooms",
+      "kind": "look",
+      "label": "Watery blooms and soft wet edges",
+      "zh": "水痕|晕开|渗开|水渍|水彩晕染",
+      "en": "blooms?|wet edges?|bleeding colou?r|watercolou?r wash|backruns?"
+    },
+    {
+      "id": "gold_surface",
+      "kind": "look",
+      "label": "Gold leaf or a gilded surface",
+      "zh": "金箔|贴金|金色反光|金底",
+      "en": "gold leaf|gilded|gilding|gold ground"
+    },
+    {
+      "id": "wood_grain_print",
+      "kind": "look",
+      "label": "Bold carved print with wood grain",
+      "zh": "木纹|刻刀痕|粗犷的黑白|木刻",
+      "en": "wood ?grain|gouge marks|bold black and white|woodcut look"
+    },
+    {
+      "id": "fine_etched_lines",
+      "kind": "look",
+      "label": "Fine lines and hatching, plate mark",
+      "zh": "细密的线|排线|交叉线|压痕边框|版痕",
+      "en": "fine lines|cross-?hatch|plate mark|hatching|etched lines"
+    },
+    {
+      "id": "flat_color_layers",
+      "kind": "look",
+      "label": "Flat color layers, slight misregistration",
+      "zh": "平涂|色块很平|套色|错位|叠印",
+      "en": "flat (areas of )?colou?r|misregist|overprint|layered flat colou?r"
+    },
+    {
+      "id": "crayon_texture",
+      "kind": "look",
+      "label": "Grainy, crayon-like marks",
+      "zh": "蜡笔质感|颗粒感|粉笔感|石版质感",
+      "en": "grainy|crayon-?like|chalky|lithographic texture"
+    },
+    {
+      "id": "halftone_dots",
+      "kind": "look",
+      "label": "Printed dot pattern up close",
+      "zh": "网点|印刷网点|放大看是点",
+      "en": "halftone|printed dots|dot pattern|rosette pattern"
+    },
+    {
+      "id": "pressed_letters",
+      "kind": "look",
+      "label": "Letters pressed into the paper",
+      "zh": "压痕|凹进去|压进纸",
+      "en": "debossed|letterpress|pressed into the paper|bite into the paper"
+    },
+    {
+      "id": "layer_lines",
+      "kind": "look",
+      "label": "Fine stacked layer lines",
+      "zh": "层纹|一层一层的纹路|打印纹",
+      "en": "layer lines|stepped layers|3d[- ]printed"
+    },
+    {
+      "id": "tool_marks",
+      "kind": "look",
+      "label": "Chisel or carving marks",
+      "zh": "凿痕|刻痕|刀痕",
+      "en": "chisel marks|tool marks|carved"
+    },
+    {
+      "id": "finger_marks",
+      "kind": "look",
+      "label": "Finger or thumb marks in the material",
+      "zh": "指痕|指纹|捏出来|手捏",
+      "en": "finger ?marks|fingerprints|thumb marks|pinched"
+    },
+    {
+      "id": "cast_seams",
+      "kind": "look",
+      "label": "Mould seams from casting",
+      "zh": "合模线|铸造痕|铸件",
+      "en": "seam lines?|casting seams?|mou?ld lines?"
+    },
+    {
+      "id": "glaze_crackle",
+      "kind": "look",
+      "label": "A web of fine cracks in the glaze",
+      "zh": "开片|裂纹釉|冰裂",
+      "en": "crackle|crazing|crazed glaze"
+    },
+    {
+      "id": "throwing_rings",
+      "kind": "look",
+      "label": "Spiral rings from a potter's wheel",
+      "zh": "拉坯|轮纹|转盘痕",
+      "en": "throwing (lines|rings)|wheel marks|wheel[- ]thrown"
+    },
+    {
+      "id": "unique_print",
+      "kind": "look",
+      "label": "A print that exists only once",
+      "zh": "只有一张|独版|单版",
+      "en": "one[- ]of[- ]a[- ]kind print|unique impression|monotype|monoprint"
+    },
+    {
+      "id": "medium_oil",
+      "kind": "context",
+      "label": "Oil paint",
+      "zh": "油画|布面油彩|油彩",
+      "en": "oil on|oil paint|oils?"
+    },
+    {
+      "id": "medium_watercolor",
+      "kind": "context",
+      "label": "Watercolor or gouache",
+      "zh": "水彩|水粉",
+      "en": "watercolou?r|gouache"
+    },
+    {
+      "id": "medium_print",
+      "kind": "context",
+      "label": "A print",
+      "zh": "版画|丝网|木刻|铜版|石版",
+      "en": "printmaking|etching|engraving|lithograph|woodcut|linocut|screen ?print|intaglio|edition of"
+    },
+    {
+      "id": "medium_ceramic",
+      "kind": "context",
+      "label": "Ceramic",
+      "zh": "陶|瓷|釉",
+      "en": "ceramic|porcelain|stoneware|earthenware|pottery"
+    },
+    {
+      "id": "medium_metal",
+      "kind": "context",
+      "label": "Metal or bronze",
+      "zh": "青铜|铜像|铸铜|金属",
+      "en": "bronze|cast metal|brass"
+    },
+    {
+      "id": "medium_paper_design",
+      "kind": "context",
+      "label": "Printed design (poster, book)",
+      "zh": "海报|书籍|排版|印刷物",
+      "en": "poster|book|typography|printed matter|zine"
+    }
+  ],
+  "techniques": [
+    {
+      "id": "impasto",
+      "name": "Impasto",
+      "domain": "painting",
+      "aka": [
+        "厚涂"
+      ],
+      "looksLike": "Paint laid on thick enough to stand up from the surface, keeping the shape of each brush or knife stroke.",
+      "process": "Thick, stiff paint applied with a loaded brush or palette knife, often in the final layers.",
+      "capabilities": {
+        "raised_paint": 2,
+        "visible_strokes": 2,
+        "medium_oil": 1,
+        "smooth_surface": -2,
+        "luminous_depth": -1
+      },
+      "test": "Look along the surface from the side (raking light). Impasto casts tiny shadows and catches light on its ridges.",
+      "tryIt": "Load a brush with stiff paint and make five strokes in one direction, then five with a knife. Compare the ridges.",
+      "knowledgeIds": [
+        "painting-impasto"
+      ],
+      "source": {
+        "title": "Impasto",
+        "organization": "National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/impasto"
+      }
+    },
+    {
+      "id": "glazing",
+      "name": "Glazing",
+      "domain": "painting",
+      "aka": [
+        "罩染"
+      ],
+      "looksLike": "Deep, glowing color built from thin transparent layers over a lighter, dry layer.",
+      "process": "Transparent paint thinned with medium, brushed over a dry underlayer, often many times.",
+      "capabilities": {
+        "luminous_depth": 2,
+        "smooth_surface": 1,
+        "underlayer_shows": 1,
+        "medium_oil": 1,
+        "raised_paint": -1,
+        "wet_blending": -1
+      },
+      "test": "Look into the darkest colors. If they seem to glow from below rather than sit on top, glazing is likely.",
+      "tryIt": "Paint a light gray square, let it dry, then add three thin transparent layers of one color, letting each dry.",
+      "knowledgeIds": [
+        "painting-glazing"
+      ],
+      "source": {
+        "title": "Glaze",
+        "organization": "National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/glaze"
+      }
+    },
+    {
+      "id": "scumbling",
+      "name": "Scumbling",
+      "domain": "painting",
+      "aka": [
+        "擦染",
+        "干擦"
+      ],
+      "looksLike": "A thin, broken, often lighter veil dragged over a darker dry layer, so the layer below shows through in places.",
+      "process": "Opaque paint applied thinly with a dry brush or rag over a dry darker layer.",
+      "capabilities": {
+        "broken_veil": 2,
+        "underlayer_shows": 1,
+        "visible_strokes": 1,
+        "medium_oil": 1,
+        "smooth_surface": -1
+      },
+      "test": "Look at hazy, lighter passages (sky, mist). If darker paint flickers through a broken veil, it is scumbled.",
+      "tryIt": "On a dry dark square, drag a nearly dry brush of white across it lightly. Repeat with less pressure.",
+      "knowledgeIds": [
+        "painting-scumbling"
+      ],
+      "source": {
+        "title": "Glaze (and scumble)",
+        "organization": "National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/glaze"
+      }
+    },
+    {
+      "id": "sfumato",
+      "name": "Sfumato",
+      "domain": "painting",
+      "aka": [
+        "晕涂",
+        "烟雾法"
+      ],
+      "looksLike": "Forms melt into each other with no hard outline, like seen through smoke.",
+      "process": "Very gradual tonal transitions built with thin layers and soft blending.",
+      "capabilities": {
+        "soft_edges": 2,
+        "smooth_surface": 2,
+        "medium_oil": 1,
+        "visible_strokes": -1,
+        "raised_paint": -2
+      },
+      "test": "Follow an edge, such as a jaw or eye corner. If you cannot find where one form ends, it is sfumato.",
+      "tryIt": "Shade a sphere from light to dark with no line at the edge, only tone.",
+      "knowledgeIds": [
+        "painting-sfumato"
+      ],
+      "source": {
+        "title": "Sfumato",
+        "organization": "National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/sfumato"
+      }
+    },
+    {
+      "id": "chiaroscuro",
+      "name": "Chiaroscuro",
+      "domain": "painting",
+      "aka": [
+        "明暗法"
+      ],
+      "looksLike": "Strong light falling on forms against deep shadow, giving them weight and volume.",
+      "process": "A controlled light source and a wide value range, often over a dark ground.",
+      "capabilities": {
+        "strong_contrast": 2,
+        "soft_edges": 1,
+        "medium_oil": 1
+      },
+      "test": "Squint. If the picture becomes a few strong light shapes in darkness, chiaroscuro is doing the work.",
+      "tryIt": "Light an object from one side in a dark room and make a three-value study: dark, middle, light.",
+      "knowledgeIds": [
+        "painting-chiaroscuro"
+      ],
+      "source": {
+        "title": "Chiaroscuro",
+        "organization": "National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/chiaroscuro"
+      }
+    },
+    {
+      "id": "pointillism",
+      "name": "Pointillism",
+      "domain": "painting",
+      "aka": [
+        "点彩"
+      ],
+      "looksLike": "Small separate dots or dabs of pure color that blend in the eye from a distance.",
+      "process": "Unmixed color applied in small marks side by side rather than blended on the palette.",
+      "capabilities": {
+        "dots": 2,
+        "visible_strokes": 1,
+        "smooth_surface": -2,
+        "wet_blending": -2
+      },
+      "test": "Step close, then back. Separate dots close up that merge into one color from afar point to pointillism.",
+      "tryIt": "Make a green patch using only blue and yellow dots, then view it from two meters.",
+      "knowledgeIds": [
+        "painting-pointillism"
+      ],
+      "source": {
+        "title": "Pointillist",
+        "organization": "National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/pointillist"
+      }
+    },
+    {
+      "id": "aerial_perspective",
+      "name": "Atmospheric perspective",
+      "domain": "painting",
+      "aka": [
+        "空气透视"
+      ],
+      "looksLike": "Distant things become paler, bluer and less detailed, which makes space recede.",
+      "process": "Lighter values, cooler color and softer edges for distant planes.",
+      "capabilities": {
+        "distant_fade": 2,
+        "soft_edges": 1
+      },
+      "test": "Compare a near and a far object. If the far one is paler, bluer and softer, it is atmospheric perspective.",
+      "tryIt": "Paint three layered hills, each paler and bluer than the one in front.",
+      "knowledgeIds": [
+        "painting-aerial-perspective"
+      ],
+      "source": {
+        "title": "Aerial perspective",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Aerial_perspective"
+      }
+    },
+    {
+      "id": "underpainting",
+      "name": "Underpainting",
+      "domain": "painting",
+      "aka": [
+        "底画",
+        "底稿"
+      ],
+      "looksLike": "An early monochrome or colored layer that sets out the drawing and values, sometimes still visible.",
+      "process": "A first layer in one or two colors, left to dry before color is added on top.",
+      "capabilities": {
+        "underlayer_shows": 2,
+        "luminous_depth": 1,
+        "medium_oil": 1
+      },
+      "test": "Look at thin areas and edges. A different color peeking through, such as brown or green, suggests an underpainting.",
+      "tryIt": "Block in a still life in burnt umber only, let it dry, then paint color over half of it.",
+      "knowledgeIds": [
+        "painting-underpainting"
+      ],
+      "source": {
+        "title": "Underpainting",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Underpainting"
+      }
+    },
+    {
+      "id": "alla_prima",
+      "name": "Alla prima (wet-on-wet)",
+      "domain": "painting",
+      "aka": [
+        "直接画法",
+        "湿画法"
+      ],
+      "looksLike": "Fresh, direct strokes where colors mix on the canvas while still wet.",
+      "process": "Painted in one session without waiting for layers to dry.",
+      "capabilities": {
+        "wet_blending": 2,
+        "visible_strokes": 2,
+        "medium_oil": 1,
+        "luminous_depth": -1
+      },
+      "test": "Look where two colors meet. If they are dragged into each other with soft, mixed edges, it was painted wet.",
+      "tryIt": "Paint a small sky in 20 minutes without letting anything dry.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Alla prima",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Alla_prima"
+      }
+    },
+    {
+      "id": "sgraffito",
+      "name": "Sgraffito",
+      "domain": "painting",
+      "aka": [
+        "刮画"
+      ],
+      "looksLike": "Lines scratched through a top layer to reveal a different color underneath.",
+      "process": "A tool scratches into wet paint, plaster or slip to expose the layer below.",
+      "capabilities": {
+        "scratched_lines": 2,
+        "underlayer_shows": 1,
+        "medium_ceramic": 1
+      },
+      "test": "Check whether lines are recessed and show the color below, rather than painted on top.",
+      "tryIt": "Paint black over dry yellow, then scratch a drawing through it with the back of a brush.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Sgraffito",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sgraffito"
+      }
+    },
+    {
+      "id": "drip_painting",
+      "name": "Drip and pour painting",
+      "domain": "painting",
+      "aka": [
+        "滴画",
+        "泼洒"
+      ],
+      "looksLike": "Paint dripped, poured or flung, forming trails and pools rather than brushstrokes.",
+      "process": "Fluid paint dropped or poured onto a surface, often laid flat.",
+      "capabilities": {
+        "drips_pours": 2,
+        "visible_strokes": -1,
+        "smooth_surface": -1
+      },
+      "test": "Look for round pools and long continuous trails with no start or end of a brushstroke.",
+      "tryIt": "Lay paper flat and pour thinned paint from a cup while moving your arm in loops.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Drip painting",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Drip_painting"
+      }
+    },
+    {
+      "id": "collage",
+      "name": "Collage",
+      "domain": "painting",
+      "aka": [
+        "拼贴"
+      ],
+      "looksLike": "Paper, photos or other material cut and glued onto the surface.",
+      "process": "Found or prepared pieces arranged and adhered, sometimes painted over.",
+      "capabilities": {
+        "pasted_pieces": 2
+      },
+      "test": "Look for cut edges, slight lifting or different paper textures catching the light.",
+      "tryIt": "Make a portrait from magazine fragments chosen only by color.",
+      "knowledgeIds": [
+        "painting-collage"
+      ],
+      "source": {
+        "title": "Collage",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Collage"
+      }
+    },
+    {
+      "id": "frottage",
+      "name": "Frottage",
+      "domain": "painting",
+      "aka": [
+        "拓印",
+        "摩擦拓画"
+      ],
+      "looksLike": "Texture of wood, leaves or fabric transferred by rubbing.",
+      "process": "Paper laid over a textured surface and rubbed with graphite or crayon.",
+      "capabilities": {
+        "rubbed_texture": 2,
+        "crayon_texture": 1
+      },
+      "test": "Look for repeating natural textures with soft, even pressure and no drawn outline.",
+      "tryIt": "Collect five textures with pencil rubbings and build a landscape from them.",
+      "knowledgeIds": [
+        "painting-frottage"
+      ],
+      "source": {
+        "title": "Frottage",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Frottage_(art)"
+      }
+    },
+    {
+      "id": "watercolor_wash",
+      "name": "Watercolor washes",
+      "domain": "painting",
+      "aka": [
+        "水彩晕染"
+      ],
+      "looksLike": "Transparent washes with soft blooms and hard wet edges where water pooled and dried.",
+      "process": "Pigment in water flowed onto paper, often wet-in-wet, with the paper showing through.",
+      "capabilities": {
+        "color_blooms": 2,
+        "medium_watercolor": 2,
+        "luminous_depth": 1,
+        "raised_paint": -2,
+        "medium_oil": -2
+      },
+      "test": "Look for cauliflower-like blooms and darker rims where a wash dried. Oil paint does not do this.",
+      "tryIt": "Wet half a sheet, drop in two colors, and let them mix without touching.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Watercolour",
+        "organization": "Tate",
+        "url": "https://www.tate.org.uk/art/art-terms/w/watercolour"
+      }
+    },
+    {
+      "id": "gilding",
+      "name": "Gilding",
+      "domain": "painting",
+      "aka": [
+        "贴金",
+        "金箔"
+      ],
+      "looksLike": "Thin gold leaf applied to a surface, shining and changing as you move.",
+      "process": "Gold leaf laid on an adhesive or bole layer, sometimes burnished or tooled.",
+      "capabilities": {
+        "gold_surface": 2
+      },
+      "test": "Move your head. Real gold leaf flashes bright and dark with angle; gold paint stays flat.",
+      "tryIt": "Lay imitation leaf on a sized shape and burnish half of it.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Gilding",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gilding"
+      }
+    },
+    {
+      "id": "woodcut",
+      "name": "Woodcut",
+      "domain": "printmaking",
+      "aka": [
+        "木刻",
+        "木版画"
+      ],
+      "looksLike": "Bold printed shapes with carved edges, sometimes showing wood grain.",
+      "process": "Areas cut away from a wood block; the raised surface is inked and printed.",
+      "capabilities": {
+        "wood_grain_print": 2,
+        "medium_print": 2,
+        "flat_color_layers": 1,
+        "fine_etched_lines": -1,
+        "medium_oil": -2
+      },
+      "test": "Look for wood grain in solid areas and slightly jagged gouge edges.",
+      "tryIt": "Carve a 10 cm block with only three tones: paper, black and a textured middle.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Woodcut",
+        "organization": "Tate",
+        "url": "https://www.tate.org.uk/art/art-terms/w/woodcut"
+      }
+    },
+    {
+      "id": "etching",
+      "name": "Etching",
+      "domain": "printmaking",
+      "aka": [
+        "蚀刻",
+        "铜版画"
+      ],
+      "looksLike": "Fine lines and hatching, slightly raised ink, and a pressed plate mark around the image.",
+      "process": "Lines drawn through a ground on a metal plate, bitten by acid, inked and printed under pressure.",
+      "capabilities": {
+        "fine_etched_lines": 2,
+        "medium_print": 2,
+        "wood_grain_print": -1,
+        "medium_oil": -2
+      },
+      "test": "Look for a rectangular dent (plate mark) around the image and lines that feel slightly raised.",
+      "tryIt": "Build a value scale with hatching and cross-hatching only.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Etching",
+        "organization": "Tate",
+        "url": "https://www.tate.org.uk/art/art-terms/e/etching"
+      }
+    },
+    {
+      "id": "lithography",
+      "name": "Lithography",
+      "domain": "printmaking",
+      "aka": [
+        "石版画"
+      ],
+      "looksLike": "Drawn, grainy crayon marks and washes printed flat, with no carved or bitten lines.",
+      "process": "Drawing with greasy crayon or ink on stone or plate; ink sticks only to the drawn areas.",
+      "capabilities": {
+        "crayon_texture": 2,
+        "medium_print": 2,
+        "flat_color_layers": 1,
+        "medium_oil": -2
+      },
+      "test": "Look for crayon grain and soft washes that sit flat on the paper, with no plate mark.",
+      "tryIt": "Draw on rough paper with a grease pencil and compare it with a graphite drawing.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Lithography",
+        "organization": "Tate",
+        "url": "https://www.tate.org.uk/art/art-terms/l/lithography"
+      }
+    },
+    {
+      "id": "screenprint",
+      "name": "Screenprinting",
+      "domain": "printmaking",
+      "aka": [
+        "丝网印刷",
+        "丝网版画"
+      ],
+      "looksLike": "Flat, opaque color layers stacked on each other, often with slight misregistration.",
+      "process": "Ink pushed through a stencil on a mesh screen, one color per screen.",
+      "capabilities": {
+        "flat_color_layers": 2,
+        "medium_print": 2,
+        "halftone_dots": 1,
+        "medium_paper_design": 1,
+        "medium_oil": -2
+      },
+      "test": "Look where colors meet. Thin gaps or overlaps between flat colors point to separate screens.",
+      "tryIt": "Design a poster in three flat colors and plan which layer prints first.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Screen printing",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Screen_printing"
+      }
+    },
+    {
+      "id": "monotype",
+      "name": "Monotype",
+      "domain": "printmaking",
+      "aka": [
+        "独幅版画",
+        "单版画"
+      ],
+      "looksLike": "A painterly print that exists only once, with soft, pressed brush and wipe marks.",
+      "process": "Ink or paint on a smooth plate, transferred to paper once under pressure.",
+      "capabilities": {
+        "unique_print": 2,
+        "medium_print": 1,
+        "visible_strokes": 1,
+        "medium_oil": -2
+      },
+      "test": "Check whether the label says unique or 1/1, and look for flattened, pressed brushstrokes.",
+      "tryIt": "Paint on a sheet of plastic, press paper on it with a spoon, and compare the print with the plate.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Monotype",
+        "organization": "Tate",
+        "url": "https://www.tate.org.uk/art/art-terms/m/monotype"
+      }
+    },
+    {
+      "id": "risograph",
+      "name": "Risograph",
+      "domain": "graphic_design",
+      "aka": [
+        "孔版印刷",
+        "Riso"
+      ],
+      "looksLike": "Bright spot colors with a grainy texture, slight misregistration and visible dot patterns.",
+      "process": "A stencil-based duplicator printing one spot color per drum.",
+      "capabilities": {
+        "flat_color_layers": 1,
+        "crayon_texture": 1,
+        "halftone_dots": 1,
+        "medium_paper_design": 1,
+        "medium_print": 1,
+        "medium_oil": -2
+      },
+      "test": "Look for unusually bright inks (fluorescent pink, teal) with grainy texture and colors that don't quite line up.",
+      "tryIt": "Split an illustration into two spot colors and see how they mix where they overlap.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Risograph",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Risograph"
+      }
+    },
+    {
+      "id": "halftone",
+      "name": "Halftone (offset printing)",
+      "domain": "graphic_design",
+      "aka": [
+        "网点",
+        "胶印"
+      ],
+      "looksLike": "Images made of tiny dots in a regular grid, often in a rosette pattern of four colors.",
+      "process": "Continuous tone converted to dots of varying size, printed in CMYK.",
+      "capabilities": {
+        "halftone_dots": 2,
+        "medium_paper_design": 1,
+        "medium_print": 1,
+        "flat_color_layers": -1,
+        "medium_oil": -2
+      },
+      "test": "Use your phone camera zoom on a photo area. A regular dot grid means halftone printing.",
+      "tryIt": "Recreate a photo with only black dots of three sizes.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Halftone",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Halftone"
+      }
+    },
+    {
+      "id": "letterpress",
+      "name": "Letterpress",
+      "domain": "graphic_design",
+      "aka": [
+        "活版印刷",
+        "凸版印刷"
+      ],
+      "looksLike": "Type and images pressed into thick paper, leaving a slight dent and an ink edge.",
+      "process": "Raised type or plates inked and pressed into paper.",
+      "capabilities": {
+        "pressed_letters": 2,
+        "medium_paper_design": 1,
+        "medium_print": 1,
+        "medium_oil": -2
+      },
+      "test": "Tilt the sheet in the light. A dent around each letter means it was pressed.",
+      "tryIt": "Compare the same word printed digitally and stamped into card.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Letterpress printing",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Letterpress_printing"
+      }
+    },
+    {
+      "id": "carving",
+      "name": "Carving",
+      "domain": "sculpture",
+      "aka": [
+        "雕刻"
+      ],
+      "looksLike": "Form found by removing material, with chisel or rasp marks and no added joins.",
+      "process": "Stone or wood cut away with chisels, rasps and abrasives.",
+      "capabilities": {
+        "tool_marks": 2,
+        "finger_marks": -2,
+        "cast_seams": -1
+      },
+      "test": "Look for parallel chisel or claw marks, especially in less polished areas.",
+      "tryIt": "Carve a simple form from soap and note where you had to stop.",
+      "knowledgeIds": [
+        "sculpture-carving"
+      ],
+      "source": {
+        "title": "Sculpture techniques background",
+        "organization": "Getty Education",
+        "url": "https://www.getty.edu/education/for_teachers/curricula/sculpture/background2.html"
+      }
+    },
+    {
+      "id": "modelling",
+      "name": "Modelling",
+      "domain": "sculpture",
+      "aka": [
+        "塑造",
+        "泥塑"
+      ],
+      "looksLike": "Form built up from soft material, keeping finger or tool impressions.",
+      "process": "Clay or wax added and shaped, then fired, cast or left as is.",
+      "capabilities": {
+        "finger_marks": 2,
+        "tool_marks": 1,
+        "medium_ceramic": 1
+      },
+      "test": "Look for thumb presses, smoothing marks and added lumps.",
+      "tryIt": "Model a head in 15 minutes only by adding clay, never cutting.",
+      "knowledgeIds": [
+        "sculpture-modelling"
+      ],
+      "source": {
+        "title": "Sculpture techniques background",
+        "organization": "Getty Education",
+        "url": "https://www.getty.edu/education/for_teachers/curricula/sculpture/background2.html"
+      }
+    },
+    {
+      "id": "lost_wax",
+      "name": "Lost-wax casting",
+      "domain": "sculpture",
+      "aka": [
+        "失蜡铸造"
+      ],
+      "looksLike": "Metal sculpture with modelled detail, sometimes with seam or sprue marks and a patina.",
+      "process": "A wax model invested in a mould, melted out and replaced by molten metal.",
+      "capabilities": {
+        "medium_metal": 2,
+        "cast_seams": 1,
+        "finger_marks": 1,
+        "tool_marks": -1
+      },
+      "test": "Look for soft, modelled detail in hard metal and small chased-off spots where sprues were removed.",
+      "tryIt": "Compare a cast bronze and a carved stone of the same subject: where does each show its making?",
+      "knowledgeIds": [
+        "sculpture-lost-wax"
+      ],
+      "source": {
+        "title": "Sculpture techniques",
+        "organization": "Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/sculpture-techniques"
+      }
+    },
+    {
+      "id": "fdm_print",
+      "name": "Filament 3D printing (FDM)",
+      "domain": "craft",
+      "aka": [
+        "熔融沉积3D打印"
+      ],
+      "looksLike": "Fine horizontal layer lines and stepped curves on plastic objects.",
+      "process": "Melted filament laid down layer by layer by a moving nozzle.",
+      "capabilities": {
+        "layer_lines": 2,
+        "tool_marks": -1
+      },
+      "test": "Run a fingernail across the surface. Regular ridges at one spacing mean layered printing.",
+      "tryIt": "Print the same shape standing up and lying down and compare the layer lines.",
+      "knowledgeIds": [
+        "product-fdm"
+      ],
+      "source": {
+        "title": "When to choose SLA vs FDM",
+        "organization": "Formlabs",
+        "url": "https://formlabs.com/blog/when-to-choose-sla-vs-fdm/"
+      }
+    },
+    {
+      "id": "crackle_glaze",
+      "name": "Crackle glaze",
+      "domain": "craft",
+      "aka": [
+        "开片",
+        "冰裂釉"
+      ],
+      "looksLike": "A network of fine cracks in a glossy glaze, often darkened to stand out.",
+      "process": "A glaze that shrinks more than the clay body as it cools, cracking in a web.",
+      "capabilities": {
+        "glaze_crackle": 2,
+        "medium_ceramic": 2
+      },
+      "test": "Look closely at the glaze: a fine web of lines under a smooth surface means crackle.",
+      "tryIt": "Sketch the crack pattern on a small area and compare its density across the pot.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Crackle glaze",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Crackle_glaze"
+      }
+    },
+    {
+      "id": "wheel_throwing",
+      "name": "Wheel throwing",
+      "domain": "craft",
+      "aka": [
+        "拉坯"
+      ],
+      "looksLike": "Round, symmetrical vessels with faint spiral rings from the potter's fingers.",
+      "process": "Clay centred and pulled up on a spinning wheel.",
+      "capabilities": {
+        "throwing_rings": 2,
+        "medium_ceramic": 2,
+        "finger_marks": 1
+      },
+      "test": "Look inside the vessel for spiral throwing rings; a mould-made pot is smooth or has seams.",
+      "tryIt": "Draw the same bowl from above and from the side, marking where the rings would run.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Throwing (pottery)",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Throwing_(pottery)"
+      }
+    }
+  ]
+}

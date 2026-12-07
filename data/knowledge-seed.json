@@ -1,0 +1,2132 @@
+[
+  {
+    "id": "painting-impasto",
+    "title": "Impasto and raised brush marks",
+    "domain": "painting",
+    "topics": [
+      "impasto",
+      "brushwork",
+      "surface texture"
+    ],
+    "aliases": [
+      "厚涂",
+      "笔触",
+      "堆积颜料",
+      "palette knife",
+      "brushstroke",
+      "brush strokes",
+      "brushwork",
+      "笔触分析",
+      "light",
+      "shadow",
+      "光影分析"
+    ],
+    "summary": "Impasto builds paint into physical relief, making brush or knife marks and changing how the surface catches light.",
+    "principles": [
+      "Impasto is physical paint buildup, not simply a bright or high-contrast area.",
+      "Brush and palette-knife marks can remain as ridges in the surface.",
+      "Light falling across that relief changes its reflected highlights and small shadows.",
+      "Compare surface evidence with the surrounding painted image before naming a tool or expressive intention."
+    ],
+    "lookFor": [
+      "Look for ridges and small shadows under changing viewing angles.",
+      "Separate depicted highlights from light reflected by raised paint."
+    ],
+    "cannotConclude": [
+      "A photograph cannot establish the binder or exact tool."
+    ],
+    "exercise": "1. Apply one thin and one raised stroke. 2. View both under frontal and side light. 3. Sketch how the physical relief changes the light pattern.",
+    "source": {
+      "title": "Impasto — glossary",
+      "url": "https://www.nationalgallery.org.uk/paintings/glossary/impasto",
+      "organization": "National Gallery, London"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "painting-glazing",
+    "title": "Transparent glazing",
+    "domain": "painting",
+    "topics": [
+      "glazing",
+      "paint layers",
+      "transparency"
+    ],
+    "aliases": [
+      "罩染",
+      "透明色层",
+      "glaze"
+    ],
+    "summary": "A glaze is a transparent or translucent paint film that modifies a color beneath without completely hiding it.",
+    "principles": [
+      "A transparent or translucent upper film modifies a lower color without hiding it completely.",
+      "Its thickness changes the tonal result.",
+      "A thin lighter layer over a darker passage may instead be described as a scumble."
+    ],
+    "lookFor": [
+      "Check translucent coverage against an established underlying form.",
+      "Compare thin and thicker passages rather than treating depth of color as proof."
+    ],
+    "cannotConclude": [
+      "Color depth alone does not prove glazing or its pigment."
+    ],
+    "exercise": "1. Prepare a dry light-and-dark swatch. 2. Add one transparent pass. 3. Compare a thicker pass while recording which lower shapes remain visible.",
+    "source": {
+      "title": "Glaze — glossary",
+      "url": "https://www.nationalgallery.org.uk/paintings/glossary/glaze",
+      "organization": "National Gallery, London"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "painting-scumbling",
+    "title": "Scumbling over a darker layer",
+    "domain": "painting",
+    "topics": [
+      "scumbling",
+      "broken color",
+      "opacity"
+    ],
+    "aliases": [
+      "擦染",
+      "干擦",
+      "薄涂",
+      "scumble",
+      "brushstroke",
+      "brush strokes",
+      "brushwork",
+      "笔触分析"
+    ],
+    "summary": "Scumbling places a light, thin, relatively opaque layer over a darker passage so the lower color remains partly visible.",
+    "principles": [
+      "Distinguish partial coverage from transparency."
+    ],
+    "lookFor": [
+      "Broken lighter strokes with darker gaps."
+    ],
+    "cannotConclude": [
+      "A reproduced image cannot confirm drying stages."
+    ],
+    "exercise": "Drag a small amount of light paint across a dry dark study.",
+    "source": {
+      "title": "Glaze — glossary",
+      "url": "https://www.nationalgallery.org.uk/paintings/glossary/glaze",
+      "organization": "National Gallery, London"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "painting-sfumato",
+    "title": "Sfumato and soft transitions",
+    "domain": "painting",
+    "topics": [
+      "sfumato",
+      "soft edges",
+      "tonal transitions"
+    ],
+    "aliases": [
+      "晕涂",
+      "柔边",
+      "模糊轮廓",
+      "light",
+      "shadow",
+      "光影分析"
+    ],
+    "summary": "Sfumato describes gradual tonal transitions and softened contours rather than an outlining edge.",
+    "principles": [
+      "Study the transition width, not only how dark a region is."
+    ],
+    "lookFor": [
+      "Contours merging gently into surrounding tones."
+    ],
+    "cannotConclude": [
+      "Blur from a camera is not evidence of sfumato."
+    ],
+    "exercise": "Make two small tonal forms: one outlined, one with gradual edges.",
+    "source": {
+      "title": "Sfumato — glossary",
+      "url": "https://www.nationalgallery.org.uk/paintings/glossary/sfumato",
+      "organization": "National Gallery, London"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "painting-chiaroscuro",
+    "title": "Chiaroscuro and modeled volume",
+    "domain": "painting",
+    "topics": [
+      "chiaroscuro",
+      "light and shade",
+      "value"
+    ],
+    "aliases": [
+      "明暗法",
+      "光影",
+      "明暗塑造",
+      "体积",
+      "light",
+      "shadow",
+      "光影分析"
+    ],
+    "summary": "Chiaroscuro uses differences between light and dark to suggest volume and can also organize dramatic emphasis.",
+    "principles": [
+      "Light–dark differences can model the apparent volume of a depicted form.",
+      "Large tonal masses can also organize dramatic emphasis.",
+      "Describe painted light relationships separately from the light illuminating the gallery.",
+      "A possible emotional effect is interpretation, not proof of the painter’s intention."
+    ],
+    "lookFor": [
+      "Trace the transition from a lit form into its shadow.",
+      "Compare a form’s modeled volume with the composition’s overall dark/light grouping."
+    ],
+    "cannotConclude": [
+      "A bright patch does not establish the artist’s light source or intent."
+    ],
+    "exercise": "1. Reduce a passage to three value groups. 2. Copy the form with flatter values. 3. Compare volume and emphasis without inventing an unseen light source.",
+    "source": {
+      "title": "Chiaroscuro — glossary",
+      "url": "https://www.nationalgallery.org.uk/paintings/glossary/chiaroscuro",
+      "organization": "National Gallery, London"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "painting-underpainting",
+    "title": "Underpainting as an early structure",
+    "domain": "painting",
+    "topics": [
+      "underpainting",
+      "value planning",
+      "paint layers"
+    ],
+    "aliases": [
+      "底画",
+      "底层绘画",
+      "明暗稿"
+    ],
+    "summary": "Underpainting is an initial paint layer that begins to establish shapes and values on a prepared ground.",
+    "principles": [
+      "Separate the support, preparation and initial paint layer."
+    ],
+    "lookFor": [
+      "Exposed initial color at edges or documented technical images."
+    ],
+    "cannotConclude": [
+      "The complete layer order cannot be reconstructed from a normal photo."
+    ],
+    "exercise": "Plan a monochrome study before adding a separate color pass.",
+    "source": {
+      "title": "Technical glossary",
+      "url": "https://www.nga.gov/research/publications/technical-glossary",
+      "organization": "National Gallery of Art"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "painting-ground",
+    "title": "Ground and colored preparation",
+    "domain": "painting",
+    "topics": [
+      "ground",
+      "imprimatura",
+      "support preparation"
+    ],
+    "aliases": [
+      "底料",
+      "有色底",
+      "画布底色",
+      "imprimatura"
+    ],
+    "summary": "A ground prepares the support to receive paint; an imprimatura is a colored priming layer that establishes an initial tonality.",
+    "principles": [
+      "Preparation is distinct from the final depicted background."
+    ],
+    "lookFor": [
+      "Visible preparation at margins or in technical documentation."
+    ],
+    "cannotConclude": [
+      "An exposed brown region is not automatically a brown ground."
+    ],
+    "exercise": "Compare the same thin color on light and toned prepared surfaces.",
+    "source": {
+      "title": "Technical glossary",
+      "url": "https://www.nga.gov/research/publications/technical-glossary",
+      "organization": "National Gallery of Art"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "painting-pointillism",
+    "title": "Pointillism and separated color marks",
+    "domain": "painting",
+    "topics": [
+      "pointillism",
+      "divisionism",
+      "optical color"
+    ],
+    "aliases": [
+      "点彩",
+      "分色笔触",
+      "颜色并置",
+      "brushstroke",
+      "brush strokes",
+      "brushwork",
+      "笔触分析"
+    ],
+    "summary": "Pointillist painting separates small color touches so their relationships become different when viewed from farther away.",
+    "principles": [
+      "Observe mark scale and spacing at several viewing distances."
+    ],
+    "lookFor": [
+      "Repeated discrete touches rather than a smooth blended field."
+    ],
+    "cannotConclude": [
+      "Dots in a print or compressed image do not prove pointillism."
+    ],
+    "exercise": "Make adjacent color dots, then compare close and distant views.",
+    "source": {
+      "title": "Pointillist — glossary",
+      "url": "https://www.nationalgallery.org.uk/paintings/glossary/pointillist",
+      "organization": "National Gallery, London"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "painting-aerial-perspective",
+    "title": "Atmospheric perspective",
+    "domain": "painting",
+    "topics": [
+      "atmospheric perspective",
+      "depth",
+      "soft distance"
+    ],
+    "aliases": [
+      "空气透视",
+      "远景",
+      "空间层次",
+      "aerial perspective"
+    ],
+    "summary": "Atmospheric perspective suggests distance through lighter tones and less distinct forms in the background.",
+    "principles": [
+      "Compare foreground and background edge definition."
+    ],
+    "lookFor": [
+      "Distant forms becoming paler and less sharply outlined."
+    ],
+    "cannotConclude": [
+      "Haze in the photograph may come from the camera or glazing."
+    ],
+    "exercise": "Paint the same silhouette at three depths using tone and edge changes.",
+    "source": {
+      "title": "The Inquiring Eye: European Renaissance Art, glossary",
+      "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/european-renaissance-art-tp2.pdf",
+      "organization": "National Gallery of Art"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "painting-oil-layering",
+    "title": "Layering rules for oil studies",
+    "domain": "painting",
+    "topics": [
+      "oil painting",
+      "fat over lean",
+      "drying"
+    ],
+    "aliases": [
+      "油画",
+      "肥盖瘦",
+      "厚盖薄",
+      "慢干快干"
+    ],
+    "summary": "Oil-paint layering considers relative flexibility, paint thickness and drying behavior so later layers do not undermine earlier ones.",
+    "principles": [
+      "Use material-specific guidance rather than judging oil content by color."
+    ],
+    "lookFor": [
+      "A documented sequence of thin and thicker applications."
+    ],
+    "cannotConclude": [
+      "A surface photo cannot reveal oil-to-pigment ratios or drying intervals."
+    ],
+    "exercise": "Document materials and drying intervals in a small layered study.",
+    "source": {
+      "title": "What are the three oil painting rules?",
+      "url": "https://www.winsornewton.com/blogs/guides/three-oil-painting-rules",
+      "organization": "Winsor & Newton"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "painting-collage",
+    "title": "Collage and attached fragments",
+    "domain": "painting",
+    "topics": [
+      "collage",
+      "mixed media",
+      "composition"
+    ],
+    "aliases": [
+      "拼贴",
+      "纸片",
+      "综合材料"
+    ],
+    "summary": "Collage arranges and fixes fragments of paper or other materials onto a support.",
+    "principles": [
+      "Distinguish an actual attached edge from a painted imitation."
+    ],
+    "lookFor": [
+      "Overlaps, cut edges and changes in surface material."
+    ],
+    "cannotConclude": [
+      "A flat photograph cannot establish every adhesive or material."
+    ],
+    "exercise": "Build one small composition by changing only fragment size and overlap.",
+    "source": {
+      "title": "Collage — art terms",
+      "url": "https://www.moma.org/collection/terms/collage",
+      "organization": "Museum of Modern Art"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "painting-frottage",
+    "title": "Frottage and transferred texture",
+    "domain": "painting",
+    "topics": [
+      "frottage",
+      "rubbing",
+      "surface texture"
+    ],
+    "aliases": [
+      "拓印",
+      "摩擦拓画",
+      "纹理转印"
+    ],
+    "summary": "Frottage transfers a raised surface pattern by rubbing drawing material across paper laid over it.",
+    "principles": [
+      "The receiving paper records contact with raised features."
+    ],
+    "lookFor": [
+      "Texture resembling repeated underlying relief."
+    ],
+    "cannotConclude": [
+      "A texture-like drawing alone cannot prove the rubbing process."
+    ],
+    "exercise": "Rub two safe textured surfaces, then compare their mark structures.",
+    "source": {
+      "title": "Frottage — art terms",
+      "url": "https://www.moma.org/collection/terms/frottage",
+      "organization": "Museum of Modern Art"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-arduino-analog",
+    "title": "Arduino analog sensor input",
+    "domain": "interaction_design",
+    "topics": [
+      "Arduino",
+      "analogRead",
+      "sensor input"
+    ],
+    "aliases": [
+      "模拟输入",
+      "电位器",
+      "传感器读数",
+      "模拟传感器",
+      "sensor",
+      "传感器",
+      "Arduino"
+    ],
+    "summary": "analogRead() converts an analog input into a numeric sample; Serial.println() can expose those readings for inspection.",
+    "principles": [
+      "Trace the path: sensor voltage → analogRead(A0) → numeric sample → Serial.println() → inspection.",
+      "The example uses a potentiometer wiper as the signal; its outer terminals establish the supply and ground range.",
+      "Serial.begin(9600) and the receiving monitor must use the same baud rate.",
+      "Use the actual board’s input voltage and ADC specifications; counts are not automatically physical units."
+    ],
+    "lookFor": [
+      "Confirm the sensor, board and input pin in a circuit or technical source.",
+      "Inspect changing readings before mapping them to an effect."
+    ],
+    "cannotConclude": [
+      "A projection photograph cannot identify an Arduino board or sensor."
+    ],
+    "exercise": "1. Rebuild the documented potentiometer circuit. 2. Print raw readings and record both endpoints. 3. Change the input slowly and check that the displayed values follow it.",
+    "source": {
+      "title": "AnalogReadSerial official example",
+      "url": "https://github.com/arduino/arduino-examples/blob/main/examples/01.Basics/AnalogReadSerial/AnalogReadSerial.ino",
+      "organization": "Arduino"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-button-edge",
+    "title": "Button states and event detection",
+    "domain": "interaction_design",
+    "topics": [
+      "Arduino",
+      "button",
+      "state change"
+    ],
+    "aliases": [
+      "按钮",
+      "按键",
+      "边沿检测",
+      "触发事件",
+      "sensor",
+      "传感器",
+      "Arduino"
+    ],
+    "summary": "An event can be triggered by a change in button state rather than continuously while the button is held.",
+    "principles": [
+      "Compare the current digital reading with the previous reading."
+    ],
+    "lookFor": [
+      "One response per press instead of repeated output while held."
+    ],
+    "cannotConclude": [
+      "One visible event does not identify the hidden switch circuit."
+    ],
+    "exercise": "Run the StateChangeDetection example and compare press counting with held-state behavior.",
+    "source": {
+      "title": "StateChangeDetection official example",
+      "url": "https://github.com/arduino/arduino-examples/blob/main/examples/02.Digital/StateChangeDetection/StateChangeDetection.ino",
+      "organization": "Arduino"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-debounce",
+    "title": "Debouncing a mechanical switch",
+    "domain": "interaction_design",
+    "topics": [
+      "Arduino",
+      "debounce",
+      "switch noise"
+    ],
+    "aliases": [
+      "消抖",
+      "按键抖动",
+      "debouncing",
+      "sensor",
+      "传感器",
+      "Arduino"
+    ],
+    "summary": "Mechanical contact changes can produce several rapid readings; debouncing accepts a stable state before treating it as an event.",
+    "principles": [
+      "Read digitalRead() into a raw state and compare it with the previous sample.",
+      "Restart a millis()-based timer whenever the raw state changes.",
+      "Accept the new state only after it remains unchanged for the debounce interval.",
+      "Trigger on the accepted transition, not on every loop iteration while held."
+    ],
+    "lookFor": [
+      "Compare one physical press with the number of accepted events.",
+      "Check whether false events occur on pressing or releasing."
+    ],
+    "cannotConclude": [
+      "Repeated output may also be a software mapping issue."
+    ],
+    "exercise": "1. Log raw and accepted states. 2. Press once, hold, then release. 3. Adjust only the debounce interval and compare false events with responsiveness.",
+    "source": {
+      "title": "Debounce official example",
+      "url": "https://github.com/arduino/arduino-examples/blob/main/examples/02.Digital/Debounce/Debounce.ino",
+      "organization": "Arduino"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-pir",
+    "title": "PIR motion sensing",
+    "domain": "interaction_design",
+    "topics": [
+      "PIR",
+      "motion sensor",
+      "infrared"
+    ],
+    "aliases": [
+      "人体红外",
+      "被动红外",
+      "运动检测",
+      "PIR传感器",
+      "sensor",
+      "传感器",
+      "Arduino"
+    ],
+    "summary": "A passive infrared sensor detects changes in infrared radiation across its sensing elements as a warm body moves through its field.",
+    "principles": [
+      "The sensing element compares infrared radiation across two regions.",
+      "A warm body crossing the sensing regions creates a changing differential signal.",
+      "Its motion response is different from a continuous position, distance or skeleton measurement.",
+      "Module optics and the path through its sensing area affect the observed response."
+    ],
+    "lookFor": [
+      "Look for a documented PIR module, not just any white dome.",
+      "Compare crossing the field with remaining still in it."
+    ],
+    "cannotConclude": [
+      "A still visitor’s position or exact body pose cannot be obtained from this principle alone."
+    ],
+    "exercise": "1. Mark an entry path. 2. Compare sideways movement, approach and standing still. 3. Record triggers separately from guesses about position.",
+    "source": {
+      "title": "PIR motion sensor: how PIRs work",
+      "url": "https://learn.adafruit.com/pir-passive-infrared-proximity-motion-sensor/how-pirs-work",
+      "organization": "Adafruit"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-ultrasonic",
+    "title": "Ultrasonic distance sensing",
+    "domain": "interaction_design",
+    "topics": [
+      "Arduino",
+      "ultrasonic",
+      "distance sensor"
+    ],
+    "aliases": [
+      "超声波",
+      "测距",
+      "PING",
+      "距离传感器",
+      "sensor",
+      "传感器",
+      "Arduino",
+      "proximity",
+      "接近感应"
+    ],
+    "summary": "Ultrasonic ranging measures an echo’s round-trip time and converts it into distance using an assumed sound speed.",
+    "principles": [
+      "The official Ping example triggers a pulse, then uses pulseIn() to time the returning echo.",
+      "Distance is based on sound travel time; the round trip requires dividing the traveled distance by two.",
+      "That example changes one PING signal pin between output and input.",
+      "A separate-trigger/echo module needs its own documented circuit and timing; do not copy the one-pin wiring."
+    ],
+    "lookFor": [
+      "Check the exact sensor model and its interface before wiring.",
+      "Compare measurements with independently marked distances."
+    ],
+    "cannotConclude": [
+      "A distance response does not uniquely identify an ultrasonic sensor."
+    ],
+    "exercise": "1. Identify compatible hardware. 2. Run its documented pulse-and-echo circuit. 3. Log echo duration and calculated distance at three known positions, including a failed or missing return.",
+    "source": {
+      "title": "Ping official example",
+      "url": "https://github.com/arduino/arduino-examples/blob/main/examples/06.Sensors/Ping/Ping.ino",
+      "organization": "Arduino"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-pressure-fsr",
+    "title": "Force-sensitive resistor input",
+    "domain": "interaction_design",
+    "topics": [
+      "FSR",
+      "pressure",
+      "resistive sensor"
+    ],
+    "aliases": [
+      "压力传感器",
+      "压敏电阻",
+      "触压",
+      "踩踏",
+      "sensor",
+      "传感器",
+      "Arduino"
+    ],
+    "summary": "An FSR changes resistance under force; a resistor divider converts that variation into a voltage an analog input can sample.",
+    "principles": [
+      "Use the FSR with a fixed resistor as a voltage divider; sample their junction.",
+      "In the documented arrangement, pressure reduces FSR resistance and raises the sampled voltage.",
+      "The fixed resistor changes the response range; keep it in the calibration record.",
+      "Supply voltage and conversion behavior affect readings, so raw counts are not a portable force scale."
+    ],
+    "lookFor": [
+      "Confirm a resistive pressure sensor and the divider connection.",
+      "Compare rest, repeated gentle pressure and stronger pressure."
+    ],
+    "cannotConclude": [
+      "A raw reading is not automatically a calibrated force measurement."
+    ],
+    "exercise": "1. Assemble the documented divider at a compatible supply. 2. Log repeated presses. 3. Compare repeatability before choosing a threshold or claiming force units.",
+    "source": {
+      "title": "Force Sensitive Resistor: using an FSR",
+      "url": "https://learn.adafruit.com/force-sensitive-resistor-fsr/using-an-fsr",
+      "organization": "Adafruit"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-photocell",
+    "title": "Photocell light input",
+    "domain": "interaction_design",
+    "topics": [
+      "photocell",
+      "LDR",
+      "light sensor"
+    ],
+    "aliases": [
+      "光敏电阻",
+      "光照传感器",
+      "遮挡感应",
+      "sensor",
+      "传感器",
+      "Arduino"
+    ],
+    "summary": "A photocell’s resistance changes with light; a voltage divider makes the change readable by a microcontroller analog input.",
+    "principles": [
+      "A fixed resistor and photocell form a voltage divider; read the junction with an analog input.",
+      "In the shown arrangement, lower photocell resistance increases the sampled voltage.",
+      "The resistor selection changes which light range produces useful voltage changes.",
+      "Raw voltage reflects this circuit; it is not automatically a calibrated lux measurement."
+    ],
+    "lookFor": [
+      "Find a documented LDR and resistor arrangement.",
+      "Compare changing illumination with a hand merely blocking the sensor."
+    ],
+    "cannotConclude": [
+      "A reading is not a lux value without suitable calibration."
+    ],
+    "exercise": "1. Build the specified divider. 2. Record readings in dim, normal and bright conditions. 3. Test shading versus illumination changes before mapping readings to output.",
+    "source": {
+      "title": "Photocells: using a photocell",
+      "url": "https://learn.adafruit.com/photocells/using-a-photocell",
+      "organization": "Adafruit"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-capacitive-touch",
+    "title": "Capacitive touch with MPR121",
+    "domain": "interaction_design",
+    "topics": [
+      "MPR121",
+      "capacitive touch",
+      "I2C"
+    ],
+    "aliases": [
+      "电容触摸",
+      "铜箔触摸",
+      "触摸传感器",
+      "sensor",
+      "传感器",
+      "Arduino"
+    ],
+    "summary": "The MPR121 measures capacitive touch channels and communicates their states over I2C; conductive pads can become touch interfaces.",
+    "principles": [
+      "Initialize the I2C device with cap.begin(address) and check whether it is found.",
+      "cap.touched() returns a bit field; the lower twelve bits identify touched channels.",
+      "filteredData(channel) and baselineData(channel) help inspect touch decisions; their values are counts, not capacitance units.",
+      "The baseline adapts to ambient conditions, so initialization conditions and touch/release thresholds matter."
+    ],
+    "lookFor": [
+      "Confirm the actual breakout and compatible power/logic levels.",
+      "Check one channel’s baseline, filtered reading and touch bit together."
+    ],
+    "cannotConclude": [
+      "Touch interaction alone does not establish this chip or its thresholds."
+    ],
+    "exercise": "1. Run MPR121test with the documented breakout wiring. 2. Touch one electrode and inspect its bit. 3. Compare baseline and filtered data before changing sensitivity.",
+    "source": {
+      "title": "MPR121 Gator breakout: Arduino",
+      "url": "https://learn.adafruit.com/adafruit-mpr121-gator/arduino",
+      "organization": "Adafruit"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-accelerometer",
+    "title": "Accelerometer input",
+    "domain": "interaction_design",
+    "topics": [
+      "accelerometer",
+      "Arduino",
+      "motion input"
+    ],
+    "aliases": [
+      "加速度计",
+      "倾斜",
+      "运动传感器",
+      "ADXL",
+      "sensor",
+      "传感器",
+      "Arduino"
+    ],
+    "summary": "An accelerometer produces axis-related acceleration readings that can be transmitted to a computer and mapped to an output.",
+    "principles": [
+      "Keep the module’s axis orientation explicit."
+    ],
+    "lookFor": [
+      "Documented accelerometer readings changing when an object is tilted or moved."
+    ],
+    "cannotConclude": [
+      "A single still image cannot establish orientation tracking or sensor fusion."
+    ],
+    "exercise": "Record three axes while slowly changing orientation before mapping one axis to a visual variable.",
+    "source": {
+      "title": "ADXL3xx official example",
+      "url": "https://github.com/arduino/arduino-examples/blob/main/examples/06.Sensors/ADXL3xx/ADXL3xx.ino",
+      "organization": "Arduino"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-piezo-knock",
+    "title": "Piezo knock input",
+    "domain": "interaction_design",
+    "topics": [
+      "piezo",
+      "knock",
+      "Arduino"
+    ],
+    "aliases": [
+      "敲击传感器",
+      "压电",
+      "振动触发",
+      "sensor",
+      "传感器",
+      "Arduino"
+    ],
+    "summary": "A piezo element can generate a signal from vibration, allowing a threshold to turn an impact into a trigger.",
+    "principles": [
+      "Use the resistor and input-protection arrangement of the documented circuit."
+    ],
+    "lookFor": [
+      "A named piezo element attached to a tapped surface."
+    ],
+    "cannotConclude": [
+      "An audible knock response does not identify its pickup method."
+    ],
+    "exercise": "Run the official Knock circuit and compare background vibration with deliberate taps.",
+    "source": {
+      "title": "Knock official example",
+      "url": "https://github.com/arduino/arduino-examples/blob/main/examples/06.Sensors/Knock/Knock.ino",
+      "organization": "Arduino"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-calibration",
+    "title": "Calibrating a sensor range",
+    "domain": "interaction_design",
+    "topics": [
+      "Arduino",
+      "calibration",
+      "normalization"
+    ],
+    "aliases": [
+      "校准",
+      "标定",
+      "输入范围",
+      "归一化",
+      "sensor",
+      "传感器",
+      "Arduino"
+    ],
+    "summary": "Calibration records a useful input minimum and maximum before mapping that measured interval to an output range.",
+    "principles": [
+      "The example records minimum and maximum input during an initial calibration interval.",
+      "Present the intended extremes during that interval; otherwise the observed range is incomplete.",
+      "constrain() limits later readings to the calibrated bounds before map() converts them to an output interval.",
+      "The input range and output range are separate decisions; inspect both before driving an effect."
+    ],
+    "lookFor": [
+      "Look for the actual min/max values and calibration conditions.",
+      "Test readings just inside and outside the selected range."
+    ],
+    "cannotConclude": [
+      "A pleasing response curve does not prove a particular calibration routine."
+    ],
+    "exercise": "1. Print raw extrema during calibration. 2. Repeat with a deliberately narrow input range. 3. Compare clamped output at both endpoints and beyond them.",
+    "source": {
+      "title": "Calibration official example",
+      "url": "https://github.com/arduino/arduino-examples/blob/main/examples/03.Analog/Calibration/Calibration.ino",
+      "organization": "Arduino"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-smoothing",
+    "title": "Smoothing noisy sensor readings",
+    "domain": "interaction_design",
+    "topics": [
+      "Arduino",
+      "smoothing",
+      "running average"
+    ],
+    "aliases": [
+      "平滑",
+      "滤波",
+      "传感器噪声",
+      "移动平均",
+      "sensor",
+      "传感器",
+      "Arduino"
+    ],
+    "summary": "A running average combines recent samples to make an erratic analog signal less jumpy.",
+    "principles": [
+      "Store recent readings in a fixed-size array and maintain their sum.",
+      "For each new sample, replace the oldest value and compute sum divided by sample count.",
+      "A larger window produces stronger averaging; compare behavior during a change as well as at rest.",
+      "Averaging addresses variation, not an incorrect circuit or an uncalibrated physical measurement."
+    ],
+    "lookFor": [
+      "Compare the raw signal with the averaged signal on the same scale.",
+      "Record the sample interval and window length."
+    ],
+    "cannotConclude": [
+      "Smooth motion in an artwork does not identify a particular filter."
+    ],
+    "exercise": "1. Log raw and averaged readings together. 2. Hold the input still, then change it abruptly. 3. Repeat with two window lengths and compare noise and response.",
+    "source": {
+      "title": "Smoothing Readings From an Analog Input",
+      "url": "https://docs.arduino.cc/built-in-examples/analog/Smoothing/",
+      "organization": "Arduino"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-nonblocking",
+    "title": "Responsive timing without delay()",
+    "domain": "interaction_design",
+    "topics": [
+      "Arduino",
+      "millis",
+      "nonblocking timing"
+    ],
+    "aliases": [
+      "非阻塞",
+      "延时",
+      "响应延迟",
+      "millis"
+    ],
+    "summary": "Checking elapsed time with millis() lets a sketch schedule events while its loop continues checking other input.",
+    "principles": [
+      "Avoid replacing all interaction with one long blocking wait."
+    ],
+    "lookFor": [
+      "Independent timed outputs continuing during input handling."
+    ],
+    "cannotConclude": [
+      "Visible latency cannot be measured reliably from one photo."
+    ],
+    "exercise": "Compare a blinking output with and without delay() while monitoring a button.",
+    "source": {
+      "title": "BlinkWithoutDelay official example",
+      "url": "https://github.com/arduino/arduino-examples/blob/main/examples/02.Digital/BlinkWithoutDelay/BlinkWithoutDelay.ino",
+      "organization": "Arduino"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-serial-touchdesigner",
+    "title": "Arduino-to-TouchDesigner serial data",
+    "domain": "interaction_design",
+    "topics": [
+      "Arduino",
+      "TouchDesigner",
+      "serial",
+      "baud"
+    ],
+    "aliases": [
+      "串口",
+      "Serial DAT",
+      "传感器数据传输"
+    ],
+    "summary": "TouchDesigner’s Serial DAT receives serial messages; the device port, baud rate and message format must agree with the sender.",
+    "principles": [
+      "Select the actual serial port and match its baud rate and serial settings to the sender.",
+      "Choose whether data is interpreted per byte, per line or per message.",
+      "Per Line mode appends a row for a null- or newline-delimited message.",
+      "Parse and map a received value only after checking its message boundaries and contents."
+    ],
+    "lookFor": [
+      "Check both the sender’s formatting and Serial DAT settings.",
+      "Distinguish missing bytes from received but incorrectly parsed data."
+    ],
+    "cannotConclude": [
+      "A rendered image cannot prove TouchDesigner or a serial link."
+    ],
+    "exercise": "1. Send one newline-terminated value repeatedly. 2. Inspect rows in Per Line mode. 3. Vary the value, then map it to one visual parameter.",
+    "source": {
+      "title": "Serial DAT user guide",
+      "url": "https://derivative.ca/UserGuide/Serial_DAT",
+      "organization": "Derivative"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-webcam-capture",
+    "title": "Webcam input in p5.js",
+    "domain": "interaction_design",
+    "topics": [
+      "webcam",
+      "p5.js",
+      "video capture"
+    ],
+    "aliases": [
+      "摄像头",
+      "普通相机",
+      "createCapture",
+      "网页影像"
+    ],
+    "summary": "createCapture(VIDEO) supplies a webcam video stream that a p5.js sketch can display or process.",
+    "principles": [
+      "Camera access requires local hosting or HTTPS and user permission."
+    ],
+    "lookFor": [
+      "A documented RGB video input used by a sketch."
+    ],
+    "cannotConclude": [
+      "A webcam image does not directly provide measured depth."
+    ],
+    "exercise": "Create a local capture sketch and inspect the image before adding a response.",
+    "source": {
+      "title": "createCapture() reference",
+      "url": "https://p5js.org/reference/p5/createCapture/",
+      "organization": "p5.js"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-kinect-depth",
+    "title": "Depth data and Kinect compatibility",
+    "domain": "interaction_design",
+    "topics": [
+      "Kinect",
+      "depth camera",
+      "point cloud"
+    ],
+    "aliases": [
+      "深度摄像头",
+      "深度图",
+      "人体追踪",
+      "Kinect传感器",
+      "body tracking",
+      "depth sensing",
+      "骨骼追踪"
+    ],
+    "summary": "TouchDesigner’s Kinect TOP can receive depth, color and related data from supported Kinect hardware; compatibility depends on device generation, runtime and operating system.",
+    "principles": [
+      "Check the exact operator and device documentation before rebuilding."
+    ],
+    "lookFor": [
+      "A technical source naming the Kinect model and depth stream."
+    ],
+    "cannotConclude": [
+      "Projected particles or silhouettes do not prove Kinect or body tracking."
+    ],
+    "exercise": "Compare depth and RGB outputs from a supported device before creating an installation.",
+    "source": {
+      "title": "Kinect TOP user guide",
+      "url": "https://derivative.ca/UserGuide/Kinect_TOP",
+      "organization": "Derivative"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-optical-flow",
+    "title": "Optical flow as image motion",
+    "domain": "interaction_design",
+    "topics": [
+      "TouchDesigner",
+      "optical flow",
+      "video motion"
+    ],
+    "aliases": [
+      "光流",
+      "运动向量",
+      "影像运动"
+    ],
+    "summary": "Optical flow estimates motion in an image stream; TouchDesigner can expose horizontal and vertical motion components for driving visual effects.",
+    "principles": [
+      "Image motion is different from world-space depth or identity."
+    ],
+    "lookFor": [
+      "A documented motion-vector texture or optical-flow network."
+    ],
+    "cannotConclude": [
+      "A motion-reactive image does not uniquely identify this operator."
+    ],
+    "exercise": "Visualize motion vectors before mapping them to particle forces; check current GPU and OS requirements.",
+    "source": {
+      "title": "Optical Flow TOP user guide",
+      "url": "https://derivative.ca/UserGuide/Optical_Flow_TOP",
+      "organization": "Derivative"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-range-mapping",
+    "title": "Mapping input to visual output",
+    "domain": "interaction_design",
+    "topics": [
+      "p5.js",
+      "mapping",
+      "input output"
+    ],
+    "aliases": [
+      "数值映射",
+      "输入输出",
+      "map",
+      "交互规则"
+    ],
+    "summary": "map() transfers a value proportionally between numeric intervals; values can exceed the target interval unless constrained.",
+    "principles": [
+      "Specify the measured input value and its source interval separately from the destination interval.",
+      "map() preserves the value’s proportional position between the two intervals.",
+      "Without withinBounds=true, values outside the source interval can produce out-of-range output.",
+      "Mapping changes numerical scale; it does not identify what a sensor reading means physically."
+    ],
+    "lookFor": [
+      "Record which input controls which output property.",
+      "Test the minimum, midpoint, maximum and an out-of-range input."
+    ],
+    "cannotConclude": [
+      "Similar visible effects can result from many different input mappings."
+    ],
+    "exercise": "1. Map a known input interval to circle size. 2. Test four boundary cases. 3. Compare clamped and unclamped behavior before connecting a live sensor.",
+    "source": {
+      "title": "map() reference",
+      "url": "https://p5js.org/reference/p5/map/",
+      "organization": "p5.js"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-interpolation",
+    "title": "Interpolation for gradual movement",
+    "domain": "interaction_design",
+    "topics": [
+      "p5.js",
+      "lerp",
+      "interpolation"
+    ],
+    "aliases": [
+      "插值",
+      "平滑运动",
+      "缓动",
+      "lerp"
+    ],
+    "summary": "lerp() computes an intermediate value between two endpoints using an interpolation amount.",
+    "principles": [
+      "Values outside the usual interval can extrapolate past endpoints."
+    ],
+    "lookFor": [
+      "A documented interpolation step between numerical states."
+    ],
+    "cannotConclude": [
+      "A smooth animation does not establish this exact function."
+    ],
+    "exercise": "Draw several positions between two endpoints while changing only the interpolation amount.",
+    "source": {
+      "title": "lerp() reference",
+      "url": "https://p5js.org/reference/p5/lerp/",
+      "organization": "p5.js"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-pwm",
+    "title": "PWM for a controlled output",
+    "domain": "interaction_design",
+    "topics": [
+      "Arduino",
+      "PWM",
+      "analogWrite",
+      "LED"
+    ],
+    "aliases": [
+      "脉宽调制",
+      "LED调光",
+      "PWM输出"
+    ],
+    "summary": "PWM switches an output with a controlled duty cycle; analogWrite() provides PWM on supported Arduino pins.",
+    "principles": [
+      "analogWrite(pin, value) sets PWM on supported pins; check the board pinout rather than assuming every pin supports it.",
+      "PWM varies duty cycle; the function name does not make every output a true analog voltage.",
+      "Default write resolution is eight bits; supported analogWriteResolution() behavior depends on the board core.",
+      "Input readings and output values may use different ranges, so scale them explicitly."
+    ],
+    "lookFor": [
+      "Find the board, PWM pin and value range in the technical record.",
+      "Check whether the circuit uses PWM or a genuine DAC output."
+    ],
+    "cannotConclude": [
+      "A fading light does not identify a board, pin or PWM frequency."
+    ],
+    "exercise": "1. Run the documented potentiometer-to-LED example. 2. Compare low, middle and high output values. 3. Record the input-to-output scaling and supported pin.",
+    "source": {
+      "title": "Use PWM output with Arduino",
+      "url": "https://support.arduino.cc/hc/en-us/articles/9350537961500-Use-PWM-output-with-Arduino",
+      "organization": "Arduino"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-servo",
+    "title": "Servo position as an actuator",
+    "domain": "interaction_design",
+    "topics": [
+      "Arduino",
+      "servo",
+      "actuator"
+    ],
+    "aliases": [
+      "舵机",
+      "执行器",
+      "位置控制"
+    ],
+    "summary": "A hobby servo interprets a control signal as a position command; the Arduino Servo library supports simple position experiments.",
+    "principles": [
+      "Power requirements depend on servo and mechanical load."
+    ],
+    "lookFor": [
+      "A documented servo, control signal and suitable power arrangement."
+    ],
+    "cannotConclude": [
+      "A moving sculpture does not prove a servo rather than another actuator."
+    ],
+    "exercise": "Follow the manufacturer’s knob or sweep example before adding mechanical load.",
+    "source": {
+      "title": "Servo Motor Basics with Arduino",
+      "url": "https://docs.arduino.cc/learn/electronics/servo-motors/",
+      "organization": "Arduino"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-dc-motor-driver",
+    "title": "Driving a motor through an interface",
+    "domain": "interaction_design",
+    "topics": [
+      "Arduino",
+      "motor",
+      "transistor",
+      "PWM"
+    ],
+    "aliases": [
+      "电机驱动",
+      "晶体管",
+      "马达",
+      "执行机构"
+    ],
+    "summary": "A transistor interface lets a microcontroller control a motor whose electrical load exceeds the control signal itself.",
+    "principles": [
+      "A transistor switches the motor’s load-current path while the microcontroller supplies a control signal.",
+      "The motor’s current and voltage requirements determine the driver and supply choice.",
+      "The documented circuit places a protective diode across the motor to address generated voltage.",
+      "PWM controls the transistor’s switching, allowing speed variation; it is not permission to power the motor directly from a signal pin."
+    ],
+    "lookFor": [
+      "Identify separate control and load-current paths in a circuit.",
+      "Check the motor, transistor, protection diode and supply specifications."
+    ],
+    "cannotConclude": [
+      "Do not infer driver ratings or wiring from the artwork exterior."
+    ],
+    "exercise": "1. Match components to the documented low-voltage circuit. 2. Confirm switching before varying PWM. 3. Record how speed changes and whether the control circuit stays stable.",
+    "source": {
+      "title": "Transistor Motor Control",
+      "url": "https://docs.arduino.cc/learn/electronics/transistor-motor-control/",
+      "organization": "Arduino"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-video-input",
+    "title": "Camera capture in TouchDesigner",
+    "domain": "interaction_design",
+    "topics": [
+      "TouchDesigner",
+      "video input",
+      "camera"
+    ],
+    "aliases": [
+      "影像输入",
+      "Video Device In TOP",
+      "视频采集"
+    ],
+    "summary": "Video Device In TOP captures streams from supported cameras or capture devices; several devices can feed separate operators.",
+    "principles": [
+      "Check device availability before assuming an analysis failure."
+    ],
+    "lookFor": [
+      "A technical diagram naming camera input or a capture interface."
+    ],
+    "cannotConclude": [
+      "Projection output alone does not establish the source camera or processing software."
+    ],
+    "exercise": "Display an unprocessed camera input first, then inspect performance before adding effects.",
+    "source": {
+      "title": "Video Device In TOP user guide",
+      "url": "https://derivative.ca/UserGuide/Video_Device_In_TOP",
+      "organization": "Derivative"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "graphic-complementary-color",
+    "title": "Complementary color relationships",
+    "domain": "graphic_design",
+    "topics": [
+      "color theory",
+      "complementary",
+      "palette"
+    ],
+    "aliases": [
+      "互补色",
+      "配色",
+      "色彩对比",
+      "字体颜色",
+      "color",
+      "colour",
+      "配色分析"
+    ],
+    "summary": "Complementary relationships place colors opposite each other on a chosen color wheel, providing a way to study contrast.",
+    "principles": [
+      "Find the pair on the stated color wheel; opposite positions define the relationship.",
+      "Adjacent complementary hues can make their difference more conspicuous.",
+      "Dominant and accent proportions are design variables, not a requirement for equal areas.",
+      "Keep hue relationships separate from readability and from unsupported claims about the designer’s purpose."
+    ],
+    "lookFor": [
+      "Crop to the designed image rather than including the exhibition wall.",
+      "Compare large color fields, small accents and the text/background pair separately."
+    ],
+    "cannotConclude": [
+      "A complementary palette does not reveal the designer’s intention."
+    ],
+    "exercise": "1. Identify the two hue families. 2. Make equal-area and dominant/accent versions. 3. Compare emphasis while keeping the hue choices constant.",
+    "source": {
+      "title": "A Guide to Complementary Colours",
+      "url": "https://www.adobe.com/uk/creativecloud/design/discover/complementary-colors.html",
+      "organization": "Adobe"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "graphic-analogous-palette",
+    "title": "Analogous and triadic palette study",
+    "domain": "graphic_design",
+    "topics": [
+      "color theory",
+      "analogous",
+      "triadic"
+    ],
+    "aliases": [
+      "邻近色",
+      "类似色",
+      "三角色",
+      "配色关系",
+      "color",
+      "colour",
+      "配色分析"
+    ],
+    "summary": "A color wheel can describe neighboring-hue and three-part relationships; these are analysis frameworks rather than guarantees of a particular mood.",
+    "principles": [
+      "Separate hue relationships from lightness and saturation."
+    ],
+    "lookFor": [
+      "Related hues or separated hue groups in the designed area."
+    ],
+    "cannotConclude": [
+      "The wall, lighting and camera can distort the apparent palette."
+    ],
+    "exercise": "Compare the design crop with two alternative hue arrangements.",
+    "source": {
+      "title": "Colour Wheel Combinations",
+      "url": "https://www.adobe.com/uk/creativecloud/design/discover/color-wheel.html",
+      "organization": "Adobe"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "graphic-text-contrast",
+    "title": "Text-to-background contrast",
+    "domain": "graphic_design",
+    "topics": [
+      "accessibility",
+      "contrast",
+      "typography"
+    ],
+    "aliases": [
+      "文字对比度",
+      "可读性",
+      "明度差",
+      "color",
+      "colour",
+      "配色分析"
+    ],
+    "summary": "WCAG’s digital text criterion uses at least 4.5:1 contrast for ordinary text and 3:1 for qualifying large text, with stated exceptions.",
+    "principles": [
+      "Evaluate the actual foreground/background pair."
+    ],
+    "lookFor": [
+      "Thin or low-contrast lettering that becomes difficult at reading size."
+    ],
+    "cannotConclude": [
+      "An uncalibrated photograph cannot certify a contrast ratio or print compliance."
+    ],
+    "exercise": "Measure source colors, then compare a more readable pair.",
+    "source": {
+      "title": "Understanding SC 1.4.3: Contrast (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html",
+      "organization": "W3C Web Accessibility Initiative"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "graphic-color-redundancy",
+    "title": "Color should not carry meaning alone",
+    "domain": "graphic_design",
+    "topics": [
+      "accessibility",
+      "information design",
+      "color coding"
+    ],
+    "aliases": [
+      "色盲",
+      "信息编码",
+      "仅靠颜色",
+      "图形标签",
+      "color",
+      "colour",
+      "配色分析"
+    ],
+    "summary": "Information communicated by color can also be made available through shape, text or another visual cue.",
+    "principles": [
+      "Distinguish decorative color from an information-bearing signal."
+    ],
+    "lookFor": [
+      "Categories or actions differentiated only by red and green."
+    ],
+    "cannotConclude": [
+      "A palette analysis cannot establish the full reading experience."
+    ],
+    "exercise": "Remove color from a small design and add labels or shapes where meaning disappears.",
+    "source": {
+      "title": "Understanding SC 1.4.1: Use of Color",
+      "url": "https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html",
+      "organization": "W3C Web Accessibility Initiative"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "graphic-rgb-cmyk",
+    "title": "Screen color and print color",
+    "domain": "graphic_design",
+    "topics": [
+      "RGB",
+      "CMYK",
+      "print production"
+    ],
+    "aliases": [
+      "屏幕色",
+      "印刷色",
+      "色彩模式",
+      "四色印刷",
+      "color",
+      "colour",
+      "配色分析"
+    ],
+    "summary": "RGB and CMYK encode color for different workflows; a screen preview is not the same thing as the final print condition.",
+    "principles": [
+      "Keep the output process and color profile explicit."
+    ],
+    "lookFor": [
+      "A supplied production file naming its mode and profile."
+    ],
+    "cannotConclude": [
+      "A photo cannot identify an exact ink formula or original color profile."
+    ],
+    "exercise": "Compare a source design’s screen view with a managed print proof.",
+    "source": {
+      "title": "Color modes in Photoshop",
+      "url": "https://helpx.adobe.com/photoshop/desktop/adjust-color/choose-colors/color-modes-in-photoshop.html",
+      "organization": "Adobe"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "graphic-type-pairing-structure",
+    "title": "Pairing type by construction",
+    "domain": "graphic_design",
+    "topics": [
+      "font pairing",
+      "typeface",
+      "typography"
+    ],
+    "aliases": [
+      "字体搭配",
+      "字形结构",
+      "衬线",
+      "无衬线",
+      "font",
+      "typeface",
+      "typography",
+      "字体分析"
+    ],
+    "summary": "Typeface pairing can compare construction, stroke contrast and serifs rather than treating serif versus sans-serif as the whole decision.",
+    "principles": [
+      "Describe a typeface’s form model, stroke contrast and serifs before comparing it with another.",
+      "Similar form models with different surface features can form a coherent pair.",
+      "Strong construction differences can provide deliberate contrast; nearly similar appearances with conflicting models may feel unsettled.",
+      "The matrix is a decision aid, not a universal rule or proof of design intent."
+    ],
+    "lookFor": [
+      "Compare the same letters in both faces.",
+      "Check construction as well as weight, width and x-height at the intended size."
+    ],
+    "cannotConclude": [
+      "This framework does not prove why a designer chose a pair."
+    ],
+    "exercise": "1. Assign each face a role. 2. Describe its construction. 3. Test one related and one contrasting partner using the same real text.",
+    "source": {
+      "title": "Pairing typefaces with the font matrix",
+      "url": "https://github.com/google/fonts/blob/main/cc-by-sa/knowledge/modules/choosing_type/lessons/pairing_typefaces_based_on_their_construction_using_the_font_matrix/content.md",
+      "organization": "Google Fonts"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "graphic-type-roles",
+    "title": "Display type and reading roles",
+    "domain": "graphic_design",
+    "topics": [
+      "typography",
+      "hierarchy",
+      "display font"
+    ],
+    "aliases": [
+      "标题字体",
+      "正文字体",
+      "字体层级",
+      "阅读顺序",
+      "font",
+      "typeface",
+      "typography",
+      "字体分析"
+    ],
+    "summary": "Typeface selection should consider the text’s role, reading size and amount of content; a striking title face may need a quieter reading companion.",
+    "principles": [
+      "Assign heading and reading roles before pairing.",
+      "Test the actual text length and reading size.",
+      "A striking display face can be balanced by a quieter body face."
+    ],
+    "lookFor": [
+      "Compare title and body treatment at final size."
+    ],
+    "cannotConclude": [
+      "Visual hierarchy is not evidence of a specific brand strategy."
+    ],
+    "exercise": "1. Set real title and body copy. 2. Test the pair at final size. 3. Compare a quieter body alternative.",
+    "source": {
+      "title": "How to Choose a Web Font",
+      "url": "https://design.google/library/choosing-web-fonts-beginners-guide",
+      "organization": "Google Design"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "graphic-type-xheight",
+    "title": "X-height and perceived size",
+    "domain": "graphic_design",
+    "topics": [
+      "typography",
+      "x-height",
+      "legibility"
+    ],
+    "aliases": [
+      "x字高",
+      "字面大小",
+      "小字号可读性",
+      "font",
+      "typeface",
+      "typography",
+      "字体分析"
+    ],
+    "summary": "X-height influences how large lowercase letters appear at the same nominal size, affecting comparison between typefaces.",
+    "principles": [
+      "X-height changes lowercase perceived size.",
+      "Equal point sizes need not look equal.",
+      "Check actual reading size and characters."
+    ],
+    "lookFor": [
+      "Compare lowercase height and apparent size."
+    ],
+    "cannotConclude": [
+      "X-height alone cannot determine overall legibility or font identity."
+    ],
+    "exercise": "1. Set two faces equally. 2. Match perceived size. 3. Compare reading.",
+    "source": {
+      "title": "How to Choose a Web Font",
+      "url": "https://design.google/library/choosing-web-fonts-beginners-guide",
+      "organization": "Google Design"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "graphic-type-spacing",
+    "title": "Line height, spacing and text blocks",
+    "domain": "graphic_design",
+    "topics": [
+      "typography",
+      "line height",
+      "tracking"
+    ],
+    "aliases": [
+      "行距",
+      "字距",
+      "版式",
+      "文字排版",
+      "font",
+      "typeface",
+      "typography",
+      "字体分析"
+    ],
+    "summary": "Line height and letter spacing change how a text block breathes and how its lines relate; these are separate controls from the typeface family.",
+    "principles": [
+      "Compare spacing at the final scale and with real text."
+    ],
+    "lookFor": [
+      "Repeated line spacing, aligned edges and dense or loose letter spacing."
+    ],
+    "cannotConclude": [
+      "A photograph cannot reliably recover the exact layout settings."
+    ],
+    "exercise": "Rebuild a text block and vary only one spacing control at a time.",
+    "source": {
+      "title": "Explore text properties",
+      "url": "https://help.figma.com/hc/en-us/articles/360039956634-Explore-text-properties",
+      "organization": "Figma"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "graphic-variable-font",
+    "title": "Variable fonts and style axes",
+    "domain": "graphic_design",
+    "topics": [
+      "variable font",
+      "weight",
+      "width",
+      "optical size"
+    ],
+    "aliases": [
+      "可变字体",
+      "字重轴",
+      "字宽轴",
+      "字体变化",
+      "font",
+      "typeface",
+      "typography",
+      "字体分析"
+    ],
+    "summary": "A variable font can interpolate styles along axes; the available axes and their ranges are defined by that particular font.",
+    "principles": [
+      "Check the font metadata instead of assuming every axis exists."
+    ],
+    "lookFor": [
+      "A documented font file with weight, width or other variation axes."
+    ],
+    "cannotConclude": [
+      "Several styles in an image do not prove a variable font was used."
+    ],
+    "exercise": "Inspect one font’s supported axes and compare extremes in the same text.",
+    "source": {
+      "title": "Google Fonts variable font documentation",
+      "url": "https://googlefonts.github.io/gf-guide/variable.html",
+      "organization": "Google Fonts"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "graphic-font-identification",
+    "title": "Font matching is a candidate search",
+    "domain": "graphic_design",
+    "topics": [
+      "font identification",
+      "Match Font",
+      "letterforms"
+    ],
+    "aliases": [
+      "字体识别",
+      "什么字体",
+      "字库比对",
+      "识别字形",
+      "font",
+      "typeface",
+      "typography",
+      "字体分析"
+    ],
+    "summary": "An image-based font matcher proposes similar typefaces from a selected text region; a candidate still needs comparison with distinctive glyphs and source files.",
+    "principles": [
+      "Select a text region for matching.",
+      "Match Font proposes similar faces, not a proven identity.",
+      "Compare a candidate with distinctive letters before checking source files."
+    ],
+    "lookFor": [
+      "Use a clear text crop."
+    ],
+    "cannotConclude": [
+      "OCR text and a family-level classification cannot establish an exact font."
+    ],
+    "exercise": "1. Select several letters. 2. Inspect candidate matches. 3. Confirm against a specification or font file.",
+    "source": {
+      "title": "Match fonts in images with Photoshop",
+      "url": "https://helpx.adobe.com/photoshop/desktop/text-typography/select-manage-fonts/match-fonts.html",
+      "organization": "Adobe"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "graphic-ocr-versus-font",
+    "title": "Read the words before naming the font",
+    "domain": "graphic_design",
+    "topics": [
+      "OCR",
+      "text transcription",
+      "font evidence"
+    ],
+    "aliases": [
+      "文字识别",
+      "用了什么文字",
+      "读字",
+      "识别字体区别",
+      "font",
+      "typeface",
+      "typography",
+      "字体分析"
+    ],
+    "summary": "Text content, visual letterform description and exact font identity are separate findings. Preserve a transcription while treating typeface matches as candidates.",
+    "principles": [
+      "Transcription records characters, not font identity.",
+      "A font matcher compares visual letterforms.",
+      "Keep uncertain readings and candidate names separate."
+    ],
+    "lookFor": [
+      "Compare the visible characters with the transcription."
+    ],
+    "cannotConclude": [
+      "Recognizing the words is not proof of the font family or license."
+    ],
+    "exercise": "1. Transcribe the words. 2. Mark uncertain characters. 3. Compare font candidates separately.",
+    "source": {
+      "title": "Match fonts in images with Photoshop",
+      "url": "https://helpx.adobe.com/photoshop/desktop/text-typography/select-manage-fonts/match-fonts.html",
+      "organization": "Adobe"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "sculpture-carving",
+    "title": "Subtractive carving",
+    "domain": "sculpture",
+    "topics": [
+      "carving",
+      "subtractive process",
+      "tool marks"
+    ],
+    "aliases": [
+      "雕刻",
+      "减法",
+      "石雕",
+      "木雕"
+    ],
+    "summary": "Carving removes material from a solid mass to create form.",
+    "principles": [
+      "Distinguish removed material from a cast imitation of tool marks."
+    ],
+    "lookFor": [
+      "Chisel-like cuts and a documented stone or wood support."
+    ],
+    "cannotConclude": [
+      "Texture alone cannot prove the whole work was carved."
+    ],
+    "exercise": "Model a small form by removing material and document each major cut.",
+    "source": {
+      "title": "Working with Sculpture",
+      "url": "https://www.getty.edu/education/for_teachers/curricula/sculpture/background2.html",
+      "organization": "Getty Education"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "sculpture-modelling",
+    "title": "Additive modelling",
+    "domain": "sculpture",
+    "topics": [
+      "modelling",
+      "additive process",
+      "clay"
+    ],
+    "aliases": [
+      "塑造",
+      "加法",
+      "泥塑",
+      "模型"
+    ],
+    "summary": "Modelling builds and reshapes a pliable material; the model may later become the basis for another process.",
+    "principles": [
+      "Separate the model material from the final edition material."
+    ],
+    "lookFor": [
+      "Added masses, joining traces or an artist’s process record."
+    ],
+    "cannotConclude": [
+      "A bronze surface does not mean the artist directly modeled metal."
+    ],
+    "exercise": "Build a small clay form by adding masses, then compare its silhouette.",
+    "source": {
+      "title": "Working with Sculpture",
+      "url": "https://www.getty.edu/education/for_teachers/curricula/sculpture/background2.html",
+      "organization": "Getty Education"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "sculpture-lost-wax",
+    "title": "Lost-wax bronze casting",
+    "domain": "sculpture",
+    "topics": [
+      "bronze",
+      "lost wax",
+      "casting"
+    ],
+    "aliases": [
+      "失蜡铸造",
+      "青铜",
+      "铸造",
+      "蜡模"
+    ],
+    "summary": "Lost-wax casting transfers a wax model through a mold to a metal cast; the final surface can retain evidence of an earlier modeled form.",
+    "principles": [
+      "A cast is a translated process, not direct carving."
+    ],
+    "lookFor": [
+      "A process record naming wax, molds and metal casting."
+    ],
+    "cannotConclude": [
+      "A visible seam or bronze color cannot prove this casting method."
+    ],
+    "exercise": "Draw the sequence model → mold → cast and mark which stages require documentation.",
+    "source": {
+      "title": "Sculpture techniques",
+      "url": "https://www.vam.ac.uk/articles/sculpture-techniques",
+      "organization": "Victoria and Albert Museum"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "sculpture-relief",
+    "title": "Relief, depth and viewpoint",
+    "domain": "sculpture",
+    "topics": [
+      "relief",
+      "volume",
+      "shadow"
+    ],
+    "aliases": [
+      "浮雕",
+      "浅浮雕",
+      "体积光影"
+    ],
+    "summary": "Relief develops three-dimensional form against a backing surface; changing viewpoint and lighting reveals its projection.",
+    "principles": [
+      "Compare physical relief with a painted shadow."
+    ],
+    "lookFor": [
+      "Forms emerging from a shared plane and side-view depth."
+    ],
+    "cannotConclude": [
+      "One frontal photo cannot establish actual relief depth."
+    ],
+    "exercise": "Sketch a relief from front and side, then compare light across it.",
+    "source": {
+      "title": "Explore the Basics of Sculpture",
+      "url": "https://www.nga.gov/educational-resources/explore-basics-sculpture",
+      "organization": "National Gallery of Art"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "sculpture-assemblage",
+    "title": "Assemblage and joined objects",
+    "domain": "sculpture",
+    "topics": [
+      "assemblage",
+      "found objects",
+      "construction"
+    ],
+    "aliases": [
+      "集合艺术",
+      "现成品",
+      "拼装",
+      "物件组合"
+    ],
+    "summary": "Assemblage combines objects or materials into a three-dimensional work.",
+    "principles": [
+      "Study the relationships and joining points between parts."
+    ],
+    "lookFor": [
+      "Separate found or fabricated elements occupying space together."
+    ],
+    "cannotConclude": [
+      "A photograph cannot establish hidden fasteners, adhesives or load paths."
+    ],
+    "exercise": "Make a temporary small assemblage and document every connection.",
+    "source": {
+      "title": "Assemblage — art terms",
+      "url": "https://www.moma.org/collection/terms/assemblage",
+      "organization": "Museum of Modern Art"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "product-fdm",
+    "title": "Filament printing and layer evidence",
+    "domain": "product_design",
+    "topics": [
+      "FDM",
+      "3D printing",
+      "layer lines"
+    ],
+    "aliases": [
+      "熔融沉积",
+      "3D打印",
+      "打印层纹",
+      "FFF"
+    ],
+    "summary": "FDM builds a part from deposited filament; layer traces can remain visible, especially before finishing.",
+    "principles": [
+      "Surface appearance changes with settings and post-processing."
+    ],
+    "lookFor": [
+      "Documented filament printing or repeated deposition traces."
+    ],
+    "cannotConclude": [
+      "Layer-like texture alone cannot establish printer model or material."
+    ],
+    "exercise": "Inspect a small printed sample before and after finishing.",
+    "source": {
+      "title": "When to Choose SLA vs. FDM 3D Printing",
+      "url": "https://formlabs.com/blog/when-to-choose-sla-vs-fdm/",
+      "organization": "Formlabs"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "product-sla",
+    "title": "Resin printing and fine detail",
+    "domain": "product_design",
+    "topics": [
+      "SLA",
+      "resin",
+      "3D printing"
+    ],
+    "aliases": [
+      "光固化",
+      "树脂打印",
+      "细节成型"
+    ],
+    "summary": "SLA forms parts by curing photopolymer resin and can produce fine features and relatively smooth surfaces.",
+    "principles": [
+      "Evaluate the entire print and post-processing workflow."
+    ],
+    "lookFor": [
+      "A process record naming resin and photopolymer curing."
+    ],
+    "cannotConclude": [
+      "A smooth object does not prove SLA rather than molding or finishing."
+    ],
+    "exercise": "Compare a documented resin sample with a filament sample at the same scale.",
+    "source": {
+      "title": "When to Choose SLA vs. FDM 3D Printing",
+      "url": "https://formlabs.com/blog/when-to-choose-sla-vs-fdm/",
+      "organization": "Formlabs"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "product-print-orientation",
+    "title": "Print orientation as a design decision",
+    "domain": "product_design",
+    "topics": [
+      "orientation",
+      "3D printing",
+      "manufacturing"
+    ],
+    "aliases": [
+      "打印方向",
+      "摆放方向",
+      "制造约束"
+    ],
+    "summary": "Changing a model’s orientation changes how it is built, where overhangs occur and which surfaces need attention.",
+    "principles": [
+      "Study fabrication direction together with the desired visible face."
+    ],
+    "lookFor": [
+      "A documented build orientation and its resulting surfaces."
+    ],
+    "cannotConclude": [
+      "The best orientation cannot be chosen from aesthetics alone."
+    ],
+    "exercise": "Rotate one model in a slicer and compare contact and unsupported regions.",
+    "source": {
+      "title": "Object orientation",
+      "url": "https://help.prusa3d.com/article/object-orientation_1658",
+      "organization": "Prusa Research"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "product-supports",
+    "title": "Supports and overhangs",
+    "domain": "product_design",
+    "topics": [
+      "supports",
+      "overhang",
+      "3D printing"
+    ],
+    "aliases": [
+      "支撑",
+      "悬挑",
+      "打印支撑痕迹"
+    ],
+    "summary": "Support material helps create regions that cannot be built unsupported; orientation or splitting can reduce the support required.",
+    "principles": [
+      "Consider removal access and the surface touched by support."
+    ],
+    "lookFor": [
+      "Documented support placement or finished support-contact areas."
+    ],
+    "cannotConclude": [
+      "A small surface scar does not prove a printing support."
+    ],
+    "exercise": "Compare supported and reoriented versions of the same small model.",
+    "source": {
+      "title": "Support material",
+      "url": "https://help.prusa3d.com/article/support-material_1698",
+      "organization": "Prusa Research"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "product-anisotropy",
+    "title": "Build direction and material behavior",
+    "domain": "product_design",
+    "topics": [
+      "anisotropy",
+      "FDM",
+      "mechanical properties"
+    ],
+    "aliases": [
+      "各向异性",
+      "层间强度",
+      "结构方向"
+    ],
+    "summary": "Layered fabrication can create direction-dependent properties; behavior differs between printing processes and materials.",
+    "principles": [
+      "Test the actual material and process instead of applying one rule to all printers."
+    ],
+    "lookFor": [
+      "A documented build direction and mechanical test."
+    ],
+    "cannotConclude": [
+      "A photograph cannot establish load capacity or safe structural performance."
+    ],
+    "exercise": "Compare otherwise identical low-load test coupons built in different directions.",
+    "source": {
+      "title": "Validating Isotropy in SLA 3D Printing",
+      "url": "https://formlabs.com/eu/blog/isotropy-in-SLA-3D-printing/",
+      "organization": "Formlabs"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-projection-mapping",
+    "title": "Projection mapping and surface alignment",
+    "domain": "interaction_design",
+    "topics": [
+      "projection mapping",
+      "surface alignment",
+      "TouchDesigner",
+      "Kantan Mapper",
+      "camSchnappr"
+    ],
+    "aliases": [
+      "projection",
+      "投影",
+      "投影映射",
+      "投影校准",
+      "表面对齐",
+      "KantanMapper",
+      "CamSchnappr"
+    ],
+    "summary": "Projection mapping aligns rendered content to a physical surface; TouchDesigner provides different tools for 2D masks and 3D model-based calibration.",
+    "principles": [
+      "Kantan Mapper fills outlined 2D shapes with selected image content.",
+      "camSchnappr relates a virtual 3D model to the physical structure through corresponding alignment points.",
+      "The mapped output depends on the projector’s viewpoint and the geometry being aligned.",
+      "Projection output is separate from any sensor or real-time input that might drive the content."
+    ],
+    "lookFor": [
+      "Look for content aligned to a surface boundary rather than general room illumination.",
+      "Seek a technical plan naming the projector, surface geometry and calibration method."
+    ],
+    "cannotConclude": [
+      "A projected installation does not prove mapping, TouchDesigner, a particular surface material or any interactive sensing."
+    ],
+    "exercise": "1. Use a simple flat shape and test a 2D mask. 2. Change alignment to observe spill. 3. Document projector position before considering a model-based workflow.",
+    "source": {
+      "title": "Projection Mapping user guide",
+      "url": "https://derivative.ca/UserGuide/Projection_Mapping",
+      "organization": "Derivative"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  },
+  {
+    "id": "interaction-particle-system",
+    "title": "Particle systems and a real-time reconstruction route",
+    "domain": "interaction_design",
+    "topics": [
+      "particle system",
+      "simulation",
+      "TouchDesigner",
+      "Particle SOP",
+      "real-time graphics"
+    ],
+    "aliases": [
+      "particle system",
+      "particles",
+      "粒子系统",
+      "粒子",
+      "实时粒子",
+      "粒子模拟"
+    ],
+    "summary": "A particle system maintains many points with changing state, such as position, velocity, age and lifetime; forces and emission rules shape their motion.",
+    "principles": [
+      "The Particle SOP can emit particles from source geometry points.",
+      "Initial velocity can follow the source normals; gravity, wind and other forces modify motion.",
+      "Birth rate and lifetime affect how many particles remain visible.",
+      "Particles can respond to collision geometry or bounds, but rendering and input sensing are separate stages."
+    ],
+    "lookFor": [
+      "Use video to check emission, movement and disappearance over time.",
+      "Seek source files or technical notes before naming the software or an interactive input."
+    ],
+    "cannotConclude": [
+      "Dots, flowing forms or a still image do not prove a particle simulation, real-time rendering, TouchDesigner or sensor control."
+    ],
+    "exercise": "1. Emit points from one source. 2. Change only lifetime, then one force. 3. Compare recorded motion before mapping any confirmed input to a parameter.",
+    "source": {
+      "title": "Particle SOP user guide",
+      "url": "https://derivative.ca/UserGuide/Particle_SOP",
+      "organization": "Derivative"
+    },
+    "reviewedAt": "2026-11-20T14:00:00Z"
+  }
+]

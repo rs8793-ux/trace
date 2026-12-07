@@ -1,0 +1,51 @@
+{
+  "sources": {
+    "whitney": {
+      "records": 947,
+      "images": 0,
+      "retrievedAt": "2026-12-04T05:36:46.994Z"
+    },
+    "rhizome": {
+      "records": 2351,
+      "images": 0,
+      "retrievedAt": "2026-12-04T05:36:46.994Z"
+    },
+    "madb": {
+      "records": 695,
+      "images": 0,
+      "retrievedAt": "2026-12-04T05:37:06.345Z"
+    },
+    "ars_electronica": {
+      "records": 1221,
+      "images": 0,
+      "retrievedAt": "2026-12-04T05:37:06.345Z"
+    },
+    "mak": {
+      "records": 15864,
+      "images": 1799,
+      "retrievedAt": "2026-12-04T05:37:06.345Z"
+    },
+    "tmw": {
+      "records": 5874,
+      "images": 0,
+      "retrievedAt": "2026-12-04T05:50:43.011Z"
+    },
+    "designmuseumgent": {
+      "records": 10454,
+      "images": 0,
+      "retrievedAt": "2026-12-04T05:50:43.011Z"
+    },
+    "wikidata": {
+      "records": 8409,
+      "images": 3094,
+      "retrievedAt": "2026-12-04T05:37:06.345Z"
+    },
+    "cooperhewitt": {
+      "records": 28787,
+      "images": 3156,
+      "retrievedAt": "2026-12-04T05:38:49.859Z"
+    }
+  },
+  "finishedAt": "2026-12-04T05:51:55.669Z",
+  "total": 74602
+}

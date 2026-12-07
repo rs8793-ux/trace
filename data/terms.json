@@ -1,0 +1,373 @@
+[
+  {
+    "id": "300424959",
+    "label": "glazing jacks",
+    "description": "Getty Art & Architecture Thesaurus · ODC-By 1.0",
+    "url": "https://vocab.getty.edu/page/aat/300424959",
+    "source": "Getty AAT",
+    "retrievedAt": "2026-11-20T06:32:09.288505+00:00"
+  },
+  {
+    "id": "300425684",
+    "label": "flint-glazing finishers",
+    "description": "Getty Art & Architecture Thesaurus · ODC-By 1.0",
+    "url": "https://vocab.getty.edu/page/aat/300425684",
+    "source": "Getty AAT",
+    "retrievedAt": "2026-11-20T06:32:09.289261+00:00"
+  },
+  {
+    "id": "300404385",
+    "label": "glazing (painting technique)",
+    "description": "Getty Art & Architecture Thesaurus · ODC-By 1.0",
+    "url": "https://vocab.getty.edu/page/aat/300404385",
+    "source": "Getty AAT",
+    "retrievedAt": "2026-11-20T06:32:09.289265+00:00"
+  },
+  {
+    "id": "300411580",
+    "label": "glazing irons (leatherworking tools)",
+    "description": "Getty Art & Architecture Thesaurus · ODC-By 1.0",
+    "url": "https://vocab.getty.edu/page/aat/300411580",
+    "source": "Getty AAT",
+    "retrievedAt": "2026-11-20T06:32:09.289267+00:00"
+  },
+  {
+    "id": "300379864",
+    "label": "protective glazing",
+    "description": "Getty Art & Architecture Thesaurus · ODC-By 1.0",
+    "url": "https://vocab.getty.edu/page/aat/300379864",
+    "source": "Getty AAT",
+    "retrievedAt": "2026-11-20T06:32:09.289268+00:00"
+  },
+  {
+    "id": "300195111",
+    "label": "pottery glazing (process or technique)",
+    "description": "Getty Art & Architecture Thesaurus · ODC-By 1.0",
+    "url": "https://vocab.getty.edu/page/aat/300195111",
+    "source": "Getty AAT",
+    "retrievedAt": "2026-11-20T06:32:09.289269+00:00"
+  },
+  {
+    "id": "300053676",
+    "label": "glazing (installing glass)",
+    "description": "Getty Art & Architecture Thesaurus · ODC-By 1.0",
+    "url": "https://vocab.getty.edu/page/aat/300053676",
+    "source": "Getty AAT",
+    "retrievedAt": "2026-11-20T06:32:09.289271+00:00"
+  },
+  {
+    "id": "300053914",
+    "label": "glazing (coating process)",
+    "description": "Getty Art & Architecture Thesaurus · ODC-By 1.0",
+    "url": "https://vocab.getty.edu/page/aat/300053914",
+    "source": "Getty AAT",
+    "retrievedAt": "2026-11-20T06:32:09.289272+00:00"
+  },
+  {
+    "id": "300015050",
+    "label": "oil paint (paint)",
+    "description": "Getty Art & Architecture Thesaurus · ODC-By 1.0",
+    "url": "https://vocab.getty.edu/page/aat/300015050",
+    "source": "Getty AAT",
+    "license": "ODC-By 1.0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "aliases": [
+      "油画颜料",
+      "油彩"
+    ],
+    "translationNote": "Trace 检索用别名；源站原始label保持不变。"
+  },
+  {
+    "id": "300014078",
+    "label": "canvas (textile material)",
+    "description": "Getty Art & Architecture Thesaurus · ODC-By 1.0",
+    "url": "https://vocab.getty.edu/page/aat/300014078",
+    "source": "Getty AAT",
+    "license": "ODC-By 1.0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "aliases": [
+      "画布"
+    ],
+    "translationNote": "Trace 检索用别名；源站原始label保持不变。"
+  },
+  {
+    "id": "300033618",
+    "label": "paintings (visual works)",
+    "description": "Getty Art & Architecture Thesaurus · ODC-By 1.0",
+    "url": "https://vocab.getty.edu/page/aat/300033618",
+    "source": "Getty AAT",
+    "license": "ODC-By 1.0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "aliases": [
+      "绘画作品"
+    ],
+    "translationNote": "Trace 检索用别名；源站原始label保持不变。"
+  },
+  {
+    "id": "ulan-500011051",
+    "label": "Rembrandt",
+    "description": "Getty Union List of Artist Names · ODC-By 1.0",
+    "url": "https://vocab.getty.edu/page/ulan/500011051",
+    "source": "Getty ULAN",
+    "license": "ODC-By 1.0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "aliases": [
+      "伦勃朗"
+    ],
+    "translationNote": "Trace 检索用别名；源站原始label保持不变。"
+  },
+  {
+    "id": "iconclass-1",
+    "label": "Religion and Magic",
+    "description": "Iconclass iconographic classification",
+    "url": "https://iconclass.org/1",
+    "source": "Iconclass",
+    "license": "CC0-1.0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "notation": "1",
+    "parents": [
+      "1"
+    ],
+    "languages": {
+      "en": "Religion and Magic",
+      "de": "Religion und Magie",
+      "fr": "Religion et Magie",
+      "it": "Religione e Magia",
+      "pt": "Religião e Magia",
+      "jp": "宗教と魔術"
+    }
+  },
+  {
+    "id": "iconclass-2",
+    "label": "Nature",
+    "description": "Iconclass iconographic classification",
+    "url": "https://iconclass.org/2",
+    "source": "Iconclass",
+    "license": "CC0-1.0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "notation": "2",
+    "parents": [
+      "2"
+    ],
+    "languages": {
+      "en": "Nature",
+      "de": "Natur",
+      "fr": "Nature",
+      "it": "natura",
+      "pt": "Natureza",
+      "jp": "自然"
+    }
+  },
+  {
+    "id": "iconclass-3",
+    "label": "Human Being, Man in General",
+    "description": "Iconclass iconographic classification",
+    "url": "https://iconclass.org/3",
+    "source": "Iconclass",
+    "license": "CC0-1.0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "notation": "3",
+    "parents": [
+      "3"
+    ],
+    "languages": {
+      "en": "Human Being, Man in General",
+      "de": "der Mensch (allgemein)",
+      "fr": "L'Etre Humain, l'Homme en général",
+      "it": "essere umano, uomo in generale",
+      "pt": "Ser Humano, Humanidade",
+      "jp": "人間, 一般的な人"
+    }
+  },
+  {
+    "id": "iconclass-4",
+    "label": "Society, Civilization, Culture",
+    "description": "Iconclass iconographic classification",
+    "url": "https://iconclass.org/4",
+    "source": "Iconclass",
+    "license": "CC0-1.0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "notation": "4",
+    "parents": [
+      "4"
+    ],
+    "languages": {
+      "en": "Society, Civilization, Culture",
+      "de": "Gesellschaft, Zivilisation, Kultur",
+      "fr": "Société, Civilisation, Culture",
+      "it": "società, civilizzazione, cultura",
+      "pt": "Sociedade, Civilização, Cultura",
+      "jp": "社会, 文明, 文化"
+    }
+  },
+  {
+    "id": "iconclass-5",
+    "label": "Abstract Ideas and Concepts",
+    "description": "Iconclass iconographic classification",
+    "url": "https://iconclass.org/5",
+    "source": "Iconclass",
+    "license": "CC0-1.0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "notation": "5",
+    "parents": [
+      "5"
+    ],
+    "languages": {
+      "en": "Abstract Ideas and Concepts",
+      "de": "abstrakte Ideen und Konzeptionen",
+      "fr": "Idées et Concepts Abstraits",
+      "it": "idee e concetti astratti",
+      "pt": "Ideias e conceitos abstractos",
+      "jp": "抽象的な考えと概念"
+    }
+  },
+  {
+    "id": "iconclass-6",
+    "label": "History",
+    "description": "Iconclass iconographic classification",
+    "url": "https://iconclass.org/6",
+    "source": "Iconclass",
+    "license": "CC0-1.0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "notation": "6",
+    "parents": [
+      "6"
+    ],
+    "languages": {
+      "en": "History",
+      "de": "Geschichte",
+      "fr": "Histoire",
+      "it": "storia",
+      "pt": "História",
+      "jp": "歴史"
+    }
+  },
+  {
+    "id": "iconclass-52D1",
+    "label": "Communication of Thought",
+    "description": "Iconclass iconographic classification",
+    "url": "https://iconclass.org/52D1",
+    "source": "Iconclass",
+    "license": "CC0-1.0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "notation": "52D1",
+    "parents": [
+      "5",
+      "52",
+      "52D",
+      "52D1"
+    ],
+    "languages": {
+      "en": "Communication of Thought",
+      "de": "Gedankenaustausch",
+      "fr": "Communication de la Pensée",
+      "it": "comunicazione del pensiero",
+      "pt": "comunicação do pensamento",
+      "jp": "考えのやりとり"
+    }
+  },
+  {
+    "id": "Q474334",
+    "label": "Kinect",
+    "description": "motion sensing input device for the Xbox 360 and Xbox One",
+    "url": "https://www.wikidata.org/wiki/Q474334",
+    "source": "Wikidata",
+    "license": "CC0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "aliases": [
+      "Kinect",
+      "体感输入设备"
+    ],
+    "domain": "interaction_design",
+    "translationNote": "Trace 检索用别名；源站原始label保持不变。"
+  },
+  {
+    "id": "Q27578833",
+    "label": "TouchDesigner",
+    "description": "node based visual programming language for real time interactive multimedia content",
+    "url": "https://www.wikidata.org/wiki/Q27578833",
+    "source": "Wikidata",
+    "license": "CC0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "aliases": [
+      "TouchDesigner",
+      "节点编程"
+    ],
+    "domain": "interaction_design",
+    "translationNote": "Trace 检索用别名；源站原始label保持不变。"
+  },
+  {
+    "id": "Q776483",
+    "label": "projection mapping",
+    "description": "projection technology used to turn objects, often irregularly shaped, into a display surface for video projection",
+    "url": "https://www.wikidata.org/wiki/Q776483",
+    "source": "Wikidata",
+    "license": "CC0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "aliases": [
+      "projection mapping",
+      "投影映射"
+    ],
+    "domain": "interaction_design",
+    "translationNote": "Trace 检索用别名；源站原始label保持不变。"
+  },
+  {
+    "id": "Q175957",
+    "label": "Arduino",
+    "description": "open-source microcontroller hardware platform",
+    "url": "https://www.wikidata.org/wiki/Q175957",
+    "source": "Wikidata",
+    "license": "CC0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "aliases": [
+      "Arduino",
+      "微控制器"
+    ],
+    "domain": "interaction_design",
+    "translationNote": "Trace 检索用别名；源站原始label保持不变。"
+  },
+  {
+    "id": "Q7095789",
+    "label": "openFrameworks",
+    "description": "programming toolkit",
+    "url": "https://www.wikidata.org/wiki/Q7095789",
+    "source": "Wikidata",
+    "license": "CC0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "aliases": [
+      "openFrameworks"
+    ],
+    "domain": "interaction_design",
+    "translationNote": "Trace 检索用别名；源站原始label保持不变。"
+  },
+  {
+    "id": "Q59555213",
+    "label": "P5.js",
+    "description": "JavaScript library",
+    "url": "https://www.wikidata.org/wiki/Q59555213",
+    "source": "Wikidata",
+    "license": "CC0",
+    "retrievedAt": "2026-11-20T07:11:23.356Z",
+    "aliases": [
+      "p5.js",
+      "P5.js"
+    ],
+    "domain": "interaction_design",
+    "translationNote": "Trace 检索用别名；源站原始label保持不变。"
+  },
+  {
+    "id": "Q7292703",
+    "label": "range imaging",
+    "description": "technique which produces a 2D image showing the distance to points in a scene from a specific point",
+    "url": "https://www.wikidata.org/wiki/Q7292703",
+    "source": "Wikidata",
+    "license": "CC0",
+    "retrievedAt": "2026-11-20T07:13:42.810Z",
+    "aliases": [
+      "range imaging",
+      "距离成像",
+      "深度成像"
+    ],
+    "domain": "interaction_design"
+  }
+]

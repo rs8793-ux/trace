@@ -1,0 +1,4 @@
+import { owner, database, json, fail, body } from "@/lib/server";
+import { profileSchema } from "@/lib/domain";
+export async function GET() { try { const user = await owner(); const db = database(); const [p, r] = await Promise.all([db.prepare("SELECT data FROM profiles WHERE owner = ?").bind(user).first<{data:string}>(), db.prepare("SELECT data FROM records WHERE owner = ? ORDER BY updated_at DESC LIMIT 500").bind(user).all<{data:string}>()]); return json({ profile: p ? JSON.parse(p.data) : null, records: r.results.map(x => JSON.parse(x.data)), aiEnabled: false }); } catch(e) { return fail(e); } }
+export async function PUT(req: Request) { try { const user = await owner(); const profile = profileSchema.parse(await body(req)); await database().prepare("INSERT INTO profiles(owner,data) VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET data=excluded.data").bind(user,JSON.stringify(profile)).run(); return json({ profile }); } catch(e) { return fail(e); } }

@@ -1,0 +1,53 @@
+{
+  "passed": 8,
+  "indexedImages": 100,
+  "results": [
+    {
+      "fixture": "resized.jpg",
+      "matchedId": "met-436535",
+      "similarity": 0.99,
+      "inliers": 397
+    },
+    {
+      "fixture": "detail-crop.jpg",
+      "matchedId": "met-436535",
+      "similarity": 0.99,
+      "inliers": 486
+    },
+    {
+      "fixture": "gallery-perspective.jpg",
+      "matchedId": "met-436535",
+      "similarity": 0.99,
+      "inliers": 741
+    },
+    {
+      "fixture": "held-out-self-portrait",
+      "matchedId": null
+    },
+    {
+      "fixture": "museum-label.png",
+      "matchedId": "met-436535",
+      "method": "ocr_title",
+      "recognizedText": "麦田与柏树\nWheat Field with Cypresses\nVincent van Gogh, 1889\nOil on canvas / 布面油画\nThe Metropolitan Museum of Art"
+    },
+    {
+      "fixture": "art-video.mp4",
+      "matchedId": "met-436535",
+      "previewGenerated": true,
+      "sampledFrames": 3
+    },
+    {
+      "fixture": "art-heic.heic",
+      "matchedId": "met-436535",
+      "previewGenerated": true,
+      "sampledFrames": null
+    },
+    {
+      "fixture": "ambiguous-top-candidate",
+      "matchedId": null,
+      "ocrFallbackPreserved": true,
+      "numericThresholdsUnchanged": true
+    }
+  ],
+  "limitation": "This is a regression set, not a measured population-level recognition accuracy."
+}

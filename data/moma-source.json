@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/MuseumofModernArt/collection",
+  "license": "CC0-1.0, metadata only; images are excluded",
+  "retrievedAt": "2026-11-20T07:03:59.033Z",
+  "files": [
+    {
+      "name": "Artworks.csv",
+      "size": 73480509,
+      "gitBlobSha": "bf6b33d2d9e5af43a217a3b0ee4fdb6749d8577f",
+      "url": "https://media.githubusercontent.com/media/MuseumofModernArt/collection/main/Artworks.csv",
+      "localPath": "data/raw/moma-Artworks.csv"
+    },
+    {
+      "name": "Artists.csv",
+      "size": 1062511,
+      "gitBlobSha": "8ff1be8ee85869f461683055fff7d76ab5b8a7a4",
+      "url": "https://media.githubusercontent.com/media/MuseumofModernArt/collection/main/Artists.csv",
+      "localPath": "data/raw/moma-Artists.csv"
+    }
+  ]
+}

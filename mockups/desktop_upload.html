@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Trace web</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--vellum:#F2F4F1;--sheet:#FFFFFF;--graphite:#22262C;--lead:#6B7280;--grid:#DCE0DA;--pencil:#2F63D8;--nonphoto:#8FCBE3;--wash:#E7EEFB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#D9DDD7;font-family:"Schibsted Grotesk",system-ui,sans-serif;color:var(--graphite);-webkit-font-smoothing:antialiased;padding:48px}
+.cap{width:1440px;margin:0 auto 16px}.cap h2{font-size:22px;font-weight:700}.cap p{font-size:15px;color:#4B5159;margin-top:4px}
+.win{width:1440px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #B9BEB7,0 40px 80px -30px rgba(20,24,30,.45);background:var(--vellum)}
+.chrome{height:44px;background:#E4E7E2;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #CDD2CB}
+.chrome i{width:12px;height:12px;border-radius:50%;background:#C6CBC4;display:block}
+.chrome .url{margin:0 auto;width:420px;height:28px;border-radius:8px;background:#F6F7F5;font-size:13px;color:#6B7280;display:flex;align-items:center;justify-content:center}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:var(--h)}
+.side{border-right:1px solid var(--grid);background:rgba(255,255,255,.6);padding:22px 18px;display:flex;flex-direction:column;gap:6px}
+.wordmark{font-weight:800;font-size:24px;letter-spacing:-.04em;margin:0 8px 18px}.wordmark span{border-bottom:2px dashed var(--pencil)}
+.nav{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:10px;font-size:15px;font-weight:500;color:#3A3F46}
+.nav.on{background:var(--graphite);color:#fff}
+.newbtn{height:44px;border-radius:22px;background:var(--pencil);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px}
+.sidelabel{font-size:13px;color:var(--lead);margin:18px 12px 4px}
+.ex{font-size:14px;padding:7px 12px;color:#3A3F46;display:flex;justify-content:space-between}.ex small{color:var(--lead)}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--sheet);border:1px solid var(--grid);font-size:14px}
+.me .av{width:34px;height:34px;border-radius:50%;background:var(--wash);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--pencil)}
+.main{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px;position:relative}
+h1{font-size:34px;line-height:1.08;letter-spacing:-.025em;font-weight:800}
+.sub{font-size:16px;color:var(--lead);margin-top:6px}
+.sheet{background:var(--sheet);border:1px solid var(--grid);border-radius:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:17px;font-size:14px;font-weight:500;border:1px solid #C9CEC7;background:var(--sheet);white-space:nowrap}
+.chip.on{background:var(--graphite);color:#fff;border-color:var(--graphite)}
+.chip.pencil{border-color:var(--pencil);color:var(--pencil);background:var(--wash)}
+.btn{height:52px;padding:0 30px;border-radius:26px;background:var(--pencil);color:#fff;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--sheet);color:var(--graphite);border:1.5px solid var(--graphite)}
+.iconbtn{width:38px;height:38px;border-radius:50%;background:var(--sheet);display:grid;place-items:center;border:1px solid var(--grid)}
+.ev{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;font-size:12px;font-weight:600;white-space:nowrap}
+.ev.v{background:var(--graphite);color:#fff}.ev.o{border:1.5px solid var(--graphite)}.ev.i{border:1.5px dashed var(--pencil);color:var(--pencil)}
+/* figure: identical to phone, scaled */
+.figwrap{width:490px;height:616px;margin:4px auto 0}
+.fig{position:relative;width:350px;height:440px;transform:scale(1.4);transform-origin:top left}
+.fig .art2{position:absolute;left:105px;top:118px;border-radius:6px;box-shadow:0 10px 24px -10px rgba(10,13,18,.6)}
+.fig .leaders{position:absolute;left:0;top:0}
+.note{position:absolute;width:118px;display:flex;flex-direction:column;gap:3px}
+.note b{font-size:13.5px;font-weight:700}.note p{font-size:12px;line-height:1.32;color:#454B53}
+.note .ev{align-self:flex-start;margin-top:3px;height:20px;font-size:11px}
+.note.tl{left:0;top:0}.note.tr{right:0;top:0;text-align:right}.note.tr .ev{align-self:flex-end}
+.note.bl{left:0;top:338px}.note.br{right:0;top:338px;text-align:right}.note.br .ev{align-self:flex-end}
+/* report column */
+.rep{width:720px;margin:0 auto;padding:26px 0 130px}
+.reptop{display:flex;justify-content:space-between;align-items:center}
+.crumb{font-size:14px;color:var(--lead);display:flex;gap:10px;align-items:center}
+.rt{font-size:36px;margin-top:6px}
+.by{font-size:16px;color:var(--lead);margin-top:4px}
+.sum{font-size:17px;line-height:1.5;margin-top:12px;max-width:660px}
+.more{font-size:15px;font-weight:600;color:var(--pencil);margin-top:10px}
+.qcards{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px;margin-top:20px}
+.qc{padding:16px;border-radius:16px;background:var(--sheet);border:1px solid var(--grid);display:flex;flex-direction:column;gap:7px}
+.qc .t{font-size:13px;font-weight:600;color:var(--pencil)}.qc p{font-size:15px;line-height:1.4;font-weight:500}
+.qc.ask2{border:1.5px dashed var(--pencil)}.qc .chips{gap:6px;margin-top:4px}.qc .chip{height:30px;font-size:13px;padding:0 11px}
+.inputdock{position:absolute;left:0;right:0;bottom:0;padding:16px 0 22px;background:linear-gradient(rgba(242,244,241,0),rgba(242,244,241,.97) 30%)}
+.field{width:720px;margin:0 auto;display:flex;align-items:center;gap:8px;height:58px;border-radius:29px;background:var(--sheet);border:1.5px solid var(--graphite);padding:0 7px 0 22px}
+.field span{flex:1;font-size:16px;color:#8A9098}.field .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}.field .send{background:var(--pencil)}
+.hint{width:720px;margin:8px auto 0;font-size:12.5px;color:var(--lead);text-align:center}
+/* upload */
+.up{display:grid;grid-template-columns:1fr 380px;gap:28px;padding:30px 40px 40px}
+.drop{border:2px dashed #9FB4E6;border-radius:20px;background:rgba(231,238,251,.6);height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.drop b{font-size:19px}.drop p{font-size:14px;color:var(--lead)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.shot{border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#111}
+.shot svg{display:block}
+.shot .role{position:absolute;left:8px;bottom:8px;height:24px;padding:0 9px;border-radius:12px;background:rgba(255,255,255,.95);font-size:12px;font-weight:600;display:flex;align-items:center}
+.shot .num{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--pencil);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.group{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--wash);font-size:14px}
+.group a{color:var(--pencil);font-weight:600}
+.panel{padding:22px;display:flex;flex-direction:column}
+.label{font-size:14px;font-weight:600;margin:18px 0 10px}.label:first-child{margin-top:0}
+.ctx{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--grid);background:var(--vellum)}
+.ctx .dot{width:8px;height:8px;border-radius:50%;background:#2E9E62}
+.alt{display:flex;flex-direction:column;gap:8px}
+.alt div{padding:11px 14px;border-radius:12px;background:var(--vellum);border:1px solid var(--grid);font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+.alt small{font-weight:400;color:var(--lead);margin-left:auto;font-size:12.5px}
+/* history */
+.hist{padding:30px 40px}
+.htop{display:flex;justify-content:space-between;align-items:flex-end}
+.search{display:flex;align-items:center;gap:10px;width:440px;height:48px;border-radius:24px;background:var(--sheet);border:1px solid var(--grid);padding:0 18px;font-size:15px}
+.link{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--graphite);color:#fff;display:flex;gap:14px;align-items:center}
+.link p{font-size:15px}.link .stack{display:flex}.link .stack i{width:34px;height:34px;border-radius:9px;border:2px solid var(--graphite);margin-left:-10px;display:block}.link .stack i:first-child{margin-left:0}
+.link .go{margin-left:auto;font-size:14px;font-weight:600;color:#BFD0F6}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
+.tile .img{border-radius:14px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.tile .img svg{display:block;width:100%;height:100%}
+.tile b{font-size:15px;font-weight:600;display:block;margin-top:9px}.tile small{font-size:13px;color:var(--lead)}
+.tile .flag{position:absolute;top:10px;left:10px;height:22px;padding:0 8px;border-radius:11px;background:rgba(255,255,255,.95);font-size:11px;font-weight:700;display:flex;align-items:center}
+</style></head><body>
+<div class="cap"><h2>网页版 ① 上传</h2><p>电脑上直接拖拽多张照片或视频，也可以从手机导入或粘贴链接。示例内容。</p></div>
+<div class="win" style="--h:820px"><div class="chrome"><i></i><i></i><i></i><div class="url">trace / new</div></div>
+<div class="app"><aside class="side"><div class="wordmark"><span>Trace</span></div>
+<div class="newbtn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>New trace</div>
+<div class="nav"><svg width="18" height="18" viewBox="0 0 22 22"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="12" y="3" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="3" y="12" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="12" y="12" width="7" height="7" rx="1.5" fill="currentColor"/></svg>Your traces</div>
+<div class="nav"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 4h12v10H3zM6 4V2M12 4V2M3 8h12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>Sketchbook pages</div>
+<div class="sidelabel">Exhibitions</div>
+<div class="ex">Light &amp; Motion <small>6</small></div><div class="ex">Impressions of water <small>4</small></div><div class="ex">Type on the street <small>5</small></div><div class="ex">Fired earth <small>3</small></div>
+<div class="me"><div class="av">AL</div><div><b style="font-weight:600">Alex Lin</b><br><small style="color:var(--lead)">Interaction design, Y2</small></div></div></aside><main class="main"><div class="up"><div>
+<div style="display:flex;align-items:center;gap:12px"><div class="iconbtn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" stroke="#22262C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div><h1>New trace</h1></div>
+<p class="sub" style="margin:8px 0 18px">Add photos, video or a link. Trace sorts them and reads any wall label.</p>
+<div class="drop"><svg width="36" height="36" viewBox="0 0 36 36"><path d="M18 24V8M11 15l7-7 7 7" stroke="#2F63D8" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M6 24v5h24v-5" stroke="#2F63D8" stroke-width="2.6" fill="none"/></svg>
+<b>Drop photos or video here</b><p>JPG, PNG, HEIC or MP4. Up to 20 files.</p>
+<div style="display:flex;gap:8px;margin-top:4px"><span class="chip">Browse files</span><span class="chip">Import from phone</span><span class="chip">Paste a link</span></div></div>
+<div class="shots">
+        <div class="shot">
+          <svg viewBox="0 20 160 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="160" height="160" fill="#0E1116"/><g fill="#8FCBE3">
+            <circle cx="30" cy="40" r="1.6"/><circle cx="50" cy="30" r="1.2"/><circle cx="120" cy="34" r="1.5"/><circle cx="140" cy="60" r="1.2"/><circle cx="24" cy="80" r="1.4"/><circle cx="40" cy="62" r="1"/><circle cx="130" cy="96" r="1.6"/><circle cx="110" cy="70" r="1"/><circle cx="62" cy="48" r="1.3"/><circle cx="100" cy="44" r="1.3"/><circle cx="20" cy="110" r="1.2"/><circle cx="146" cy="120" r="1.2"/></g>
+            <path d="M80 70c10 0 12 12 12 20v30H68V90c0-8 2-20 12-20z" fill="#0E1116" stroke="#2F63D8" stroke-width="1"/><circle cx="80" cy="60" r="8" fill="#0E1116" stroke="#2F63D8"/><path d="M92 86l18-22" stroke="#2F63D8" stroke-width="4" stroke-linecap="round"/>
+            <rect x="0" y="122" width="160" height="38" fill="#171B21"/></svg>
+          <span class="num">1</span><span class="role">Whole work</span>
+        </div>
+        <div class="shot">
+          <svg viewBox="0 20 160 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="160" height="160" fill="#0E1116"/><g fill="#8FCBE3" opacity=".9">
+            <circle cx="40" cy="50" r="3"/><circle cx="64" cy="38" r="2"/><circle cx="96" cy="60" r="3.4"/><circle cx="120" cy="40" r="2.2"/><circle cx="56" cy="90" r="2.6"/><circle cx="110" cy="100" r="2"/><circle cx="80" cy="120" r="3"/><circle cx="30" cy="120" r="2"/><circle cx="134" cy="80" r="2.8"/></g>
+            <path d="M60 160c4-30 30-40 50-46" stroke="#2F63D8" stroke-width="8" stroke-linecap="round" fill="none" opacity=".6"/></svg>
+          <span class="num">2</span><span class="role">Detail</span>
+        </div>
+        <div class="shot" style="background:#F7F7F4">
+          <svg viewBox="0 20 160 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="160" height="160" fill="#E9EAE5"/><rect x="22" y="30" width="116" height="100" rx="3" fill="#fff"/><rect x="34" y="44" width="70" height="8" fill="#22262C"/><rect x="34" y="58" width="44" height="5" fill="#9AA0A6"/><rect x="34" y="76" width="92" height="4" fill="#C3C7C1"/><rect x="34" y="86" width="86" height="4" fill="#C3C7C1"/><rect x="34" y="96" width="90" height="4" fill="#C3C7C1"/><rect x="34" y="106" width="60" height="4" fill="#C3C7C1"/></svg>
+          <span class="num">3</span><span class="role">Wall label</span>
+        </div>
+        <div class="shot">
+          <svg viewBox="0 20 160 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="160" height="160" fill="#0E1116"/><g fill="#8FCBE3" opacity=".7"><circle cx="40" cy="40" r="1.4"/><circle cx="120" cy="50" r="1.4"/><circle cx="70" cy="30" r="1"/><circle cx="130" cy="110" r="1.4"/><circle cx="26" cy="100" r="1.2"/></g><path d="M50 120V84c0-8 6-14 14-14s14 6 14 14v36" fill="none" stroke="#2F63D8"/><path d="M84 120V90c0-6 5-12 12-12s12 6 12 12v30" fill="none" stroke="#2F63D8"/><circle cx="80" cy="80" r="20" fill="rgba(255,255,255,.92)"/><path d="M75 71l14 9-14 9z" fill="#22262C"/></svg>
+          <span class="num">4</span><span class="role">Video 0:08</span>
+        </div>
+      </div>
+<div class="group"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#2F63D8"/><path d="M5 9.2l2.6 2.6L13 6.5" stroke="#fff" stroke-width="2" fill="none"/></svg><span>Grouped as one work, with the label read for title and artist. <a>Edit</a></span></div>
+</div>
+<div class="sheet panel">
+<p class="label">Exhibition</p>
+<div class="ctx"><span class="dot"></span><div style="flex:1;font-size:14px;line-height:1.3"><b>Light &amp; Motion</b><br><span style="color:var(--lead);font-size:13px">Visited today</span></div><span style="color:var(--pencil);font-weight:600;font-size:13px">Change</span></div>
+<p class="label">Focus this trace on</p>
+<div class="chips"><span class="chip on">How it's built</span><span class="chip on">How to rebuild it</span><span class="chip">Concept</span></div>
+<p class="label">No photos of the work?</p>
+<div class="alt">
+<div><svg width="18" height="18" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#22262C" stroke-width="1.6" fill="none"/><path d="M6 8h8M6 11h5" stroke="#22262C" stroke-width="1.6"/></svg>Wall label only<small>Photo or typed</small></div>
+<div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M4 16l2-5 8-8 3 3-8 8z" stroke="#22262C" stroke-width="1.6" fill="none"/></svg>Your sketch<small>Scan of a page</small></div>
+<div><svg width="18" height="18" viewBox="0 0 20 20"><rect x="7" y="2.5" width="6" height="10" rx="3" stroke="#22262C" stroke-width="1.6" fill="none"/><path d="M4 10a6 6 0 0 0 12 0M10 16v2" stroke="#22262C" stroke-width="1.6" fill="none"/></svg>Describe it<small>Text or voice note</small></div>
+</div>
+<div style="margin-top:auto;padding-top:24px"><div class="btn" style="width:100%">Analyze 4 items</div></div>
+</div></div></main></div></div></body></html>

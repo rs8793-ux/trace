@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Trace web</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--vellum:#F2F4F1;--sheet:#FFFFFF;--graphite:#22262C;--lead:#6B7280;--grid:#DCE0DA;--pencil:#2F63D8;--nonphoto:#8FCBE3;--wash:#E7EEFB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#D9DDD7;font-family:"Schibsted Grotesk",system-ui,sans-serif;color:var(--graphite);-webkit-font-smoothing:antialiased;padding:48px}
+.cap{width:1440px;margin:0 auto 16px}.cap h2{font-size:22px;font-weight:700}.cap p{font-size:15px;color:#4B5159;margin-top:4px}
+.win{width:1440px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #B9BEB7,0 40px 80px -30px rgba(20,24,30,.45);background:var(--vellum)}
+.chrome{height:44px;background:#E4E7E2;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #CDD2CB}
+.chrome i{width:12px;height:12px;border-radius:50%;background:#C6CBC4;display:block}
+.chrome .url{margin:0 auto;width:420px;height:28px;border-radius:8px;background:#F6F7F5;font-size:13px;color:#6B7280;display:flex;align-items:center;justify-content:center}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:var(--h)}
+.side{border-right:1px solid var(--grid);background:rgba(255,255,255,.6);padding:22px 18px;display:flex;flex-direction:column;gap:6px}
+.wordmark{font-weight:800;font-size:24px;letter-spacing:-.04em;margin:0 8px 18px}.wordmark span{border-bottom:2px dashed var(--pencil)}
+.nav{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:10px;font-size:15px;font-weight:500;color:#3A3F46}
+.nav.on{background:var(--graphite);color:#fff}
+.newbtn{height:44px;border-radius:22px;background:var(--pencil);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px}
+.sidelabel{font-size:13px;color:var(--lead);margin:18px 12px 4px}
+.ex{font-size:14px;padding:7px 12px;color:#3A3F46;display:flex;justify-content:space-between}.ex small{color:var(--lead)}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--sheet);border:1px solid var(--grid);font-size:14px}
+.me .av{width:34px;height:34px;border-radius:50%;background:var(--wash);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--pencil)}
+.main{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px;position:relative}
+h1{font-size:34px;line-height:1.08;letter-spacing:-.025em;font-weight:800}
+.sub{font-size:16px;color:var(--lead);margin-top:6px}
+.sheet{background:var(--sheet);border:1px solid var(--grid);border-radius:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:17px;font-size:14px;font-weight:500;border:1px solid #C9CEC7;background:var(--sheet);white-space:nowrap}
+.chip.on{background:var(--graphite);color:#fff;border-color:var(--graphite)}
+.chip.pencil{border-color:var(--pencil);color:var(--pencil);background:var(--wash)}
+.btn{height:52px;padding:0 30px;border-radius:26px;background:var(--pencil);color:#fff;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--sheet);color:var(--graphite);border:1.5px solid var(--graphite)}
+.iconbtn{width:38px;height:38px;border-radius:50%;background:var(--sheet);display:grid;place-items:center;border:1px solid var(--grid)}
+.ev{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;font-size:12px;font-weight:600;white-space:nowrap}
+.ev.v{background:var(--graphite);color:#fff}.ev.o{border:1.5px solid var(--graphite)}.ev.i{border:1.5px dashed var(--pencil);color:var(--pencil)}
+/* figure: identical to phone, scaled */
+.figwrap{width:490px;height:616px;margin:4px auto 0}
+.fig{position:relative;width:350px;height:440px;transform:scale(1.4);transform-origin:top left}
+.fig .art2{position:absolute;left:105px;top:118px;border-radius:6px;box-shadow:0 10px 24px -10px rgba(10,13,18,.6)}
+.fig .leaders{position:absolute;left:0;top:0}
+.note{position:absolute;width:118px;display:flex;flex-direction:column;gap:3px}
+.note b{font-size:13.5px;font-weight:700}.note p{font-size:12px;line-height:1.32;color:#454B53}
+.note .ev{align-self:flex-start;margin-top:3px;height:20px;font-size:11px}
+.note.tl{left:0;top:0}.note.tr{right:0;top:0;text-align:right}.note.tr .ev{align-self:flex-end}
+.note.bl{left:0;top:338px}.note.br{right:0;top:338px;text-align:right}.note.br .ev{align-self:flex-end}
+/* report column */
+.rep{width:720px;margin:0 auto;padding:26px 0 130px}
+.reptop{display:flex;justify-content:space-between;align-items:center}
+.crumb{font-size:14px;color:var(--lead);display:flex;gap:10px;align-items:center}
+.rt{font-size:36px;margin-top:6px}
+.by{font-size:16px;color:var(--lead);margin-top:4px}
+.sum{font-size:17px;line-height:1.5;margin-top:12px;max-width:660px}
+.more{font-size:15px;font-weight:600;color:var(--pencil);margin-top:10px}
+.qcards{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px;margin-top:20px}
+.qc{padding:16px;border-radius:16px;background:var(--sheet);border:1px solid var(--grid);display:flex;flex-direction:column;gap:7px}
+.qc .t{font-size:13px;font-weight:600;color:var(--pencil)}.qc p{font-size:15px;line-height:1.4;font-weight:500}
+.qc.ask2{border:1.5px dashed var(--pencil)}.qc .chips{gap:6px;margin-top:4px}.qc .chip{height:30px;font-size:13px;padding:0 11px}
+.inputdock{position:absolute;left:0;right:0;bottom:0;padding:16px 0 22px;background:linear-gradient(rgba(242,244,241,0),rgba(242,244,241,.97) 30%)}
+.field{width:720px;margin:0 auto;display:flex;align-items:center;gap:8px;height:58px;border-radius:29px;background:var(--sheet);border:1.5px solid var(--graphite);padding:0 7px 0 22px}
+.field span{flex:1;font-size:16px;color:#8A9098}.field .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}.field .send{background:var(--pencil)}
+.hint{width:720px;margin:8px auto 0;font-size:12.5px;color:var(--lead);text-align:center}
+/* upload */
+.up{display:grid;grid-template-columns:1fr 380px;gap:28px;padding:30px 40px 40px}
+.drop{border:2px dashed #9FB4E6;border-radius:20px;background:rgba(231,238,251,.6);height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.drop b{font-size:19px}.drop p{font-size:14px;color:var(--lead)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.shot{border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#111}
+.shot svg{display:block}
+.shot .role{position:absolute;left:8px;bottom:8px;height:24px;padding:0 9px;border-radius:12px;background:rgba(255,255,255,.95);font-size:12px;font-weight:600;display:flex;align-items:center}
+.shot .num{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--pencil);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.group{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--wash);font-size:14px}
+.group a{color:var(--pencil);font-weight:600}
+.panel{padding:22px;display:flex;flex-direction:column}
+.label{font-size:14px;font-weight:600;margin:18px 0 10px}.label:first-child{margin-top:0}
+.ctx{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--grid);background:var(--vellum)}
+.ctx .dot{width:8px;height:8px;border-radius:50%;background:#2E9E62}
+.alt{display:flex;flex-direction:column;gap:8px}
+.alt div{padding:11px 14px;border-radius:12px;background:var(--vellum);border:1px solid var(--grid);font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+.alt small{font-weight:400;color:var(--lead);margin-left:auto;font-size:12.5px}
+/* history */
+.hist{padding:30px 40px}
+.htop{display:flex;justify-content:space-between;align-items:flex-end}
+.search{display:flex;align-items:center;gap:10px;width:440px;height:48px;border-radius:24px;background:var(--sheet);border:1px solid var(--grid);padding:0 18px;font-size:15px}
+.link{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--graphite);color:#fff;display:flex;gap:14px;align-items:center}
+.link p{font-size:15px}.link .stack{display:flex}.link .stack i{width:34px;height:34px;border-radius:9px;border:2px solid var(--graphite);margin-left:-10px;display:block}.link .stack i:first-child{margin-left:0}
+.link .go{margin-left:auto;font-size:14px;font-weight:600;color:#BFD0F6}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
+.tile .img{border-radius:14px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.tile .img svg{display:block;width:100%;height:100%}
+.tile b{font-size:15px;font-weight:600;display:block;margin-top:9px}.tile small{font-size:13px;color:var(--lead)}
+.tile .flag{position:absolute;top:10px;left:10px;height:22px;padding:0 8px;border-radius:11px;background:rgba(255,255,255,.95);font-size:11px;font-weight:700;display:flex;align-items:center}
+</style></head><body>
+<div class="cap"><h2>网页版 ② 分析报告</h2><p>格式与手机版一致：作品居中，四周引线标注；下方是总结、问题卡片和补充输入框。示例内容。</p></div>
+<div class="win" style="--h:1170px"><div class="chrome"><i></i><i></i><i></i><div class="url">trace / murmur-field</div></div>
+<div class="app"><aside class="side"><div class="wordmark"><span>Trace</span></div>
+<div class="newbtn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>New trace</div>
+<div class="nav on"><svg width="18" height="18" viewBox="0 0 22 22"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="12" y="3" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="3" y="12" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="12" y="12" width="7" height="7" rx="1.5" fill="currentColor"/></svg>Your traces</div>
+<div class="nav"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 4h12v10H3zM6 4V2M12 4V2M3 8h12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>Sketchbook pages</div>
+<div class="sidelabel">Exhibitions</div>
+<div class="ex">Light &amp; Motion <small>6</small></div><div class="ex">Impressions of water <small>4</small></div><div class="ex">Type on the street <small>5</small></div><div class="ex">Fired earth <small>3</small></div>
+<div class="me"><div class="av">AL</div><div><b style="font-weight:600">Alex Lin</b><br><small style="color:var(--lead)">Interaction design, Y2</small></div></div></aside><main class="main"><div class="rep">
+<div class="reptop"><div class="crumb"><div class="iconbtn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" stroke="#22262C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>Light &amp; Motion</div><div style="display:flex;gap:8px"><div class="iconbtn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2h8v12l-4-3-4 3z" stroke="#22262C" stroke-width="1.6" fill="none"/></svg></div><div class="iconbtn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v9M4 6l4-4 4 4M3 10v4h10v-4" stroke="#22262C" stroke-width="1.6" fill="none"/></svg></div></div></div>
+<div class="figwrap"><div class="fig">
+        <svg class="art2" viewBox="0 0 140 200" width="140" height="200">
+          <defs><radialGradient id="g2" cx="55%" cy="40%" r="70%"><stop offset="0" stop-color="#1C2533"/><stop offset="1" stop-color="#0A0D12"/></radialGradient></defs>
+          <rect width="140" height="200" fill="url(#g2)"/>
+          <rect y="172" width="140" height="28" fill="#13171D"/>
+          <rect x="12" y="6" width="22" height="10" rx="2" fill="#3A414B"/><circle cx="27" cy="11" r="2.6" fill="#C9D6E6"/>
+          <rect x="80" y="5" width="28" height="9" rx="2" fill="#3A414B"/><circle cx="90" cy="9.5" r="2" fill="#8FCBE3"/>
+          <path d="M94 14 L50 172 M94 14 L136 172" stroke="#8FCBE3" stroke-width=".6" stroke-dasharray="2 3" opacity=".5"/>
+          <g fill="#8FCBE3"><circle cx="16" cy="40" r="1.2"/><circle cx="40" cy="30" r="1"/><circle cx="20" cy="80" r="1.3"/><circle cx="128" cy="40" r="1.1"/><circle cx="130" cy="120" r="1.3"/><circle cx="14" cy="130" r="1"/><circle cx="60" cy="50" r="1"/><circle cx="124" cy="150" r="1.1"/><circle cx="34" cy="160" r="1.2"/></g>
+          <g fill="#C7E6F2"><circle cx="100" cy="64" r="2.6"/><circle cx="114" cy="72" r="2.2"/><circle cx="106" cy="84" r="2.8"/><circle cx="118" cy="58" r="1.8"/><circle cx="94" cy="76" r="1.6"/><circle cx="122" cy="86" r="1.6"/></g>
+          <circle cx="108" cy="72" r="20" stroke="#8FCBE3" stroke-width=".8" fill="none" stroke-dasharray="1.5 3.5" opacity=".7"/>
+          <circle cx="60" cy="118" r="9" fill="#05070A"/>
+          <path d="M44 200v-56c0-9 7-15 16-15s16 6 16 15v56z" fill="#05070A"/>
+          <path d="M72 138 L98 92" stroke="#05070A" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+        <svg class="leaders" viewBox="0 0 350 440" width="350" height="440">
+          <g stroke="#2F63D8" stroke-width="1.4" fill="none">
+            <path d="M60 108 L132 129"/><path d="M290 108 L195 127"/><path d="M60 330 L165 274"/><path d="M290 330 L213 190"/>
+          </g>
+          <g fill="#fff" stroke="#2F63D8" stroke-width="2"><circle cx="132" cy="129" r="5"/><circle cx="195" cy="127" r="5"/><circle cx="165" cy="274" r="5"/><circle cx="213" cy="190" r="5"/></g>
+        </svg>
+        <div class="note tl"><b>Projector</b><p>One short-throw unit, no visible seam</p><span class="ev i">Inferred</span></div>
+        <div class="note tr"><b>Depth camera</b><p>Tracks bodies in the dark, overhead</p><span class="ev i">Inferred</span></div>
+        <div class="note bl"><b>Body as input</b><p>Raised hand scatters particles, about 0.2 s lag</p><span class="ev o">Observed</span></div>
+        <div class="note br"><b>Particle system</b><p>Built in TouchDesigner, per studio notes</p><span class="ev v">Verified</span></div>
+      </div></div>
+<h1 class="rt">Murmur Field</h1>
+<p class="by">Studio Ostra, 2025. Interactive projection</p>
+<p class="sum">A ceiling depth camera likely tracks you; a real-time particle system scatters around your hand. You can rebuild a simple version with a webcam and p5.js.</p>
+<p class="more">Full breakdown and rebuild path</p>
+<div class="qcards">
+<div class="qc ask2"><span class="t">Not sure, can you check?</span><p>Did it react when you stood completely still?</p><div class="chips"><span class="chip pencil">No</span><span class="chip">Yes</span><span class="chip">Didn't try</span></div></div>
+<div class="qc"><span class="t">Try it in the room</span><p>Wave slowly, then fast. Does the lag change?</p></div>
+<div class="qc"><span class="t">Compare</span><p>2 works you traced also use depth sensing.</p></div>
+</div></div>
+<div class="inputdock"><div class="field"><span>Add what you know, e.g. what the guide said</span><div class="ic"><svg width="18" height="18" viewBox="0 0 20 20"><rect x="7" y="2.5" width="6" height="10" rx="3" stroke="#22262C" stroke-width="1.7" fill="none"/><path d="M4 10a6 6 0 0 0 12 0M10 16v2" stroke="#22262C" stroke-width="1.7" fill="none"/></svg></div><div class="ic"><svg width="18" height="18" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" stroke="#22262C" stroke-width="1.7" fill="none"/><circle cx="7.5" cy="8" r="1.6" fill="#22262C"/><path d="M3 15l5-5 4 4 2-2 3.5 3.5" stroke="#22262C" stroke-width="1.7" fill="none"/></svg></div><div class="ic send"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div></div></div></main></div></div></body></html>

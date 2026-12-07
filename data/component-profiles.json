@@ -1,0 +1,1186 @@
+{
+ "version": 1,
+ "note": "Trace's own component and process library for product design and installation hardware. Capability scale per cue: 2 strong fit, 1 partly, -1 weak, -2 contradicts. Each profile links one public source that was reachable when imported. Add parts or cues here, then run `npm run db:components`.",
+ "cues": [
+  {
+   "id": "seam_line",
+   "kind": "look",
+   "label": "A seam where two shells meet",
+   "zh": "(?<!没有|看不到|无)(接缝|分模线|合缝|拼缝)",
+   "en": "(?<!no )(?<!no visible )seam(?!less)|parting line|split line|two halves"
+  },
+  {
+   "id": "molded_plastic",
+   "kind": "look",
+   "label": "Smooth molded plastic body",
+   "zh": "塑料|注塑|塑胶|ABS|聚碳酸酯",
+   "en": "plastic|molded|moulded|ABS|polycarbonate"
+  },
+  {
+   "id": "soft_grip",
+   "kind": "look",
+   "label": "Soft rubbery grip areas",
+   "zh": "软胶|橡胶|包胶|防滑|硅胶",
+   "en": "rubber(y)? grip|soft[- ]touch|grippy|overmold|silicone"
+  },
+  {
+   "id": "metal_unibody",
+   "kind": "look",
+   "label": "One-piece metal body, no seams",
+   "zh": "一体成型|金属一体|整块金属|铝合金",
+   "en": "unibody|one[- ]piece metal|machined metal|solid aluminium|solid aluminum"
+  },
+  {
+   "id": "anodized_finish",
+   "kind": "look",
+   "label": "Matte colored metal finish",
+   "zh": "阳极|磨砂金属|拉丝|金属.{0,4}(颜色|彩色)",
+   "en": "anodi[sz]ed|brushed (metal|aluminium|aluminum)|matte metal|bead[- ]blast"
+  },
+  {
+   "id": "bent_sheet",
+   "kind": "look",
+   "label": "Folded thin metal edges",
+   "zh": "钣金|折弯|弯折.{0,3}金属|金属板",
+   "en": "sheet metal|folded metal|bent metal|press brake"
+  },
+  {
+   "id": "layer_lines",
+   "kind": "look",
+   "label": "Fine stacked layer lines",
+   "zh": "层纹|打印纹|一层一层|3D ?打印",
+   "en": "layer lines|3D[- ]print|printed layers|FDM"
+  },
+  {
+   "id": "crisp_resin_detail",
+   "kind": "look",
+   "label": "Very crisp, smooth resin detail",
+   "zh": "树脂|光固化|细节很精细",
+   "en": "resin|SLA|stereolithograph"
+  },
+  {
+   "id": "visible_screws",
+   "kind": "look",
+   "label": "Visible screws or screw holes",
+   "zh": "螺丝|螺钉|螺孔",
+   "en": "screws?|screw holes?|bolts?"
+  },
+  {
+   "id": "no_fasteners",
+   "kind": "look",
+   "label": "No visible screws or clips",
+   "zh": "看不到螺丝|没有螺丝|无螺丝|看不到接缝|没有接缝|无缝",
+   "en": "no (visible )?(screws|seams?)|no fasteners|seamless"
+  },
+  {
+   "id": "fabric_cover",
+   "kind": "look",
+   "label": "Fabric-covered surface",
+   "zh": "布面|织物|针织|面料",
+   "en": "fabric|knit|textile|cloth[- ]covered"
+  },
+  {
+   "id": "grille_holes",
+   "kind": "look",
+   "label": "A grille of small holes or slots",
+   "zh": "网孔|小孔|格栅|喇叭孔|出音孔",
+   "en": "grille|grill|perforat|speaker holes|vent(s|ilation)? (holes|slots)"
+  },
+  {
+   "id": "light_line",
+   "kind": "look",
+   "label": "A glowing line, ring or edge",
+   "zh": "光圈|光带|灯带|光条|发光.{0,3}(边|圈|线)|导光",
+   "en": "light (ring|strip|bar|line)|glowing (edge|ring|line)|light guide|LED strip"
+  },
+  {
+   "id": "touch_surface",
+   "kind": "look",
+   "label": "Flat touch surface or touchpad",
+   "zh": "触摸板|触控|触摸屏|触摸面",
+   "en": "touch ?pad|touch ?screen|touch surface|capacitive"
+  },
+  {
+   "id": "screen",
+   "kind": "look",
+   "label": "A display screen",
+   "zh": "屏幕|显示屏|液晶|OLED",
+   "en": "screen|display|LCD|OLED"
+  },
+  {
+   "id": "push_buttons",
+   "kind": "look",
+   "label": "Hard push buttons",
+   "zh": "按键|按钮|按下去",
+   "en": "buttons?|keys?|press(es|ed)? (down|in)"
+  },
+  {
+   "id": "rubber_keys",
+   "kind": "look",
+   "label": "Soft rubber keys",
+   "zh": "硅胶按键|软按键|橡胶按键",
+   "en": "rubber (keys|buttons)|silicone (keys|buttons)|membrane"
+  },
+  {
+   "id": "dial_knob",
+   "kind": "look",
+   "label": "A dial or knob",
+   "zh": "旋钮|转盘|滚轮",
+   "en": "knob|dial|scroll wheel|rotary"
+  },
+  {
+   "id": "thumbstick",
+   "kind": "look",
+   "label": "A thumbstick or joystick",
+   "zh": "摇杆|操纵杆",
+   "en": "thumb ?stick|joystick|analog stick"
+  },
+  {
+   "id": "port",
+   "kind": "look",
+   "label": "A charging or data port",
+   "zh": "接口|充电口|USB|Type-?C",
+   "en": "USB|port|charging (port|socket)|type[- ]c"
+  },
+  {
+   "id": "bent_wood",
+   "kind": "look",
+   "label": "Curved wood or plywood",
+   "zh": "弯曲木|弯木|曲木|胶合板|多层板",
+   "en": "bent (wood|plywood)|curved (wood|plywood)|plywood|steam[- ]bent"
+  },
+  {
+   "id": "wood_joint",
+   "kind": "look",
+   "label": "Visible wood joinery",
+   "zh": "榫卯|榫|木结构|木头拼接",
+   "en": "mortise|tenon|joinery|dovetail|dowel"
+  },
+  {
+   "id": "tube_frame",
+   "kind": "look",
+   "label": "Bent metal tube frame",
+   "zh": "钢管|金属管|管材",
+   "en": "tubular steel|steel tube|metal tube|bent tube"
+  },
+  {
+   "id": "slot_frame",
+   "kind": "look",
+   "label": "Aluminium bars with slots",
+   "zh": "铝型材|型材框架|铝框架",
+   "en": "extrusion|t-slot|aluminium profile|aluminum profile|80/20"
+  },
+  {
+   "id": "cut_panels",
+   "kind": "look",
+   "label": "Flat laser-cut panels with crisp edges",
+   "zh": "激光切割|亚克力板|切割板",
+   "en": "laser[- ]cut|acrylic (panel|sheet)|plexiglass"
+  },
+  {
+   "id": "projector_seen",
+   "kind": "look",
+   "label": "A projector or lens in the space",
+   "zh": "投影仪|投影机|镜头",
+   "en": "projector|lens on the (ceiling|wall)"
+  },
+  {
+   "id": "led_pixels",
+   "kind": "look",
+   "label": "Individual LED points",
+   "zh": "LED|灯珠|像素灯",
+   "en": "LEDs|LED pixels|neopixel|light points"
+  },
+  {
+   "id": "vibrates",
+   "kind": "context",
+   "label": "It vibrates or gives a buzz",
+   "zh": "震动|振动|嗡嗡|触感反馈",
+   "en": "vibrat|buzz|rumble|haptic"
+  },
+  {
+   "id": "rechargeable",
+   "kind": "context",
+   "label": "Runs on a rechargeable battery",
+   "zh": "充电|电池|无线供电|续航",
+   "en": "recharg|battery|cordless"
+  },
+  {
+   "id": "makes_sound",
+   "kind": "context",
+   "label": "Plays sound",
+   "zh": "发声|播放声音|音乐|喇叭|音箱",
+   "en": "plays? (sound|music)|speaker|audio"
+  },
+  {
+   "id": "listens",
+   "kind": "context",
+   "label": "Listens to voice or sound",
+   "zh": "语音|听到|声控|麦克风",
+   "en": "voice|microphone|listens|sound[- ]activated"
+  },
+  {
+   "id": "clicks",
+   "kind": "context",
+   "label": "Clicks when pressed",
+   "zh": "咔哒|咔嗒|手感清脆|有段落感",
+   "en": "click(s|y)?|tactile (feel|bump)"
+  },
+  {
+   "id": "endless_turn",
+   "kind": "context",
+   "label": "Turns endlessly without a stop",
+   "zh": "无限旋转|一直转|没有尽头",
+   "en": "turns? endlessly|infinite (rotation|scroll)|no end stop"
+  },
+  {
+   "id": "wireless",
+   "kind": "context",
+   "label": "Connects wirelessly",
+   "zh": "蓝牙|无线|WiFi|Wi-Fi",
+   "en": "bluetooth|wireless|wi-?fi"
+  },
+  {
+   "id": "moves_itself",
+   "kind": "context",
+   "label": "Moves by itself",
+   "zh": "自己动|会动|电机|马达|旋转起来",
+   "en": "moves (by )?itself|motor(ised|ized)?|kinetic|spins"
+  },
+  {
+   "id": "light_reacts",
+   "kind": "context",
+   "label": "Light changes when you interact",
+   "zh": "灯光变化|亮起|灯会变",
+   "en": "lights? (up|change|react)"
+  },
+  {
+   "id": "waterproof",
+   "kind": "context",
+   "label": "Sealed or waterproof",
+   "zh": "防水|密封",
+   "en": "waterproof|water[- ]resistant|sealed"
+  },
+  {
+   "id": "folds",
+   "kind": "context",
+   "label": "Folds or stacks",
+   "zh": "折叠|可叠放|收起",
+   "en": "fold(s|ing|able)|stack(s|able)|collaps"
+  },
+  {
+   "id": "light_weight",
+   "kind": "context",
+   "label": "Feels very light",
+   "zh": "很轻|轻巧|重量很轻",
+   "en": "light ?weight|very light"
+  },
+  {
+   "id": "heavy_solid",
+   "kind": "context",
+   "label": "Feels heavy and solid",
+   "zh": "很重|沉|厚实",
+   "en": "heavy|solid feel|hefty"
+  }
+ ],
+ "components": [
+  {
+   "id": "injection_molded_shell",
+   "name": "Injection-molded plastic shell",
+   "domain": "housing",
+   "shape": "shell",
+   "aka": [
+    "ABS / PC housing",
+    "Two-part enclosure"
+   ],
+   "role": "The outer body, usually two halves that close around the electronics.",
+   "looksLike": "Even wall thickness, a thin parting line where the halves meet, small draft on vertical walls, often a textured or glossy finish.",
+   "process": "Molten plastic is injected into a steel mold. Most devices use two shells, joined by snap-fits or screws into molded bosses.",
+   "tryIt": "Model two shells with 2 mm walls and print them; add a 0.5 mm lip so the halves locate on each other.",
+   "test": "Look along the edge for a fine seam and tiny ejector-pin circles inside a battery or port opening.",
+   "capabilities": {
+    "seam_line": 2,
+    "molded_plastic": 2,
+    "visible_screws": 1,
+    "no_fasteners": 1,
+    "light_weight": 1,
+    "metal_unibody": -2,
+    "layer_lines": -1
+   },
+   "source": {
+    "title": "Injection moulding",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Injection_moulding"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "overmolded_grip",
+   "name": "Overmolded soft-touch grip",
+   "domain": "housing",
+   "shape": "shell",
+   "aka": [
+    "Two-shot molding",
+    "TPE overmold"
+   ],
+   "role": "A soft rubbery layer molded onto a rigid plastic part for grip and comfort.",
+   "looksLike": "Rubbery zones that sit flush with the hard plastic, often on handles and sides, with a crisp boundary between the two materials.",
+   "process": "A rigid part is molded first, then a soft TPE or silicone is molded over it in a second shot so the two bond.",
+   "tryIt": "Print a hard handle and cast silicone into a printed mold around it; compare the grip to the bare print.",
+   "test": "Press the soft zone with a fingernail. It dents and recovers, and you cannot peel it off at the edge.",
+   "capabilities": {
+    "soft_grip": 2,
+    "molded_plastic": 1,
+    "seam_line": 1,
+    "waterproof": 1
+   },
+   "source": {
+    "title": "Overmolding",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Overmolding"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "cnc_unibody",
+   "name": "CNC-machined aluminium unibody",
+   "domain": "housing",
+   "shape": "shell",
+   "aka": [
+    "Milled aluminium",
+    "Unibody"
+   ],
+   "role": "A single structural body cut from a block of metal, stiff enough to carry the parts inside.",
+   "looksLike": "One continuous metal piece, crisp chamfers, no parting line, cutouts for buttons and ports.",
+   "process": "A CNC mill removes material from a solid billet; the part is then bead-blasted and anodized.",
+   "tryIt": "Mill or have a small aluminium tray machined; compare the stiffness with a 3D-printed tray of the same size.",
+   "test": "Tap it: it sounds solid and feels cold. Look for one piece with no seam running around the edge.",
+   "capabilities": {
+    "metal_unibody": 2,
+    "anodized_finish": 2,
+    "no_fasteners": 1,
+    "heavy_solid": 2,
+    "seam_line": -2,
+    "molded_plastic": -2,
+    "light_weight": -1
+   },
+   "source": {
+    "title": "Numerical control",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Numerical_control"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "anodized_finish",
+   "name": "Anodized metal finish",
+   "domain": "finish",
+   "shape": "shell",
+   "aka": [
+    "Type II anodizing",
+    "Bead-blast and anodize"
+   ],
+   "role": "A hard, colored oxide layer on aluminium that resists scratches.",
+   "looksLike": "Matte or satin colored metal; color is in the surface, not a paint layer that chips.",
+   "process": "Aluminium is electrolytically oxidized, dyed and sealed, often after bead blasting for a matte texture.",
+   "tryIt": "Compare a painted and an anodized aluminium sample under a scratch test.",
+   "test": "Check a worn edge: anodizing wears to bare silver metal without a raised paint edge.",
+   "capabilities": {
+    "anodized_finish": 2,
+    "metal_unibody": 1,
+    "bent_sheet": 1,
+    "molded_plastic": -2
+   },
+   "source": {
+    "title": "Anodizing",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Anodizing"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "sheet_metal",
+   "name": "Bent sheet metal",
+   "domain": "structure",
+   "shape": "panel",
+   "aka": [
+    "Press-brake folding",
+    "Steel or aluminium sheet"
+   ],
+   "role": "Thin metal panels folded into brackets, chassis or cabinets.",
+   "looksLike": "Uniform thin walls, rounded bend lines, relief cuts at corners, often with rivets or screws.",
+   "process": "Flat sheet is laser or punch cut, then folded on a press brake; parts are joined by rivets, screws or spot welds.",
+   "tryIt": "Score and fold thin aluminium or card to prototype the flat pattern before ordering a bent part.",
+   "test": "Look at an edge: a sheet part shows one uniform thickness and a rounded inside bend.",
+   "capabilities": {
+    "bent_sheet": 2,
+    "visible_screws": 1,
+    "anodized_finish": 1,
+    "heavy_solid": 1,
+    "metal_unibody": -1,
+    "molded_plastic": -1
+   },
+   "source": {
+    "title": "Sheet metal",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sheet_metal"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "die_cast",
+   "name": "Die-cast metal part",
+   "domain": "structure",
+   "shape": "shell",
+   "aka": [
+    "Zinc or aluminium die casting"
+   ],
+   "role": "A complex metal part made in high volume, often a heavy frame or base.",
+   "looksLike": "Metal with molded-looking curves and ribs, a parting line, and a painted or plated surface.",
+   "process": "Molten zinc or aluminium is forced into a steel die under pressure, then trimmed and finished.",
+   "tryIt": "Model the part with ribs and bosses like a plastic part, but with thicker walls and generous radii.",
+   "test": "It is heavy for its size and shows a faint seam like plastic, but feels cold and rings when tapped.",
+   "capabilities": {
+    "heavy_solid": 2,
+    "seam_line": 1,
+    "metal_unibody": -1,
+    "molded_plastic": -1
+   },
+   "source": {
+    "title": "Die casting",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Die_casting"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "fdm_print",
+   "name": "FDM 3D-printed part",
+   "domain": "prototype",
+   "shape": "shell",
+   "aka": [
+    "Fused filament",
+    "PLA / PETG print"
+   ],
+   "role": "A prototype or low-volume part printed layer by layer.",
+   "looksLike": "Fine horizontal layer lines, slight stair-stepping on curves, sometimes support marks underneath.",
+   "process": "A heated nozzle extrudes plastic filament in layers following a sliced 3D model.",
+   "tryIt": "Print your enclosure first; it is the fastest way to check fit before any mold.",
+   "test": "Look at a curved surface in raking light for regular layer ridges.",
+   "capabilities": {
+    "layer_lines": 2,
+    "light_weight": 1,
+    "seam_line": -1,
+    "metal_unibody": -2
+   },
+   "source": {
+    "title": "Fused filament fabrication",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Fused_filament_fabrication"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "sla_print",
+   "name": "SLA resin print",
+   "domain": "prototype",
+   "shape": "shell",
+   "aka": [
+    "Stereolithography",
+    "Resin print"
+   ],
+   "role": "High-detail prototype or display model printed from liquid resin.",
+   "looksLike": "Very smooth surfaces and sharp small details, sometimes tiny support nubs.",
+   "process": "A laser or screen cures liquid photopolymer resin layer by layer.",
+   "tryIt": "Print small detailed parts such as buttons or lenses in resin and the large shells in FDM.",
+   "test": "Look for tiny dots where supports were snapped off; layer lines are almost invisible.",
+   "capabilities": {
+    "crisp_resin_detail": 2,
+    "layer_lines": 1,
+    "molded_plastic": 1
+   },
+   "source": {
+    "title": "Stereolithography",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Stereolithography"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "pcb_mcu",
+   "name": "Main circuit board (PCB) with microcontroller",
+   "domain": "electronics",
+   "shape": "board",
+   "aka": [
+    "Main board",
+    "MCU + Bluetooth module"
+   ],
+   "role": "Reads the inputs, runs the logic and drives lights, sound and motors.",
+   "looksLike": "Not visible from outside; implied by any buttons, lights, sound or wireless connection.",
+   "process": "Components are soldered onto a printed circuit board; a microcontroller runs the firmware.",
+   "tryIt": "Prototype the behavior with an Arduino or ESP32 on a breadboard before designing a board.",
+   "test": "Count what responds electronically (lights, sound, wireless). Each one needs a connection to this board.",
+   "capabilities": {
+    "push_buttons": 1,
+    "touch_surface": 1,
+    "screen": 1,
+    "light_reacts": 2,
+    "wireless": 2,
+    "makes_sound": 1,
+    "port": 1,
+    "vibrates": 1
+   },
+   "source": {
+    "title": "PCB basics",
+    "organization": "SparkFun",
+    "url": "https://learn.sparkfun.com/tutorials/pcb-basics/all"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "li_battery",
+   "name": "Lithium-ion / LiPo battery pack",
+   "domain": "power",
+   "shape": "block",
+   "aka": [
+    "Pouch cell",
+    "18650 cell"
+   ],
+   "role": "Stores energy so the product works without a cable.",
+   "looksLike": "Not visible; implied by charging, cordless use or a charging port.",
+   "process": "A flat pouch cell or cylindrical cells with a protection circuit, charged through USB.",
+   "tryIt": "Use a LiPo with a charger board (for example a USB-C charging module) in your prototype.",
+   "test": "Ask whether it is charged or plugged in. Cordless use and a charging port point to an internal battery.",
+   "capabilities": {
+    "rechargeable": 2,
+    "port": 1,
+    "wireless": 1,
+    "heavy_solid": 1
+   },
+   "source": {
+    "title": "Li-Ion and LiPoly batteries",
+    "organization": "Adafruit",
+    "url": "https://learn.adafruit.com/li-ion-and-lipoly-batteries"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "haptic_motor",
+   "name": "Haptic vibration motor (ERM or LRA)",
+   "domain": "output",
+   "shape": "cylinder",
+   "aka": [
+    "Eccentric rotating mass",
+    "Linear resonant actuator"
+   ],
+   "role": "Creates vibration feedback you feel in your hand.",
+   "looksLike": "Not visible; a buzz or click you feel rather than hear.",
+   "process": "An ERM spins an off-center weight; an LRA moves a mass on a spring for crisper taps.",
+   "tryIt": "Drive a coin vibration motor from a microcontroller pin through a transistor.",
+   "test": "A crisp, short tap suggests an LRA; a softer rumble that ramps up suggests an ERM.",
+   "capabilities": {
+    "vibrates": 2
+   },
+   "source": {
+    "title": "Haptic technology",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Haptic_technology"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "dome_switch",
+   "name": "Tactile dome switches under buttons",
+   "domain": "input",
+   "shape": "disc",
+   "aka": [
+    "Metal dome",
+    "Tact switch"
+   ],
+   "role": "Gives each button its click and closes a contact on the board.",
+   "looksLike": "Hard buttons with a clear click and a short travel.",
+   "process": "A metal or rubber dome collapses under the button and touches traces on the PCB.",
+   "tryIt": "Use 6 mm tact switches under printed button caps.",
+   "test": "Press slowly: a sudden snap halfway through the travel is the dome collapsing.",
+   "capabilities": {
+    "push_buttons": 2,
+    "clicks": 2,
+    "rubber_keys": 1
+   },
+   "source": {
+    "title": "Keyboard technology",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Keyboard_technology"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "silicone_keypad",
+   "name": "Silicone rubber keypad",
+   "domain": "input",
+   "shape": "panel",
+   "aka": [
+    "Membrane keypad",
+    "Rubber dome sheet"
+   ],
+   "role": "One molded rubber sheet that forms several buttons at once.",
+   "looksLike": "Soft, slightly matte keys that move together as one sheet; a gentle, quiet press.",
+   "process": "Silicone is compression molded with carbon pills under each key that bridge contacts on the board.",
+   "tryIt": "Cast a small silicone sheet with raised keys over printed contacts.",
+   "test": "Press the edge of one key: neighbouring keys flex slightly with it.",
+   "capabilities": {
+    "rubber_keys": 2,
+    "push_buttons": 1,
+    "soft_grip": 1,
+    "waterproof": 1,
+    "clicks": -1
+   },
+   "source": {
+    "title": "Membrane keyboard",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Membrane_keyboard"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "capacitive_touch",
+   "name": "Capacitive touch surface",
+   "domain": "input",
+   "shape": "panel",
+   "aka": [
+    "Touchpad",
+    "Touch sensor electrode"
+   ],
+   "role": "Senses a finger through glass or plastic without moving parts.",
+   "looksLike": "A flat panel with no moving keys that responds to a light touch or swipe.",
+   "process": "Electrodes behind the surface measure the change in capacitance when a finger comes near.",
+   "tryIt": "Put copper tape behind a thin acrylic sheet and read it with an MPR121 board.",
+   "test": "Touch it with a gloved hand or a pencil. Capacitive surfaces usually ignore both.",
+   "capabilities": {
+    "touch_surface": 2,
+    "screen": 1,
+    "no_fasteners": 1,
+    "push_buttons": -1
+   },
+   "source": {
+    "title": "Touchscreen",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Touchscreen"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "display_module",
+   "name": "Display module (LCD or OLED)",
+   "domain": "output",
+   "shape": "panel",
+   "aka": [
+    "TFT LCD",
+    "OLED panel"
+   ],
+   "role": "Shows images or information.",
+   "looksLike": "A glass window with pixels; OLED blacks are fully dark, LCD blacks glow slightly.",
+   "process": "A display panel and driver connect to the main board by a flat flex cable.",
+   "tryIt": "Use a small SPI OLED or TFT with a microcontroller to test the layout.",
+   "test": "Look at a black area in a dark room: true black suggests OLED, a faint glow suggests LCD.",
+   "capabilities": {
+    "screen": 2,
+    "touch_surface": 1,
+    "light_reacts": 1
+   },
+   "source": {
+    "title": "OLED",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/OLED"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "rotary_encoder",
+   "name": "Rotary encoder",
+   "domain": "input",
+   "shape": "cylinder",
+   "aka": [
+    "Incremental encoder",
+    "Detented knob"
+   ],
+   "role": "Reads turning a knob step by step without an end stop.",
+   "looksLike": "A knob that turns endlessly, often with small clicks per step.",
+   "process": "Two offset contacts or optical sensors produce pulses whose order gives the turning direction.",
+   "tryIt": "Wire an EC11 encoder to two microcontroller pins and count steps.",
+   "test": "Keep turning: an encoder never reaches an end, while a potentiometer stops after about 300°.",
+   "capabilities": {
+    "dial_knob": 2,
+    "endless_turn": 2,
+    "clicks": 1
+   },
+   "source": {
+    "title": "Rotary encoder",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rotary_encoder"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "potentiometer",
+   "name": "Potentiometer (knob or stick)",
+   "domain": "input",
+   "shape": "cylinder",
+   "aka": [
+    "Rotary pot",
+    "Analog stick module"
+   ],
+   "role": "Reads a position as a variable value; two pots at right angles make a thumbstick.",
+   "looksLike": "A knob with a start and end stop, or a thumbstick that springs back to center.",
+   "process": "A wiper slides along a resistive track and the voltage gives the position.",
+   "tryIt": "Use a 10 kΩ pot or a joystick module on an analog input.",
+   "test": "Turn the knob to its end: a hard stop indicates a potentiometer.",
+   "capabilities": {
+    "thumbstick": 2,
+    "dial_knob": 1,
+    "endless_turn": -2
+   },
+   "source": {
+    "title": "Potentiometer",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Potentiometer"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "led_light_guide",
+   "name": "LEDs with a light guide or diffuser",
+   "domain": "output",
+   "shape": "ring",
+   "aka": [
+    "Light pipe",
+    "Diffuser"
+   ],
+   "role": "Spreads a few LEDs into an even glowing line, ring or edge.",
+   "looksLike": "A smooth glowing strip or ring without visible bright dots.",
+   "process": "LEDs on the board shine into a clear or frosted molded part that carries and spreads the light.",
+   "tryIt": "Shine an LED into the edge of frosted acrylic and see how evenly it spreads.",
+   "test": "Look at it from a low angle: brighter spots near the LEDs show where the light enters.",
+   "capabilities": {
+    "light_line": 2,
+    "light_reacts": 1,
+    "led_pixels": -1
+   },
+   "source": {
+    "title": "Light tube",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Light_tube"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "addressable_leds",
+   "name": "Addressable LED strip or pixels",
+   "domain": "output",
+   "shape": "strip",
+   "aka": [
+    "NeoPixel / WS2812",
+    "LED matrix"
+   ],
+   "role": "Many individually controlled color lights for animated light effects.",
+   "looksLike": "Rows of separate light points that change color one by one.",
+   "process": "Each LED has a tiny controller; one data line from a microcontroller sets every pixel.",
+   "tryIt": "Drive a short WS2812 strip with Arduino and the NeoPixel library.",
+   "test": "Watch a color change: if it ripples LED by LED, the pixels are individually addressed.",
+   "capabilities": {
+    "led_pixels": 2,
+    "light_reacts": 2,
+    "light_line": 1
+   },
+   "source": {
+    "title": "Adafruit NeoPixel Überguide",
+    "organization": "Adafruit",
+    "url": "https://learn.adafruit.com/adafruit-neopixel-uberguide"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "speaker_driver",
+   "name": "Speaker driver behind a grille",
+   "domain": "output",
+   "shape": "cylinder",
+   "aka": [
+    "Micro speaker",
+    "Full-range driver"
+   ],
+   "role": "Turns an electrical signal into sound.",
+   "looksLike": "A patch of small holes, slots or fabric where sound comes out.",
+   "process": "A coil on a cone moves in a magnet's field; the grille protects it and lets sound out.",
+   "tryIt": "Play sounds from a DFPlayer Mini module through a small 3 W speaker.",
+   "test": "Play sound and put your ear close to find where it comes from.",
+   "capabilities": {
+    "makes_sound": 2,
+    "grille_holes": 2,
+    "fabric_cover": 1
+   },
+   "source": {
+    "title": "Loudspeaker",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Loudspeaker"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "mems_microphone",
+   "name": "MEMS microphone",
+   "domain": "input",
+   "shape": "disc",
+   "aka": [
+    "Mic module"
+   ],
+   "role": "Picks up voice or sound so the product can react to it.",
+   "looksLike": "One or more pinholes in the shell.",
+   "process": "A tiny silicon membrane on the board senses sound pressure through a hole in the housing.",
+   "tryIt": "Use an I2S MEMS mic breakout with an ESP32 to measure sound level.",
+   "test": "Find the pinhole; covering it should weaken the response to your voice.",
+   "capabilities": {
+    "listens": 2,
+    "grille_holes": 1
+   },
+   "source": {
+    "title": "Microphone",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Microphone"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "usb_c_port",
+   "name": "USB-C port",
+   "domain": "power",
+   "shape": "block",
+   "aka": [
+    "Charging and data port"
+   ],
+   "role": "Charges the battery and carries data.",
+   "looksLike": "A small rounded oval opening.",
+   "process": "A USB-C receptacle soldered to the board, aligned with a cutout in the shell.",
+   "tryIt": "Add a USB-C breakout and leave a 9 × 3.5 mm cutout in your shell.",
+   "test": "Check the shape of the opening: an oval with rounded ends is USB-C.",
+   "capabilities": {
+    "port": 2,
+    "rechargeable": 1
+   },
+   "source": {
+    "title": "USB-C",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/USB-C"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "snap_fit",
+   "name": "Snap-fit joints",
+   "domain": "joining",
+   "shape": "clip",
+   "aka": [
+    "Cantilever clips"
+   ],
+   "role": "Holds plastic parts together without screws.",
+   "looksLike": "No visible screws; a thin, even seam.",
+   "process": "Flexible hooks molded into one part catch on ledges in the other.",
+   "tryIt": "Model a cantilever hook with a 1 mm undercut and print it in PETG.",
+   "test": "Look for no screws and small slots along the seam where a tool could release the clips.",
+   "capabilities": {
+    "no_fasteners": 2,
+    "seam_line": 1,
+    "molded_plastic": 1,
+    "visible_screws": -2
+   },
+   "source": {
+    "title": "Snap-fit",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Snap-fit"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "screw_boss",
+   "name": "Screws into molded bosses",
+   "domain": "joining",
+   "shape": "clip",
+   "aka": [
+    "Self-tapping screws",
+    "Heat-set inserts"
+   ],
+   "role": "Fastens shells and boards so they can be opened for service.",
+   "looksLike": "Screw heads, often hidden under feet, labels or rubber plugs.",
+   "process": "Self-tapping screws cut threads into plastic posts, or thread into brass inserts.",
+   "tryIt": "Print bosses with heat-set brass inserts for a prototype you open often.",
+   "test": "Peel back rubber feet or labels to find hidden screws.",
+   "capabilities": {
+    "visible_screws": 2,
+    "seam_line": 1,
+    "no_fasteners": -2
+   },
+   "source": {
+    "title": "Self-tapping screw",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Self-tapping_screw"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "ultrasonic_weld",
+   "name": "Ultrasonic welded seam",
+   "domain": "joining",
+   "shape": "clip",
+   "aka": [
+    "Welded housing"
+   ],
+   "role": "Permanently seals two plastic halves, often for water resistance.",
+   "looksLike": "A seam with no screws and no way to open it.",
+   "process": "High-frequency vibration melts a small ridge between the parts so they fuse.",
+   "tryIt": "Glue or solvent-weld your prototype halves to imitate a sealed product.",
+   "test": "It has no screws, no clip slots, and the seam looks fused rather than pressed together.",
+   "capabilities": {
+    "no_fasteners": 2,
+    "waterproof": 2,
+    "seam_line": 1,
+    "visible_screws": -2
+   },
+   "source": {
+    "title": "Ultrasonic welding",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ultrasonic_welding"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "magnet_attach",
+   "name": "Embedded magnets",
+   "domain": "joining",
+   "shape": "disc",
+   "aka": [
+    "Neodymium magnets"
+   ],
+   "role": "Lets parts snap on, align or close without visible fasteners.",
+   "looksLike": "Parts that click together on their own or stick to a surface.",
+   "process": "Small neodymium magnets are pressed or molded into each part.",
+   "tryIt": "Press 6 × 2 mm magnets into printed pockets.",
+   "test": "Bring a paperclip close to where the parts meet.",
+   "capabilities": {
+    "no_fasteners": 1,
+    "folds": 1
+   },
+   "source": {
+    "title": "Neodymium magnet",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Neodymium_magnet"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "knit_cover",
+   "name": "Acoustic fabric cover",
+   "domain": "finish",
+   "shape": "shell",
+   "aka": [
+    "Knit textile wrap"
+   ],
+   "role": "Hides a speaker or sensor while letting sound or light through.",
+   "looksLike": "Tight, stretchy fabric wrapped around the body.",
+   "process": "Knitted fabric is stretched over a frame and glued or clipped at a seam underneath.",
+   "tryIt": "Stretch speaker cloth over a printed frame.",
+   "test": "Shine a phone light through it: an acoustic fabric is partly see-through.",
+   "capabilities": {
+    "fabric_cover": 2,
+    "makes_sound": 1,
+    "grille_holes": -1
+   },
+   "source": {
+    "title": "Knitted fabric",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Knitted_fabric"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "dc_motor_mechanism",
+   "name": "Motor with gears or linkage",
+   "domain": "output",
+   "shape": "cylinder",
+   "aka": [
+    "DC gearmotor",
+    "Stepper motor",
+    "Servo"
+   ],
+   "role": "Makes something move, turn or push by itself.",
+   "looksLike": "Parts that move on their own, often with a faint hum.",
+   "process": "A small motor turns a gearbox or linkage; a stepper or servo is used for precise positions.",
+   "tryIt": "Drive a hobby servo or a stepper with a microcontroller.",
+   "test": "Listen close: a steady whine suggests a DC gearmotor; tiny clicking steps suggest a stepper.",
+   "capabilities": {
+    "moves_itself": 2,
+    "vibrates": 1
+   },
+   "source": {
+    "title": "All about stepper motors",
+    "organization": "Adafruit",
+    "url": "https://learn.adafruit.com/all-about-stepper-motors"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "bent_plywood",
+   "name": "Molded or bent plywood",
+   "domain": "furniture",
+   "shape": "panel",
+   "aka": [
+    "Laminated veneer",
+    "Steam bending"
+   ],
+   "role": "Curved structural wood for seats, shells and frames.",
+   "looksLike": "Smooth curves with thin parallel veneer layers visible on the cut edge.",
+   "process": "Thin veneers are glued and pressed over a form until the glue sets; solid wood can be steam bent.",
+   "tryIt": "Laminate thin veneers over a cut MDF form with wood glue and clamps.",
+   "test": "Look at an edge: stacked thin layers mean laminated plywood; continuous grain means steam-bent solid wood.",
+   "capabilities": {
+    "bent_wood": 2,
+    "light_weight": 1,
+    "wood_joint": 1
+   },
+   "source": {
+    "title": "Plywood",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Plywood"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "wood_joinery",
+   "name": "Traditional wood joinery",
+   "domain": "furniture",
+   "shape": "block",
+   "aka": [
+    "Mortise and tenon",
+    "Dovetail"
+   ],
+   "role": "Joins solid wood parts with interlocking shapes, often without metal.",
+   "looksLike": "Visible interlocking end grain, pegs or wedges at the joints.",
+   "process": "Matching shapes are cut by hand or CNC and glued.",
+   "tryIt": "Cut a small mortise and tenon in pine to feel how much it carries.",
+   "test": "Look at a corner for end grain passing through another piece or a wooden peg.",
+   "capabilities": {
+    "wood_joint": 2,
+    "visible_screws": -1,
+    "heavy_solid": 1
+   },
+   "source": {
+    "title": "Mortise and tenon",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mortise_and_tenon"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "tubular_frame",
+   "name": "Bent tubular steel frame",
+   "domain": "furniture",
+   "shape": "tube",
+   "aka": [
+    "Chromed steel tube",
+    "Cantilever frame"
+   ],
+   "role": "A light, strong frame bent from one or a few tubes.",
+   "looksLike": "Round metal tubes with smooth bends, chromed or powder-coated.",
+   "process": "Steel tube is bent on a mandrel bender, welded at a few joints and plated or coated.",
+   "tryIt": "Prototype the frame with bent aluminium rod or a 3D sketch before ordering bent tube.",
+   "test": "Follow the tube: long continuous bends with few welds suggest a bent tubular frame.",
+   "capabilities": {
+    "tube_frame": 2,
+    "folds": 1,
+    "light_weight": 1,
+    "heavy_solid": -1
+   },
+   "source": {
+    "title": "Tubular steel",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tubular_steel"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "aluminium_extrusion",
+   "name": "Aluminium extrusion frame",
+   "domain": "structure",
+   "shape": "frame",
+   "aka": [
+    "T-slot profile",
+    "80/20 frame"
+   ],
+   "role": "A modular structural frame common in installations, rigs and exhibition stands.",
+   "looksLike": "Square aluminium bars with slots along each face and bolted corner brackets.",
+   "process": "Aluminium is pushed through a shaped die; bars are cut and bolted with T-nuts.",
+   "tryIt": "Build a 20 × 20 mm T-slot cube to hang sensors and a projector.",
+   "test": "Look along a bar for the long slots on each face.",
+   "capabilities": {
+    "slot_frame": 2,
+    "visible_screws": 1,
+    "projector_seen": 1
+   },
+   "source": {
+    "title": "Extrusion",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Extrusion"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "laser_cut_panel",
+   "name": "Laser-cut acrylic or wood panels",
+   "domain": "structure",
+   "shape": "panel",
+   "aka": [
+    "Acrylic sheet",
+    "Plywood sheet"
+   ],
+   "role": "Flat parts for enclosures, diffusers, signs and installation panels.",
+   "looksLike": "Flat sheets with crisp edges; acrylic edges look polished, wood edges look slightly burnt.",
+   "process": "A laser follows a 2D drawing to cut sheet material; parts slot or bolt together.",
+   "tryIt": "Design a finger-jointed box and cut it from 3 mm plywood.",
+   "test": "Check the edges: a slightly brown edge on wood or a glassy edge on acrylic points to laser cutting.",
+   "capabilities": {
+    "cut_panels": 2,
+    "light_line": 1,
+    "visible_screws": 1
+   },
+   "source": {
+    "title": "Laser cutting",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Laser_cutting"
+   },
+   "knowledgeIds": []
+  },
+  {
+   "id": "projector",
+   "name": "Short-throw projector",
+   "domain": "output",
+   "shape": "projector",
+   "aka": [
+    "Laser projector",
+    "Ultra short throw"
+   ],
+   "role": "Projects the moving image onto a wall, floor or object.",
+   "looksLike": "A box with a lens, usually on the ceiling, a truss or behind a hidden panel.",
+   "process": "A light engine forms the image and a lens throws it onto the surface; short-throw lenses work from close up.",
+   "tryIt": "Map a projection onto a box with a small projector and MadMapper or TouchDesigner.",
+   "test": "Block the light with your hand and look back along the beam to find the lens.",
+   "capabilities": {
+    "projector_seen": 2,
+    "light_reacts": 1
+   },
+   "source": {
+    "title": "Video projector",
+    "organization": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Video_projector"
+   },
+   "knowledgeIds": []
+  }
+ ]
+}

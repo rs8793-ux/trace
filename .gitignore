@@ -1,0 +1,90 @@
+# Dependencies
+/node_modules/
+/.pnp
+.pnp.*
+# Keep authored Yarn tooling if the project adopts Yarn.
+/.yarn/*
+!/.yarn/patches/
+!/.yarn/plugins/
+!/.yarn/releases/
+!/.yarn/versions/
+
+# Generated builds and framework state
+/dist/
+/.next/
+/.vinext/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Test output
+/coverage/
+
+# Package-manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Local environment and keys
+.env*
+.dev.vars*
+*.pem
+
+# Checkout-local tool state
+/.wrangler/
+/.sites-runtime/
+
+# Workspace scaffolding and publication archives
+/.agents/
+/.codex/
+/outputs/
+/work/
+
+# OS metadata
+.DS_Store
+
+!.env.example
+
+# Trace personal data and platform-specific installed recognition runtime
+/.runtime/
+/data/*.sqlite*
+/data/uploads/
+/data/derived/
+/data/video-previews/
+/data/image-previews/
+
+# --- GitHub upload (2026-12-04) ---
+# macOS and tool state
+.DS_Store
+__pycache__/
+/.runtime/
+/.openai/
+/.claude/
+
+# Local database and anything rebuilt by the import scripts (too large for GitHub)
+/data/*.sqlite
+/data/*.sqlite-shm
+/data/*.sqlite-wal
+/data/trace 2.sqlite*
+/data/raw/
+/data/moma-catalog.jsonl
+/data/design-collections.json
+# V&A terms: a cache of at most four weeks, never a mirror
+/data/va-cache.json
+
+# Personal material: uploaded photos, saved reports and what was drawn from them
+/data/uploads/
+/data/derived/
+/data/image-previews/
+/data/video-previews/
+/data/imported-state.json
+/work/
+
+# Other projects that share this folder, and packaged deliveries
+/portfolio/
+/wabi-clone/
+/just-one-question-research/
+/delivery/
+/reports/
+/research_notes/

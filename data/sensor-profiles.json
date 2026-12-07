@@ -1,0 +1,784 @@
+{
+  "version": 1,
+  "note": "Trace's own sensor capability library. Capability scale per behavior: 2 strong fit, 1 can partly do it, -1 weak, -2 contradicts. Facts are general engineering behavior of each sensor family; each profile links one public source that was reachable when imported. Add sensors or behaviors here, then run `npm run db:sensors`.",
+  "behaviors": [
+    {
+      "id": "presence",
+      "label": "Reacts when someone is there",
+      "zh": "有人|进入|走进|走过|经过",
+      "en": "someone (enters|walks)|presence|when (people|someone) (enter|walk)|walk(ed)? in",
+      "kind": "trigger"
+    },
+    {
+      "id": "approach",
+      "label": "Changes with how close you are",
+      "zh": "靠近|走近|接近|距离|越近|越远|离.{0,4}(近|远)",
+      "en": "closer|approach|distance|nearer|walk(ed)? (up|toward|towards)",
+      "kind": "trigger"
+    },
+    {
+      "id": "touch",
+      "label": "Responds to touch",
+      "zh": "摸|触摸|触碰|碰到|点击|按下",
+      "en": "touch(ed|es|ing)?|tap(ped)?",
+      "kind": "trigger"
+    },
+    {
+      "id": "pressure",
+      "label": "Responds to stepping or pressing",
+      "zh": "踩|踏|站上|地垫|压|重量",
+      "en": "step(ped)? on|stand(ing)? on|press(ed|ure)?|weight|floor mat",
+      "kind": "trigger"
+    },
+    {
+      "id": "hand_gesture",
+      "label": "Follows hand gestures",
+      "zh": "手势|挥手|招手|手指|抬手|举手",
+      "en": "wave|waving|gesture|hand (movement|motion)|raise(d)? (my|a|their) hands?|finger",
+      "kind": "trigger"
+    },
+    {
+      "id": "body_outline",
+      "label": "Follows your body shape or pose",
+      "zh": "轮廓|身形|姿势|骨架|跟着(我|人)的?(身体|动作)|镜像",
+      "en": "silhouette|outline|pose|skeleton|follows? (my|the|our) bod(y|ies)|mirror",
+      "kind": "trigger"
+    },
+    {
+      "id": "motion_only",
+      "label": "Only reacts while you move",
+      "zh": "(不动|静止|停下)[^。,.，]{0,8}(就|便|则)?[^。,.，]{0,4}(没|不|停)[^。,.，]{0,6}(反应|动|变化)",
+      "en": "only (when|while|if) (i|we|people) (move|moved)|stop(s|ped)? (when|if|once) (i|we) (stand|stay|stood|stayed|stop|stopped)( still)?|no response when still|nothing happen(s|ed) when (i|we) (stand|stood) still",
+      "kind": "condition"
+    },
+    {
+      "id": "responds_when_still",
+      "label": "Still reacts when you stand still",
+      "zh": "(不动|静止|站着|停下)[^。,.，]{0,8}(也|还|仍)[^。,.，]{0,6}(有反应|跟|亮|在|变化|识别|感应)",
+      "en": "even when (i|we) (stand|stay|stood|stayed) still|still (respond|react|track)(s|ed)? when (i|we) (stand|stood|stay|stayed) still|(standing|stood) still (it )?(still )?(respond|react|track)(s|ed)?",
+      "kind": "condition"
+    },
+    {
+      "id": "several_people",
+      "label": "Handles several people at once",
+      "zh": "(两|几|多)个?人|多人|每个人|一群",
+      "en": "several people|multiple people|two people|each person|groups?",
+      "kind": "condition"
+    },
+    {
+      "id": "position",
+      "label": "Knows where you are in the space",
+      "zh": "位置|站在哪|走到哪|哪个位置|左右移动",
+      "en": "where (i|we) (stand|stood|walk|walked)|position|location|across the (room|floor)",
+      "kind": "condition"
+    },
+    {
+      "id": "sound",
+      "label": "Responds to sound or voice",
+      "zh": "声音|说话|喊|拍手|唱歌|吹气",
+      "en": "sound|voice|clap|speak|noise|sing|blow",
+      "kind": "trigger"
+    },
+    {
+      "id": "light_shadow",
+      "label": "Responds to shadow or light",
+      "zh": "遮住|挡住光|影子|手电|光线变化",
+      "en": "shadow|cover(ed)? (it|the sensor)|block(ed)? the light|flashlight",
+      "kind": "trigger"
+    },
+    {
+      "id": "tilt_shake",
+      "label": "Responds to tilting or shaking an object",
+      "zh": "倾斜|摇晃|晃动|翻转|拿起",
+      "en": "tilt|shake|rotate|pick(ed)? (it )?up",
+      "kind": "trigger"
+    },
+    {
+      "id": "dark_room",
+      "label": "Works in a dark room",
+      "zh": "很暗|黑暗|昏暗|没开灯|暗的房间|暗室",
+      "en": "dark|dim|no light|blackout",
+      "kind": "condition"
+    },
+    {
+      "id": "through_material",
+      "label": "Senses through fabric or a surface",
+      "zh": "隔着|透过|看不到.{0,6}(传感器|设备)|藏在",
+      "en": "behind (a|the) (curtain|wall|fabric)|through (fabric|the wall|glass)|hidden sensor",
+      "kind": "condition"
+    },
+    {
+      "id": "object_tag",
+      "label": "Recognizes a placed object or card",
+      "zh": "卡片|放上.{0,6}(物|东西|卡)|物件|标签",
+      "en": "card|tag|token|place(d)? an object|object on",
+      "kind": "trigger"
+    },
+    {
+      "id": "line_crossing",
+      "label": "Triggers when you cross a line or doorway",
+      "zh": "门口|经过.{0,4}(门|线)|跨过",
+      "en": "cross(ed)? (a|the) line|walk(ed)? through (a|the) (door|gate)|doorway",
+      "kind": "trigger"
+    },
+    {
+      "id": "fine_fast",
+      "label": "Very fast or very precise response",
+      "zh": "很快|立刻|即时|没有延迟|很灵敏|很精细",
+      "en": "instant(ly)?|no lag|precise|very responsive|fine detail",
+      "kind": "condition"
+    }
+  ],
+  "sensors": [
+    {
+      "id": "pir",
+      "name": "PIR motion sensor",
+      "examples": [
+        "HC-SR501",
+        "Panasonic EKMC series"
+      ],
+      "detects": "Changes in infrared heat as a warm body moves across its zones. Gives on/off presence, no distance.",
+      "range": "About 3–7 m, wide cone",
+      "software": [
+        "Arduino",
+        "TouchDesigner via serial"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "presence": 2,
+        "motion_only": 2,
+        "dark_room": 2,
+        "responds_when_still": -2,
+        "approach": -1,
+        "position": -2,
+        "several_people": -1,
+        "body_outline": -2,
+        "hand_gesture": -1
+      },
+      "test": "Stand completely still for a few seconds. A PIR setup usually stops responding or times out.",
+      "knowledgeIds": [
+        "interaction-pir"
+      ],
+      "source": {
+        "title": "How PIRs work",
+        "organization": "Adafruit",
+        "url": "https://learn.adafruit.com/pir-passive-infrared-proximity-motion-sensor/how-pirs-work"
+      }
+    },
+    {
+      "id": "ultrasonic",
+      "name": "Ultrasonic distance sensor",
+      "examples": [
+        "HC-SR04",
+        "MaxBotix MaxSonar"
+      ],
+      "detects": "Distance to the nearest object in a narrow cone, by timing an echo.",
+      "range": "About 2 cm–4 m, one point",
+      "software": [
+        "Arduino",
+        "TouchDesigner via serial"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "approach": 2,
+        "presence": 1,
+        "responds_when_still": 2,
+        "dark_room": 2,
+        "line_crossing": 1,
+        "position": -1,
+        "several_people": -1,
+        "body_outline": -2,
+        "through_material": -1
+      },
+      "test": "Step slowly toward one spot and then sideways. It changes with distance in one direction only and ignores you outside its cone.",
+      "knowledgeIds": [
+        "interaction-ultrasonic"
+      ],
+      "source": {
+        "title": "Ping example",
+        "organization": "Arduino",
+        "url": "https://github.com/arduino/arduino-examples/blob/main/examples/06.Sensors/Ping/Ping.ino"
+      }
+    },
+    {
+      "id": "tof",
+      "name": "Time-of-flight distance sensor",
+      "examples": [
+        "VL53L0X",
+        "VL53L1X"
+      ],
+      "detects": "Precise distance to one point using a tiny infrared laser pulse.",
+      "range": "About 3 cm–2 m (longer on L1X), one point",
+      "software": [
+        "Arduino",
+        "TouchDesigner via serial"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "approach": 2,
+        "presence": 1,
+        "responds_when_still": 2,
+        "dark_room": 2,
+        "fine_fast": 1,
+        "hand_gesture": 1,
+        "several_people": -1,
+        "body_outline": -2,
+        "position": -1
+      },
+      "test": "Move a hand slowly above one spot. Smooth, precise changes over a short distance point to a ToF sensor.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "VL53L0X micro-LIDAR distance sensor",
+        "organization": "Adafruit",
+        "url": "https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout"
+      }
+    },
+    {
+      "id": "lidar2d",
+      "name": "2D LiDAR scanner",
+      "examples": [
+        "Slamtec RPLIDAR",
+        "Hokuyo URG",
+        "SICK TiM"
+      ],
+      "detects": "A full 360° (or wide) distance scan in one plane, so it locates several people on a floor or hands on a wall.",
+      "range": "Several to tens of meters",
+      "software": [
+        "TouchDesigner",
+        "openFrameworks",
+        "Python"
+      ],
+      "cost": "medium",
+      "capabilities": {
+        "position": 2,
+        "several_people": 2,
+        "presence": 2,
+        "approach": 2,
+        "responds_when_still": 2,
+        "dark_room": 2,
+        "line_crossing": 2,
+        "touch": 1,
+        "body_outline": -1
+      },
+      "test": "Look low on the walls or floor edges for a small spinning or slotted unit at ankle or wall height. Positions are tracked, but body shape is not.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "RPLIDAR A1",
+        "organization": "Slamtec",
+        "url": "https://www.slamtec.com/en/Lidar/A1"
+      }
+    },
+    {
+      "id": "depth_camera",
+      "name": "Depth camera",
+      "examples": [
+        "Azure Kinect",
+        "Intel RealSense",
+        "Orbbec"
+      ],
+      "detects": "A per-pixel distance image from infrared, so it sees body shape, skeletons and several people, even in the dark.",
+      "range": "About 0.5–5 m",
+      "software": [
+        "TouchDesigner (Kinect TOP)",
+        "Unity",
+        "openFrameworks"
+      ],
+      "cost": "medium",
+      "capabilities": {
+        "body_outline": 2,
+        "several_people": 2,
+        "position": 2,
+        "approach": 2,
+        "responds_when_still": 2,
+        "dark_room": 2,
+        "presence": 2,
+        "hand_gesture": 1
+      },
+      "test": "Stand still in the dark, then move only one arm. If the work keeps your outline and follows the arm, a depth camera fits.",
+      "knowledgeIds": [
+        "interaction-kinect-depth"
+      ],
+      "source": {
+        "title": "Azure Kinect DK hardware specifications",
+        "organization": "Microsoft",
+        "url": "https://learn.microsoft.com/en-us/azure/kinect-dk/hardware-specification"
+      }
+    },
+    {
+      "id": "webcam_pose",
+      "name": "Webcam with pose tracking",
+      "examples": [
+        "Any webcam + MediaPipe Pose",
+        "OpenPose"
+      ],
+      "detects": "Body landmarks (shoulders, elbows, wrists) from an ordinary color camera.",
+      "range": "About 1–5 m, needs light",
+      "software": [
+        "MediaPipe",
+        "p5.js / ml5.js",
+        "TouchDesigner"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "body_outline": 2,
+        "hand_gesture": 2,
+        "responds_when_still": 2,
+        "position": 1,
+        "several_people": 1,
+        "approach": 1,
+        "presence": 1,
+        "dark_room": -2
+      },
+      "test": "Check whether the room is lit enough for an ordinary camera. Pose tracking fails in near darkness.",
+      "knowledgeIds": [
+        "interaction-webcam-capture"
+      ],
+      "source": {
+        "title": "Pose landmark detection guide",
+        "organization": "Google AI Edge",
+        "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker"
+      }
+    },
+    {
+      "id": "webcam_hands",
+      "name": "Webcam with hand tracking",
+      "examples": [
+        "Any webcam + MediaPipe Hands"
+      ],
+      "detects": "Hand and finger landmarks from an ordinary camera.",
+      "range": "About 0.3–2 m, needs light",
+      "software": [
+        "MediaPipe",
+        "p5.js / ml5.js"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "hand_gesture": 2,
+        "fine_fast": 1,
+        "responds_when_still": 1,
+        "dark_room": -2,
+        "body_outline": -1
+      },
+      "test": "Try one finger, then a whole hand. Finger-level response with a visible camera nearby suggests hand tracking.",
+      "knowledgeIds": [
+        "interaction-webcam-capture"
+      ],
+      "source": {
+        "title": "Hand landmarks detection guide",
+        "organization": "Google AI Edge",
+        "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker"
+      }
+    },
+    {
+      "id": "optical_flow",
+      "name": "Webcam with optical flow",
+      "examples": [
+        "Any webcam + TouchDesigner Optical Flow TOP"
+      ],
+      "detects": "Where and how fast the image is moving, without knowing what a body is.",
+      "range": "Anything in the camera view, needs light",
+      "software": [
+        "TouchDesigner",
+        "OpenCV",
+        "p5.js"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "motion_only": 2,
+        "body_outline": 1,
+        "several_people": 1,
+        "position": 1,
+        "presence": 1,
+        "responds_when_still": -2,
+        "dark_room": -2
+      },
+      "test": "Move slowly, then freeze. Optical flow fades to nothing when nothing moves, even if you are clearly in view.",
+      "knowledgeIds": [
+        "interaction-optical-flow"
+      ],
+      "source": {
+        "title": "Optical Flow TOP",
+        "organization": "Derivative",
+        "url": "https://derivative.ca/UserGuide/Optical_Flow_TOP"
+      }
+    },
+    {
+      "id": "ir_camera_blob",
+      "name": "Infrared camera with blob tracking",
+      "examples": [
+        "IR-filtered camera + IR floodlight",
+        "TouchDesigner Blob Track TOP"
+      ],
+      "detects": "Bright or dark blobs under infrared light, so it locates people in a dark room.",
+      "range": "Whole room from above",
+      "software": [
+        "TouchDesigner (Blob Track TOP)",
+        "OpenCV"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "position": 2,
+        "several_people": 2,
+        "presence": 2,
+        "responds_when_still": 2,
+        "dark_room": 2,
+        "body_outline": 1
+      },
+      "test": "Look up for a camera beside a small IR lamp, which can look like a faint red glow. Positions are tracked, but limbs usually are not.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Blob Track TOP",
+        "organization": "Derivative",
+        "url": "https://derivative.ca/UserGuide/Blob_Track_TOP"
+      }
+    },
+    {
+      "id": "thermal",
+      "name": "Thermal camera",
+      "examples": [
+        "MLX90640",
+        "FLIR Lepton"
+      ],
+      "detects": "A low-resolution heat image, so it finds warm bodies, still or moving, in darkness.",
+      "range": "A few meters, coarse",
+      "software": [
+        "Arduino / CircuitPython",
+        "Python"
+      ],
+      "cost": "medium",
+      "capabilities": {
+        "presence": 2,
+        "responds_when_still": 2,
+        "dark_room": 2,
+        "position": 1,
+        "several_people": 1,
+        "body_outline": 1,
+        "fine_fast": -1
+      },
+      "test": "Hold a warm drink or your palm near the area. If warmth alone triggers it, heat sensing fits.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "MLX90640 IR thermal camera",
+        "organization": "Adafruit",
+        "url": "https://learn.adafruit.com/adafruit-mlx90640-ir-thermal-camera"
+      }
+    },
+    {
+      "id": "ultraleap",
+      "name": "Hand-tracking controller",
+      "examples": [
+        "Ultraleap (Leap Motion)"
+      ],
+      "detects": "Detailed 3D hand and finger positions above a small device.",
+      "range": "About 10–60 cm",
+      "software": [
+        "Ultraleap SDK",
+        "Unity",
+        "TouchDesigner"
+      ],
+      "cost": "medium",
+      "capabilities": {
+        "hand_gesture": 2,
+        "fine_fast": 2,
+        "approach": 1,
+        "dark_room": 1,
+        "several_people": -2,
+        "body_outline": -2,
+        "position": -1
+      },
+      "test": "Does it only work when your hand is close above a pedestal or a small dark bar? That points to a hand-tracking controller.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Ultraleap documentation",
+        "organization": "Ultraleap",
+        "url": "https://docs.ultraleap.com/"
+      }
+    },
+    {
+      "id": "capacitive",
+      "name": "Capacitive touch sensor",
+      "examples": [
+        "MPR121",
+        "Conductive paint or copper tape"
+      ],
+      "detects": "A touch, or a hand a few centimeters away, on a conductive surface.",
+      "range": "Contact to a few cm",
+      "software": [
+        "Arduino",
+        "Bare Conductive Touch Board"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "touch": 2,
+        "responds_when_still": 2,
+        "dark_room": 2,
+        "through_material": 1,
+        "approach": 1
+      },
+      "test": "Touch with a gloved hand or a pencil. Capacitive surfaces usually need skin contact.",
+      "knowledgeIds": [
+        "interaction-capacitive-touch"
+      ],
+      "source": {
+        "title": "MPR121 capacitive touch with Arduino",
+        "organization": "Adafruit",
+        "url": "https://learn.adafruit.com/adafruit-mpr121-gator/arduino"
+      }
+    },
+    {
+      "id": "fsr_mat",
+      "name": "Pressure sensor or pressure mat",
+      "examples": [
+        "FSR (force-sensitive resistor)",
+        "Velostat pressure mat"
+      ],
+      "detects": "How hard something presses on a pad, from a fingertip to a footstep.",
+      "range": "The pad area only",
+      "software": [
+        "Arduino"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "pressure": 2,
+        "responds_when_still": 2,
+        "dark_room": 2,
+        "touch": 1,
+        "position": 1
+      },
+      "test": "Step on and off one spot, then press harder. A pressure pad responds to weight, not to your hand above it.",
+      "knowledgeIds": [
+        "interaction-pressure-fsr"
+      ],
+      "source": {
+        "title": "Using an FSR",
+        "organization": "Adafruit",
+        "url": "https://learn.adafruit.com/force-sensitive-resistor-fsr/using-an-fsr"
+      }
+    },
+    {
+      "id": "load_cell",
+      "name": "Load cell (weight sensor)",
+      "examples": [
+        "Load cell + HX711"
+      ],
+      "detects": "Weight on a platform, including how it shifts.",
+      "range": "The platform only",
+      "software": [
+        "Arduino"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "pressure": 2,
+        "responds_when_still": 2,
+        "dark_room": 2
+      },
+      "test": "Stand on the platform and shift your weight. Gradual response to weight points to a load cell.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Load cell amplifier HX711 hookup guide",
+        "organization": "SparkFun",
+        "url": "https://learn.sparkfun.com/tutorials/load-cell-amplifier-hx711-breakout-hookup-guide"
+      }
+    },
+    {
+      "id": "microphone",
+      "name": "Microphone or sound sensor",
+      "examples": [
+        "MAX9814 / MAX4466 mic",
+        "Contact microphone"
+      ],
+      "detects": "Sound level or audio, such as voices, claps or breath.",
+      "range": "The room, depending on gain",
+      "software": [
+        "Arduino",
+        "TouchDesigner (Audio Device In)",
+        "p5.sound"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "sound": 2,
+        "dark_room": 2,
+        "presence": -1
+      },
+      "test": "Clap or speak without moving. A sound-driven work reacts to the noise, not your position.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "Microphone amplifier breakout",
+        "organization": "Adafruit",
+        "url": "https://learn.adafruit.com/adafruit-microphone-amplifier-breakout"
+      }
+    },
+    {
+      "id": "piezo",
+      "name": "Piezo knock or vibration sensor",
+      "examples": [
+        "Piezo disc"
+      ],
+      "detects": "Taps, knocks or vibration through a surface.",
+      "range": "The surface it is attached to",
+      "software": [
+        "Arduino"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "touch": 1,
+        "sound": 1,
+        "fine_fast": 1,
+        "dark_room": 2,
+        "responds_when_still": -1
+      },
+      "test": "Tap the surface lightly, then rest your hand on it. Knocks register, a resting hand does not.",
+      "knowledgeIds": [
+        "interaction-piezo-knock"
+      ],
+      "source": {
+        "title": "Knock example",
+        "organization": "Arduino",
+        "url": "https://github.com/arduino/arduino-examples/blob/main/examples/06.Sensors/Knock/Knock.ino"
+      }
+    },
+    {
+      "id": "photocell",
+      "name": "Light sensor (photocell)",
+      "examples": [
+        "LDR photoresistor"
+      ],
+      "detects": "How much light falls on it, so a shadow or covering hand changes it.",
+      "range": "Its own spot",
+      "software": [
+        "Arduino"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "light_shadow": 2,
+        "presence": 1,
+        "responds_when_still": 1,
+        "dark_room": -1
+      },
+      "test": "Cast a shadow over different spots with your hand. Only one spot responds if it is a photocell.",
+      "knowledgeIds": [
+        "interaction-photocell"
+      ],
+      "source": {
+        "title": "Using a photocell",
+        "organization": "Adafruit",
+        "url": "https://learn.adafruit.com/photocells/using-a-photocell"
+      }
+    },
+    {
+      "id": "imu",
+      "name": "Accelerometer or motion sensor in an object",
+      "examples": [
+        "ADXL345",
+        "MPU6050"
+      ],
+      "detects": "Tilt, shake and orientation of the object it is built into.",
+      "range": "Moves with the object",
+      "software": [
+        "Arduino"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "tilt_shake": 2,
+        "dark_room": 2,
+        "fine_fast": 1
+      },
+      "test": "Tilt or shake the object you hold. If the response follows the object, not you, it has a motion sensor inside.",
+      "knowledgeIds": [
+        "interaction-accelerometer"
+      ],
+      "source": {
+        "title": "ADXL3xx example",
+        "organization": "Arduino",
+        "url": "https://github.com/arduino/arduino-examples/blob/main/examples/06.Sensors/ADXL3xx/ADXL3xx.ino"
+      }
+    },
+    {
+      "id": "mmwave",
+      "name": "mmWave radar presence sensor",
+      "examples": [
+        "TI mmWave",
+        "HLK-LD2410"
+      ],
+      "detects": "Presence and distance from radio reflections, including the tiny movement of breathing, through fabric.",
+      "range": "About 0.5–6 m",
+      "software": [
+        "Arduino",
+        "vendor tools"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "presence": 2,
+        "responds_when_still": 2,
+        "through_material": 2,
+        "dark_room": 2,
+        "approach": 1,
+        "several_people": 1,
+        "position": 1,
+        "body_outline": -2
+      },
+      "test": "If nothing is visible and it still notices you standing still behind a curtain or panel, radar fits.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "mmWave radar sensors overview",
+        "organization": "Texas Instruments",
+        "url": "https://www.ti.com/sensors/mmwave-radar/overview.html"
+      }
+    },
+    {
+      "id": "nfc",
+      "name": "RFID / NFC reader",
+      "examples": [
+        "PN532",
+        "RC522"
+      ],
+      "detects": "Which tagged card or object is placed on a reader.",
+      "range": "A few cm",
+      "software": [
+        "Arduino"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "object_tag": 2,
+        "touch": 1,
+        "dark_room": 2,
+        "responds_when_still": 1
+      },
+      "test": "Place different objects or cards. If each one triggers something specific, the objects carry tags.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "PN532 RFID/NFC breakout",
+        "organization": "Adafruit",
+        "url": "https://learn.adafruit.com/adafruit-pn532-rfid-nfc"
+      }
+    },
+    {
+      "id": "break_beam",
+      "name": "Infrared break-beam",
+      "examples": [
+        "IR emitter + receiver pair"
+      ],
+      "detects": "Whether something blocks an invisible line between two parts.",
+      "range": "Across a doorway or a few meters",
+      "software": [
+        "Arduino"
+      ],
+      "cost": "low",
+      "capabilities": {
+        "line_crossing": 2,
+        "presence": 1,
+        "dark_room": 2,
+        "responds_when_still": 1,
+        "position": -1,
+        "several_people": -1
+      },
+      "test": "Look for two small matching parts facing each other across an entrance. It only triggers when you cross that line.",
+      "knowledgeIds": [],
+      "source": {
+        "title": "IR break beam sensors",
+        "organization": "Adafruit",
+        "url": "https://learn.adafruit.com/ir-breakbeam-sensors"
+      }
+    }
+  ]
+}

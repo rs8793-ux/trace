@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vellum:#F2F4F1;      /* tracing paper */
+  --sheet:#FFFFFF;
+  --graphite:#22262C;    /* ink */
+  --lead:#6B7280;        /* secondary text */
+  --grid:#DCE0DA;        /* graph-paper rule */
+  --pencil:#2F63D8;      /* blue pencil: actions + annotations */
+  --nonphoto:#8FCBE3;    /* non-photo blue, light annotation */
+  --wash:#E7EEFB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#D9DDD7;font-family:"Schibsted Grotesk",system-ui,sans-serif;color:var(--graphite);-webkit-font-smoothing:antialiased}
+.board{display:flex;gap:56px;align-items:flex-start;padding:64px 64px 80px;width:max-content}
+.col{display:flex;flex-direction:column;gap:18px;width:390px}
+.cap h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.cap p{font-size:14px;color:#4B5159;margin-top:4px;line-height:1.45}
+.phone{width:390px;height:844px;border-radius:44px;background:var(--vellum);overflow:hidden;position:relative;
+  box-shadow:0 0 0 10px #1B1E22, 0 30px 60px -20px rgba(20,24,30,.45);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;background-position:-1px -1px}
+.phone.tall{height:2010px}
+.status{height:50px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font-size:15px;font-weight:600}
+.status .isl{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#1B1E22}
+.scr{padding:10px 20px 0}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px}
+.iconbtn{width:36px;height:36px;border-radius:50%;background:var(--sheet);display:grid;place-items:center;border:1px solid var(--grid)}
+.wordmark{font-weight:800;font-size:22px;letter-spacing:-.04em}
+.wordmark span{display:inline-block;border-bottom:2px dashed var(--pencil);padding-bottom:1px}
+h1{font-size:30px;line-height:1.08;letter-spacing:-.025em;font-weight:800}
+.sub{font-size:15px;color:var(--lead);line-height:1.45;margin-top:8px}
+.sheet{background:var(--sheet);border:1px solid var(--grid);border-radius:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:16px;font-size:14px;font-weight:500;border:1px solid #C9CEC7;background:var(--sheet);white-space:nowrap}
+.chip.on{background:var(--graphite);color:#fff;border-color:var(--graphite)}
+.chip.pencil{border-color:var(--pencil);color:var(--pencil);background:var(--wash)}
+.btn{height:54px;border-radius:27px;background:var(--pencil);color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--graphite);border:1.5px solid var(--graphite)}
+.small{font-size:13px;color:var(--lead)}
+/* evidence marks: drafting line conventions */
+.ev{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;font-size:12px;font-weight:600;white-space:nowrap}
+.ev.v{background:var(--graphite);color:#fff}
+.ev.o{border:1.5px solid var(--graphite);color:var(--graphite)}
+.ev.i{border:1.5px dashed var(--pencil);color:var(--pencil)}
+.ev.u{border:1.5px dotted #8A6D1F;color:#8A6D1F}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:84px;background:rgba(255,255,255,.94);border-top:1px solid var(--grid);display:flex;justify-content:space-around;padding-top:10px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--lead)}
+.tab.on{color:var(--graphite)}
+.tab .cap-btn{width:52px;height:52px;border-radius:26px;background:var(--pencil);display:grid;place-items:center;margin-top:-22px;box-shadow:0 0 0 5px var(--vellum)}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--graphite)}
+
+/* ---------- onboarding ---------- */
+.steps{display:flex;gap:6px;margin:18px 0 26px}
+.steps i{flex:1;height:4px;border-radius:2px;background:#CDD2CB}
+.steps i.on{background:var(--graphite)}
+.opt{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:16px;background:var(--sheet);border:1.5px solid var(--grid);margin-bottom:10px}
+.opt.on{border-color:var(--graphite);box-shadow:inset 0 0 0 1px var(--graphite)}
+.opt .glyph{width:42px;height:42px;border-radius:11px;background:var(--vellum);display:grid;place-items:center;flex:none}
+.opt b{font-size:16px;font-weight:600;display:block}
+.opt small{font-size:13px;color:var(--lead)}
+.radio{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid #B8BEB6;flex:none}
+.opt.on .radio{border:7px solid var(--graphite)}
+
+/* ---------- capture ---------- */
+.ctx{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-top:14px}
+.ctx .dot{width:8px;height:8px;border-radius:50%;background:#2E9E62;flex:none}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.shot{border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#111}
+.shot .role{position:absolute;left:8px;bottom:8px;height:24px;padding:0 9px;border-radius:12px;background:rgba(255,255,255,.95);font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px}
+.shot .num{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--pencil);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.group{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--wash);font-size:14px;line-height:1.4}
+.group a{color:var(--pencil);font-weight:600;text-decoration:none}
+.label{font-size:14px;font-weight:600;margin:16px 0 9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.alt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.alt div{padding:9px 8px;border-radius:12px;background:var(--sheet);border:1px solid var(--grid);font-size:12.5px;font-weight:600;line-height:1.2;display:flex;align-items:center;gap:6px}.alt svg{flex:none}
+
+/* ---------- report ---------- */
+.art{position:relative;border-radius:16px;overflow:hidden;margin-top:12px}
+.art svg{display:block}
+.pin{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--pencil);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.pin.dash{background:#fff;color:var(--pencil);border:2px dashed var(--pencil);box-shadow:none}
+.meta h1{font-size:28px;margin-top:16px}
+.meta .by{font-size:15px;color:var(--lead);margin-top:4px}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.summary{font-size:16px;line-height:1.5;margin-top:16px}
+.sec{margin-top:24px}
+.sec h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec h3 .n{width:24px;height:24px;border-radius:50%;background:var(--pencil);color:#fff;font-size:12px;display:grid;place-items:center}
+.row{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:start;padding:12px 14px;border-top:1px solid #ECEEEA;font-size:14px;line-height:1.4}
+.row:first-child{border-top:none}
+.row .k{color:var(--lead);font-weight:500}
+.row .why{display:block;color:var(--lead);font-size:12.5px;margin-top:3px}
+.build{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.build .sheet{padding:14px}
+.build b{font-size:15px;display:block;margin-bottom:6px}
+.build p{font-size:13px;color:#454B53;line-height:1.45}
+.build .cost{font-size:13px;font-weight:700;margin-top:10px}
+.ask{padding:16px;border:1.5px dashed var(--pencil);border-radius:18px;background:var(--sheet)}
+.ask .q{font-size:15px;font-weight:600;line-height:1.35;margin-bottom:10px}
+.ask .q + .chips{margin-bottom:16px}
+.ask .chips:last-child{margin-bottom:0}
+.ask .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ask .head b{font-size:16px}
+.cards{display:flex;gap:10px;overflow:hidden;margin-right:-20px}
+.card{flex:none;width:220px;padding:14px;border-radius:16px;background:var(--sheet);border:1px solid var(--grid);font-size:14px;line-height:1.4;font-weight:500;display:flex;flex-direction:column;gap:10px}
+.card .t{font-size:12px;font-weight:600;color:var(--pencil)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:5px 10px;border-radius:8px;background:#E6E9E4;font-weight:500}
+.inputbar{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 30px;background:rgba(242,244,241,.96);border-top:1px solid var(--grid)}
+.field{display:flex;align-items:center;gap:8px;height:52px;border-radius:26px;background:var(--sheet);border:1.5px solid var(--graphite);padding:0 6px 0 18px}
+.field span{flex:1;font-size:15px;color:#8A9098}
+.field .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.field .send{background:var(--pencil)}
+
+/* ---------- history ---------- */
+.search{display:flex;align-items:center;gap:10px;height:48px;border-radius:24px;background:var(--sheet);border:1px solid var(--grid);padding:0 16px;font-size:15px;color:var(--graphite);margin-top:16px}
+.link{margin-top:14px;padding:14px;border-radius:16px;background:var(--graphite);color:#fff;display:flex;gap:12px;align-items:center}
+.link p{font-size:14px;line-height:1.4}
+.link b{font-weight:700}
+.link .stack{display:flex;flex:none}
+.link .stack i{width:34px;height:34px;border-radius:9px;border:2px solid var(--graphite);margin-left:-10px;display:block;overflow:hidden}
+.link .stack i:first-child{margin-left:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile .img{border-radius:14px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.tile .img svg{display:block;width:100%;height:100%}
+.tile b{font-size:14px;font-weight:600;display:block;margin-top:8px;line-height:1.25}
+.tile small{font-size:12px;color:var(--lead)}
+.tile .flag{position:absolute;top:8px;left:8px;height:22px;padding:0 8px;border-radius:11px;background:rgba(255,255,255,.95);font-size:11px;font-weight:700;display:flex;align-items:center}
+.sample{position:absolute;top:58px;right:22px;font-size:11px;font-weight:600;color:var(--lead);background:rgba(255,255,255,.8);padding:3px 8px;border-radius:6px}
+
+.phone.rep{height:1000px}
+.fig{position:relative;width:350px;height:440px;margin-top:8px}
+.fig .art2{position:absolute;left:105px;top:118px;border-radius:6px;box-shadow:0 10px 24px -10px rgba(10,13,18,.6)}
+.fig .leaders{position:absolute;left:0;top:0}
+.note{position:absolute;width:118px;display:flex;flex-direction:column;gap:3px}
+.note b{font-size:13.5px;font-weight:700}
+.note p{font-size:12px;line-height:1.32;color:#454B53}
+.note .ev{align-self:flex-start;margin-top:3px;height:20px;font-size:11px}
+.note.tl{left:0;top:0}.note.tr{right:0;top:0;text-align:right}.note.tr .ev{align-self:flex-end}
+.note.bl{left:0;top:338px}.note.br{right:0;top:338px;text-align:right}.note.br .ev{align-self:flex-end}
+h1.rt{font-size:26px;margin-top:6px}
+.sum{font-size:14.5px;line-height:1.48;margin-top:10px}
+.more{font-size:14px;font-weight:600;color:var(--pencil);margin-top:8px}
+.qcards{display:flex;gap:10px;margin:16px -20px 0 0;overflow:hidden}
+.qc{flex:none;width:232px;padding:13px 14px;border-radius:16px;background:var(--sheet);border:1px solid var(--grid);display:flex;flex-direction:column;gap:6px}
+.qc .t{font-size:12px;font-weight:600;color:var(--pencil)}
+.qc p{font-size:14px;line-height:1.38;font-weight:500}
+.qc.ask2{border:1.5px dashed var(--pencil)}
+.qc .chips{gap:6px;margin-top:4px}.qc .chip{height:30px;font-size:13px;padding:0 11px}
+</style>
+</head>
+<body>
+<div class="board">
+
+<!-- ================= 1. ONBOARDING ================= -->
+<div class="col" data-s="1">
+  <div class="cap"><h2>① 学生档案</h2><p>首次使用的 1 分钟问卷。专业决定优先查哪些数据库、报告讲什么。</p></div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><div class="isl"></div><span><svg width="44" height="13" viewBox="0 0 44 13"><path d="M1 9h2v3H1zM5 6h2v6H5zM9 3h2v9H9zM13 0h2v12h-2z" fill="#22262C"/><rect x="20.5" y=".5" width="20" height="11" rx="3" stroke="#22262C" fill="none"/><rect x="22" y="2" width="15" height="8" rx="1.5" fill="#22262C"/><rect x="41.5" y="4" width="2" height="4" rx="1" fill="#22262C"/></svg></span></div>
+    <div class="scr">
+      <div class="top">
+        <div class="iconbtn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" stroke="#22262C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <span class="small">Step 2 of 4</span>
+        <span class="small" style="font-weight:600;color:var(--graphite)">Skip</span>
+      </div>
+      <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <h1>What do you study?</h1>
+      <p class="sub">Trace explains each work through your discipline, and checks the sources that matter for it.</p>
+      <div style="margin-top:22px">
+        <div class="opt on"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="3" fill="#2F63D8"/><circle cx="11" cy="11" r="7.5" stroke="#2F63D8" stroke-width="1.5" fill="none" stroke-dasharray="2 2.5"/></svg></div><div><b>Interaction &amp; media</b><small>Installations, creative coding, sound</small></div><div class="radio"></div></div>
+        <div class="opt"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M4 17c3-1 4-7 8-9s5 1 6-3" stroke="#22262C" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div><div><b>Painting &amp; printmaking</b><small>Oil, ink, etching, screenprint</small></div><div class="radio"></div></div>
+        <div class="opt"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="4" y="4" width="14" height="14" stroke="#22262C" stroke-width="1.6" fill="none"/><path d="M4 9h14M9 9v9" stroke="#22262C" stroke-width="1.6"/></svg></div><div><b>Graphic &amp; visual communication</b><small>Type, layout, posters, books</small></div><div class="radio"></div></div>
+        <div class="opt"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M8 4h6M9 4c0 3-4 4-4 9a6 5 0 0 0 12 0c0-5-4-6-4-9" stroke="#22262C" stroke-width="1.6" fill="none"/></svg></div><div><b>Craft</b><small>Ceramics, textiles, jewellery, furniture</small></div><div class="radio"></div></div>
+      </div>
+      <p class="label" style="margin-top:22px">Where are you in your studies?</p>
+      <div class="chips"><span class="chip">Foundation</span><span class="chip on">Undergraduate</span><span class="chip">Postgraduate</span><span class="chip">Self-taught</span></div>
+    </div>
+    <div style="position:absolute;left:20px;right:20px;bottom:42px"><div class="btn">Continue</div></div>
+    <div class="home"></div>
+  </div>
+</div>
+
+<!-- ================= 2. CAPTURE ================= -->
+<div class="col" data-s="2">
+  <div class="cap"><h2>② 拍照 / 上传 <span style="font-weight:500;font-size:13px;color:#6B7280">示例内容</span></h2><p>一次可传多张，自动识别整体、局部、展签和视频。不让拍照时，可以扫展签、拍速写或语音描述。</p></div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><div class="isl"></div><span><svg width="44" height="13" viewBox="0 0 44 13"><path d="M1 9h2v3H1zM5 6h2v6H5zM9 3h2v9H9zM13 0h2v12h-2z" fill="#22262C"/><rect x="20.5" y=".5" width="20" height="11" rx="3" stroke="#22262C" fill="none"/><rect x="22" y="2" width="15" height="8" rx="1.5" fill="#22262C"/><rect x="41.5" y="4" width="2" height="4" rx="1" fill="#22262C"/></svg></span></div>
+    <div class="scr">
+      <div class="top">
+        <div class="iconbtn"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 2l10 10M12 2 2 12" stroke="#22262C" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <b style="font-size:17px">New trace</b>
+        <span style="width:36px"></span>
+      </div>
+      <div class="sheet ctx"><span class="dot"></span><div style="flex:1;font-size:14px;line-height:1.3"><b>Light &amp; Motion</b><br><span class="small">Gallery 4 · detected from your location</span></div><span class="small" style="color:var(--pencil);font-weight:600">Change</span></div>
+
+      <div class="shots">
+        <div class="shot">
+          <svg viewBox="0 20 160 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="160" height="160" fill="#0E1116"/><g fill="#8FCBE3">
+            <circle cx="30" cy="40" r="1.6"/><circle cx="50" cy="30" r="1.2"/><circle cx="120" cy="34" r="1.5"/><circle cx="140" cy="60" r="1.2"/><circle cx="24" cy="80" r="1.4"/><circle cx="40" cy="62" r="1"/><circle cx="130" cy="96" r="1.6"/><circle cx="110" cy="70" r="1"/><circle cx="62" cy="48" r="1.3"/><circle cx="100" cy="44" r="1.3"/><circle cx="20" cy="110" r="1.2"/><circle cx="146" cy="120" r="1.2"/></g>
+            <path d="M80 70c10 0 12 12 12 20v30H68V90c0-8 2-20 12-20z" fill="#0E1116" stroke="#2F63D8" stroke-width="1"/><circle cx="80" cy="60" r="8" fill="#0E1116" stroke="#2F63D8"/><path d="M92 86l18-22" stroke="#2F63D8" stroke-width="4" stroke-linecap="round"/>
+            <rect x="0" y="122" width="160" height="38" fill="#171B21"/></svg>
+          <span class="num">1</span><span class="role">Whole work</span>
+        </div>
+        <div class="shot">
+          <svg viewBox="0 20 160 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="160" height="160" fill="#0E1116"/><g fill="#8FCBE3" opacity=".9">
+            <circle cx="40" cy="50" r="3"/><circle cx="64" cy="38" r="2"/><circle cx="96" cy="60" r="3.4"/><circle cx="120" cy="40" r="2.2"/><circle cx="56" cy="90" r="2.6"/><circle cx="110" cy="100" r="2"/><circle cx="80" cy="120" r="3"/><circle cx="30" cy="120" r="2"/><circle cx="134" cy="80" r="2.8"/></g>
+            <path d="M60 160c4-30 30-40 50-46" stroke="#2F63D8" stroke-width="8" stroke-linecap="round" fill="none" opacity=".6"/></svg>
+          <span class="num">2</span><span class="role">Detail</span>
+        </div>
+        <div class="shot" style="background:#F7F7F4">
+          <svg viewBox="0 20 160 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="160" height="160" fill="#E9EAE5"/><rect x="22" y="30" width="116" height="100" rx="3" fill="#fff"/><rect x="34" y="44" width="70" height="8" fill="#22262C"/><rect x="34" y="58" width="44" height="5" fill="#9AA0A6"/><rect x="34" y="76" width="92" height="4" fill="#C3C7C1"/><rect x="34" y="86" width="86" height="4" fill="#C3C7C1"/><rect x="34" y="96" width="90" height="4" fill="#C3C7C1"/><rect x="34" y="106" width="60" height="4" fill="#C3C7C1"/></svg>
+          <span class="num">3</span><span class="role">Wall label</span>
+        </div>
+        <div class="shot">
+          <svg viewBox="0 20 160 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="160" height="160" fill="#0E1116"/><g fill="#8FCBE3" opacity=".7"><circle cx="40" cy="40" r="1.4"/><circle cx="120" cy="50" r="1.4"/><circle cx="70" cy="30" r="1"/><circle cx="130" cy="110" r="1.4"/><circle cx="26" cy="100" r="1.2"/></g><path d="M50 120V84c0-8 6-14 14-14s14 6 14 14v36" fill="none" stroke="#2F63D8"/><path d="M84 120V90c0-6 5-12 12-12s12 6 12 12v30" fill="none" stroke="#2F63D8"/><circle cx="80" cy="80" r="20" fill="rgba(255,255,255,.92)"/><path d="M75 71l14 9-14 9z" fill="#22262C"/></svg>
+          <span class="num">4</span><span class="role">Video 0:08</span>
+        </div>
+      </div>
+      <div class="group"><svg width="18" height="18" viewBox="0 0 18 18" style="flex:none;margin-top:1px"><circle cx="9" cy="9" r="8" fill="#2F63D8"/><path d="M5 9.2l2.6 2.6L13 6.5" stroke="#fff" stroke-width="2" fill="none"/></svg><span>Grouped as one work, with the label read for title and artist. <a>Edit</a></span></div>
+
+      <p class="label">Focus this trace on</p>
+      <div class="chips"><span class="chip on">How it's built</span><span class="chip on">How to rebuild it</span><span class="chip">Concept</span></div>
+
+      <p class="label">No photos allowed?</p>
+      <div class="alt">
+        <div><svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#22262C" stroke-width="1.6" fill="none"/><path d="M6 8h8M6 11h5" stroke="#22262C" stroke-width="1.6"/></svg>Scan label</div>
+        <div><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 16l2-5 8-8 3 3-8 8z" stroke="#22262C" stroke-width="1.6" fill="none"/></svg>Your sketch</div>
+        <div><svg width="20" height="20" viewBox="0 0 20 20"><rect x="7" y="2.5" width="6" height="10" rx="3" stroke="#22262C" stroke-width="1.6" fill="none"/><path d="M4 10a6 6 0 0 0 12 0M10 16v2" stroke="#22262C" stroke-width="1.6" fill="none"/></svg>Describe it</div>
+      </div>
+    </div>
+    <div style="position:absolute;left:20px;right:20px;bottom:42px"><div class="btn">Analyze 4 items</div></div>
+    <div class="home"></div>
+  </div>
+</div>
+
+<!-- ================= 3. REPORT ================= -->
+<div class="col" data-s="3">
+  <div class="cap"><h2>③ 分析报告 <span style="font-weight:500;font-size:13px;color:#6B7280">示例内容</span></h2><p>作品居中，标注从作品引线到四周。下方是一段总结、问题卡片（含不确定就问）和补充输入框。</p></div>
+  <div class="phone rep">
+    <div class="status"><span>9:41</span><div class="isl"></div><span><svg width="44" height="13" viewBox="0 0 44 13"><path d="M1 9h2v3H1zM5 6h2v6H5zM9 3h2v9H9zM13 0h2v12h-2z" fill="#22262C"/><rect x="20.5" y=".5" width="20" height="11" rx="3" stroke="#22262C" fill="none"/><rect x="22" y="2" width="15" height="8" rx="1.5" fill="#22262C"/><rect x="41.5" y="4" width="2" height="4" rx="1" fill="#22262C"/></svg></span></div>
+    <div class="scr">
+      <div class="top">
+        <div class="iconbtn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" stroke="#22262C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <div style="display:flex;gap:8px">
+          <div class="iconbtn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2h8v12l-4-3-4 3z" stroke="#22262C" stroke-width="1.6" fill="none"/></svg></div>
+          <div class="iconbtn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v9M4 6l4-4 4 4M3 10v4h10v-4" stroke="#22262C" stroke-width="1.6" fill="none"/></svg></div>
+        </div>
+      </div>
+
+      <div class="fig">
+        <svg class="art2" viewBox="0 0 140 200" width="140" height="200">
+          <defs><radialGradient id="g2" cx="55%" cy="40%" r="70%"><stop offset="0" stop-color="#1C2533"/><stop offset="1" stop-color="#0A0D12"/></radialGradient></defs>
+          <rect width="140" height="200" fill="url(#g2)"/>
+          <rect y="172" width="140" height="28" fill="#13171D"/>
+          <rect x="12" y="6" width="22" height="10" rx="2" fill="#3A414B"/><circle cx="27" cy="11" r="2.6" fill="#C9D6E6"/>
+          <rect x="80" y="5" width="28" height="9" rx="2" fill="#3A414B"/><circle cx="90" cy="9.5" r="2" fill="#8FCBE3"/>
+          <path d="M94 14 L50 172 M94 14 L136 172" stroke="#8FCBE3" stroke-width=".6" stroke-dasharray="2 3" opacity=".5"/>
+          <g fill="#8FCBE3"><circle cx="16" cy="40" r="1.2"/><circle cx="40" cy="30" r="1"/><circle cx="20" cy="80" r="1.3"/><circle cx="128" cy="40" r="1.1"/><circle cx="130" cy="120" r="1.3"/><circle cx="14" cy="130" r="1"/><circle cx="60" cy="50" r="1"/><circle cx="124" cy="150" r="1.1"/><circle cx="34" cy="160" r="1.2"/></g>
+          <g fill="#C7E6F2"><circle cx="100" cy="64" r="2.6"/><circle cx="114" cy="72" r="2.2"/><circle cx="106" cy="84" r="2.8"/><circle cx="118" cy="58" r="1.8"/><circle cx="94" cy="76" r="1.6"/><circle cx="122" cy="86" r="1.6"/></g>
+          <circle cx="108" cy="72" r="20" stroke="#8FCBE3" stroke-width=".8" fill="none" stroke-dasharray="1.5 3.5" opacity=".7"/>
+          <circle cx="60" cy="118" r="9" fill="#05070A"/>
+          <path d="M44 200v-56c0-9 7-15 16-15s16 6 16 15v56z" fill="#05070A"/>
+          <path d="M72 138 L98 92" stroke="#05070A" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+        <svg class="leaders" viewBox="0 0 350 440" width="350" height="440">
+          <g stroke="#2F63D8" stroke-width="1.4" fill="none">
+            <path d="M60 108 L132 129"/><path d="M290 108 L195 127"/><path d="M60 330 L165 274"/><path d="M290 330 L213 190"/>
+          </g>
+          <g fill="#fff" stroke="#2F63D8" stroke-width="2"><circle cx="132" cy="129" r="5"/><circle cx="195" cy="127" r="5"/><circle cx="165" cy="274" r="5"/><circle cx="213" cy="190" r="5"/></g>
+        </svg>
+        <div class="note tl"><b>Projector</b><p>One short-throw unit, no visible seam</p><span class="ev i">Inferred</span></div>
+        <div class="note tr"><b>Depth camera</b><p>Tracks bodies in the dark, overhead</p><span class="ev i">Inferred</span></div>
+        <div class="note bl"><b>Body as input</b><p>Raised hand scatters particles, about 0.2 s lag</p><span class="ev o">Observed</span></div>
+        <div class="note br"><b>Particle system</b><p>Built in TouchDesigner, per studio notes</p><span class="ev v">Verified</span></div>
+      </div>
+
+      <h1 class="rt">Murmur Field</h1>
+      <p class="by" style="font-size:14px;color:var(--lead);margin-top:3px">Studio Ostra, 2025. Interactive projection</p>
+      <p class="sum">A ceiling depth camera likely tracks you; a real-time particle system scatters around your hand. You can rebuild a simple version with a webcam and p5.js.</p>
+      <p class="more">Full breakdown and rebuild path</p>
+
+      <div class="qcards">
+        <div class="qc ask2"><span class="t">Not sure, can you check?</span><p>Did it react when you stood completely still?</p><div class="chips"><span class="chip pencil">No</span><span class="chip">Yes</span><span class="chip">Didn't try</span></div></div>
+        <div class="qc"><span class="t">Try it in the room</span><p>Wave slowly, then fast. Does the lag change?</p></div>
+        <div class="qc"><span class="t">Compare</span><p>2 works you traced also use depth sensing.</p></div>
+      </div>
+    </div>
+    <div class="inputbar">
+      <div class="field"><span>Add what you know, e.g. what the guide said</span>
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 20 20"><rect x="7" y="2.5" width="6" height="10" rx="3" stroke="#22262C" stroke-width="1.7" fill="none"/><path d="M4 10a6 6 0 0 0 12 0M10 16v2" stroke="#22262C" stroke-width="1.7" fill="none"/></svg></div>
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 20 20"><rect x="2.5" y="5" width="15" height="11" rx="2.5" stroke="#22262C" stroke-width="1.7" fill="none"/><circle cx="10" cy="10.5" r="3" stroke="#22262C" stroke-width="1.7" fill="none"/></svg></div>
+        <div class="ic send"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 4. HISTORY ================= -->
+<div class="col" data-s="4">
+  <div class="cap"><h2>④ 历史记录 <span style="font-weight:500;font-size:13px;color:#6B7280">示例内容</span></h2><p>看过的作品按方向和标签归档，可用自然语言搜索，并自动发现跨展关联。</p></div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><div class="isl"></div><span><svg width="44" height="13" viewBox="0 0 44 13"><path d="M1 9h2v3H1zM5 6h2v6H5zM9 3h2v9H9zM13 0h2v12h-2z" fill="#22262C"/><rect x="20.5" y=".5" width="20" height="11" rx="3" stroke="#22262C" fill="none"/><rect x="22" y="2" width="15" height="8" rx="1.5" fill="#22262C"/><rect x="41.5" y="4" width="2" height="4" rx="1" fill="#22262C"/></svg></span></div>
+    <div class="scr">
+      <div class="top"><span class="wordmark"><span>Trace</span></span><div class="iconbtn" style="font-size:13px;font-weight:700">AL</div></div>
+      <h1 style="margin-top:12px">Your traces</h1>
+      <p class="sub" style="margin-top:4px">23 works from 7 exhibitions</p>
+      <div class="search"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5.5" stroke="#22262C" stroke-width="1.8" fill="none"/><path d="M12 12l4 4" stroke="#22262C" stroke-width="1.8" stroke-linecap="round"/></svg>installations that track the body</div>
+      <div class="chips" style="margin-top:12px;flex-wrap:nowrap;overflow:hidden"><span class="chip on">All</span><span class="chip">Interaction</span><span class="chip">Painting</span><span class="chip">Graphic</span><span class="chip">Craft</span></div>
+
+      <div class="link">
+        <div class="stack"><i style="background:#0E1116"></i><i style="background:#2F63D8"></i><i style="background:#8FCBE3"></i></div>
+        <p><b>3 works share depth sensing.</b> Murmur Field, Tidewall and Still Crowd.</p>
+      </div>
+
+      <div class="grid2">
+        <div class="tile"><div class="img"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice"><rect width="120" height="150" fill="#0E1116"/><g fill="#8FCBE3"><circle cx="20" cy="30" r="1.4"/><circle cx="90" cy="26" r="1.6"/><circle cx="100" cy="70" r="2.2"/><circle cx="80" cy="56" r="2.6"/><circle cx="30" cy="90" r="1.4"/><circle cx="104" cy="104" r="1.4"/></g><circle cx="60" cy="92" r="9" fill="#05070A"/><path d="M44 150v-36c0-9 7-15 16-15s16 6 16 15v36z" fill="#05070A"/><path d="M72 112l14-36" stroke="#05070A" stroke-width="8" stroke-linecap="round"/></svg><span class="flag">Today</span></div><b>Murmur Field</b><small>Interaction, depth sensing</small></div>
+        <div class="tile"><div class="img"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice"><rect width="120" height="150" fill="#E8DFC9"/><rect x="0" y="0" width="120" height="70" fill="#9DB3BF"/><path d="M0 70c20-10 40-6 60-14s40 4 60-4v98H0z" fill="#6E7B5E"/><path d="M0 100c30-8 60 4 120-6v56H0z" fill="#4C5640"/><circle cx="88" cy="34" r="10" fill="#F1E3B8"/></svg></div><b>River study, 1874</b><small>Painting, broken colour</small></div>
+        <div class="tile"><div class="img"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice"><rect width="120" height="150" fill="#F4F1EC"/><rect x="14" y="16" width="92" height="118" fill="#E4382C"/><text x="20" y="66" font-family="Schibsted Grotesk" font-weight="800" font-size="38" fill="#F4F1EC">Ja</text><text x="20" y="104" font-family="Schibsted Grotesk" font-weight="800" font-size="38" fill="#F4F1EC">zz</text><rect x="20" y="116" width="56" height="4" fill="#F4F1EC"/></svg></div><b>Festival poster, 1959</b><small>Graphic, grid and type</small></div>
+        <div class="tile"><div class="img"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice"><rect width="120" height="150" fill="#D6D2C9"/><path d="M48 34h24M50 34c0 14-20 20-20 50a30 26 0 0 0 60 0c0-30-20-36-20-50" fill="#3E6A73"/><path d="M33 84c8 6 46 6 54 0" stroke="#A7C3C0" stroke-width="3" fill="none"/></svg></div><b>Celadon jar</b><small>Craft, glaze and throwing</small></div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tab on"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="#22262C"/><rect x="12" y="3" width="7" height="7" rx="1.5" fill="#22262C"/><rect x="3" y="12" width="7" height="7" rx="1.5" fill="#22262C"/><rect x="12" y="12" width="7" height="7" rx="1.5" fill="#22262C"/></svg>Traces</div>
+      <div class="tab"><div class="cap-btn"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 4v14M4 11h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div></div>
+      <div class="tab"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="8" r="4" stroke="#6B7280" stroke-width="1.8" fill="none"/><path d="M4 19c1-4 4-6 7-6s6 2 7 6" stroke="#6B7280" stroke-width="1.8" fill="none"/></svg>Profile</div>
+    </div>
+    <div class="home"></div>
+  </div>
+</div>
+
+</div>
+<script>
+const s=new URLSearchParams(location.search).get('s');
+if(s){document.querySelectorAll('.col').forEach(c=>{if(c.dataset.s!==s)c.remove()});}
+</script>
+</body>
+</html>
