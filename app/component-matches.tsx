@@ -26,7 +26,7 @@ const prompts = [
 ];
 
 export default function ComponentMatches({ recordId, version, crops = [], show, onDescribe }: {
-  recordId: string; version: number; crops?: Crop[]; show: boolean; onDescribe: (text: string) => void;
+  recordId: string; version: number; crops?: Crop[]; show: boolean; onDescribe?: (text: string) => void;
 }) {
   const [match, setMatch] = useState<Match | null>(null);
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function ComponentMatches({ recordId, version, crops = [], show, 
     api<Match>(`/api/records/${recordId}/components`).then(result => { if (active) setMatch(result); }).catch(() => { if (active) setMatch(null); });
     return () => { active = false; };
   }, [recordId, version]);
-  if (!match || !show) return null;
+  if (!match || !show || (!match.candidates.length && !onDescribe)) return null;
 
   return <section className="sensor-matches component-matches" aria-labelledby="component-matches-title">
     <h2 id="component-matches-title">Parts and processes that could make this</h2>
@@ -53,9 +53,9 @@ export default function ComponentMatches({ recordId, version, crops = [], show, 
         </dl>
         <a href={candidate.source.url} target="_blank" rel="noreferrer">{candidate.source.organization}: {candidate.source.title} <ExternalLink size={12}/></a>
       </li>; })}</ol>
-    </> : <>
+    </> : !onDescribe ? null : <>
       <p className="sensor-note">Look closely and tap what you notice or what it does. Trace will list the parts and processes that could make it when you send.</p>
-      <div className="sensor-prompts">{prompts.map(text => <button key={text} type="button" onClick={() => onDescribe(text)}>{text}</button>)}</div>
+      <div className="sensor-prompts">{prompts.map(text => <button key={text} type="button" onClick={() => onDescribe?.(text)}>{text}</button>)}</div>
     </>}
   </section>;
 }

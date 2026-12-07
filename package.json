@@ -19,7 +19,9 @@
     "db:techniques": "node scripts/import-profiles.mjs techniques",
     "db:components": "node scripts/import-profiles.mjs components",
     "db:inspect": "node scripts/inspect-database.mjs",
-    "test:api": "node tests/api-smoke.mjs"
+    "test:api": "node tests/api-smoke.mjs",
+    "showcase": "node scripts/showcase/build.mjs",
+    "showcase:publish": "node scripts/showcase/publish.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

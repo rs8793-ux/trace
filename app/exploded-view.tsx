@@ -10,6 +10,7 @@ import type { PartCrop as Crop } from "./part-crops";
 import { CalloutLayer } from "./callout-layer";
 import RevealStage from "./reveal-stage";
 import type { Point } from "./callouts";
+import { assetUrl } from "./showcase";
 
 type Anchor = { id: string; x: number; y: number };
 
@@ -36,7 +37,7 @@ function IllustrationFigure({ view, file, anchors, selected, onSelect }: {
 
   if (broken) return <p className="illustration-note error">The illustration file is missing. Reopen the report to draw it again.</p>;
   return <div className="illustration-frame" ref={frameRef}>
-    <img ref={imageRef} src={`/api/illustrations/${file}`} alt={`Exploded illustration of ${view.title}, with the parts labelled.`} onLoad={place} onError={() => setBroken(true)}/>
+    <img ref={imageRef} src={assetUrl(`/api/illustrations/${file}`)} alt={`Exploded illustration of ${view.title}, with the parts labelled.`} onLoad={place} onError={() => setBroken(true)}/>
     {geometry && <CalloutLayer {...geometry} parts={view.parts} selected={selected} onSelect={onSelect}/>}
   </div>;
 }

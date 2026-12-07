@@ -266,3 +266,8 @@ html{scrollbar-color:#d8cdf2 transparent}
 
 @media (prefers-reduced-motion:reduce){.reveal-hint svg{animation:none}}
 @media print{.reveal{height:auto}.reveal-sticky{position:static;height:720px}.reveal-photo,.reveal-hint,.reveal-footer,.reveal-caption.photo{display:none!important}.reveal-caption.drawing,.reveal-drawing,.reveal-labels .callout-lines,.reveal-labels .callout-label{opacity:1!important}.reveal-band{transform:none!important}.reveal-labels .callout-label{translate:none!important}}
+
+/* Read-only showcase build (GitHub Pages): one quiet line above the traces, in place of the upload box. */
+.showcase-note{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:0 0 18px;padding:11px 15px;border-left:2px solid var(--violet);border-radius:0 10px 10px 0;background:#f3effb;font-size:13px;line-height:1.6;color:#4f4a58}
+.showcase-note strong{color:var(--violet-ink);font-weight:650;margin-right:3px}
+.showcase-note a{display:inline-flex;align-items:center;gap:5px;min-height:32px;font-weight:550;white-space:nowrap}

@@ -26,7 +26,7 @@ export const techniquePrompts = [
 ];
 
 export default function TechniqueMatches({ recordId, version, show, onDescribe }: {
-  recordId: string; version: number; show: boolean; onDescribe: (text: string) => void;
+  recordId: string; version: number; show: boolean; onDescribe?: (text: string) => void;
 }) {
   const [match, setMatch] = useState<Match | null>(null);
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function TechniqueMatches({ recordId, version, show, onDescribe }
     api<Match>(`/api/records/${recordId}/techniques`).then(result => { if (active) setMatch(result); }).catch(() => { if (active) setMatch(null); });
     return () => { active = false; };
   }, [recordId, version]);
-  if (!match || !show) return null;
+  if (!match || !show || (!match.candidates.length && !onDescribe)) return null;
   const looks = match.cues.filter(cue => cue.kind === "look");
   const context = match.cues.filter(cue => cue.kind === "context");
 
@@ -55,9 +55,9 @@ export default function TechniqueMatches({ recordId, version, show, onDescribe }
         </dl>
         <a href={candidate.source.url} target="_blank" rel="noreferrer">{candidate.source.organization}: {candidate.source.title} <ExternalLink size={12}/></a>
       </li>)}</ol>
-    </> : <>
+    </> : !onDescribe ? null : <>
       <p className="sensor-note">Look closely at the surface and tap what you see. Trace will list the techniques that could produce it when you send.</p>
-      <div className="sensor-prompts">{techniquePrompts.map(text => <button key={text} type="button" onClick={() => onDescribe(text)}>{text}</button>)}</div>
+      <div className="sensor-prompts">{techniquePrompts.map(text => <button key={text} type="button" onClick={() => onDescribe?.(text)}>{text}</button>)}</div>
     </>}
   </section>;
 }

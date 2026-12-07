@@ -113,6 +113,19 @@ OPENAI_WEB_SEARCH=true
 
 已接入的模型流程分成三个环节：先检查实际上传画面，输出可见特征和未确认问题；再用这些线索检索本地知识库；最后依据检索到的条目生成学习解释并引用条目 ID。一般知识不能把特定作品的推测升级为“已核实”。实际模型能力、检索相关性和图片质量仍影响结果。没有配置密钥时不会假装已经运行这个流程；本次交付也没有完成真实云端模型调用验证。
 
+## 公开展示版（GitHub Pages）
+
+线上展示版在 https://rs8793-ux.github.io/trace/ ，是只读的：几份选定的报告、爆炸图和部件裁图，不能上传、补充或重新分析，也不连接任何 API 密钥。
+
+更新步骤（Trace 需在本机运行）：
+
+```bash
+npm run showcase -- <报告 id 的前几位> [更多 id]
+npm run showcase:publish
+```
+
+第一步构建 `dist/showcase`，从本机 Trace 复制所选报告；照片会被扶正、缩到最长边 1600 像素，并去掉相机和位置信息。第二步把它推送到 `gh-pages` 分支（每次整体替换）。本地预览：在 `dist/showcase` 构建后运行 `npx vite preview --base /trace/ --outDir dist/showcase`。
+
 ## 已验证的范围
 
 `recognition/test-results.json` 记录了 8 项通过的回归检查（7 项媒体样例与 1 项候选选择规则）：

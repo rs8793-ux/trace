@@ -1,8 +1,16 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { X, ImageOff, Check, Eye, Lightbulb, MessageSquare, FileText } from "lucide-react";
 import { type EvidenceKind, evidenceNames, type Artwork, displayTitle, displayRecordTitle, uiText, type StudyRecord } from "@/lib/domain";
+import { SHOWCASE, READ_ONLY_MESSAGE, snapshotUrl, assetUrl } from "./showcase";
 
 export async function api<T = any>(path: string, init?: RequestInit): Promise<T> {
+  if (SHOWCASE) {
+    // The showcase has no server: reads come from the snapshot, and nothing can be changed.
+    if ((init?.method || "GET").toUpperCase() !== "GET") throw new Error(READ_ONLY_MESSAGE);
+    const saved = snapshotUrl(path);
+    if (!saved) throw new Error("This part of Trace isn't included in the showcase.");
+    path = saved;
+  }
   const response = await fetch(path, init);
   const body: any = await response.json().catch(() => ({ error: "The service returned an invalid response. Please try again." }));
   if (!response.ok) throw new Error(uiText(body.error || "Unable to complete this action. Please try again."));
@@ -22,7 +30,7 @@ export function Modal({ title, children, onClose, wide = false, locked = false }
 export function ArtImage({ src, alt, className = "", loading = "lazy" }: { src?: string; alt: string; className?: string; loading?: "lazy" | "eager" }) {
   const [broken, setBroken] = useState(false);
   useEffect(() => setBroken(false), [src]);
-  return src && !broken ? <img className={className} src={src} alt={alt} loading={loading} onError={() => setBroken(true)}/> : <div className={`no-image ${className}`}><ImageOff size={25}/><span>Image unavailable</span></div>;
+  return src && !broken ? <img className={className} src={assetUrl(src)} alt={alt} loading={loading} onError={() => setBroken(true)}/> : <div className={`no-image ${className}`}><ImageOff size={25}/><span>Image unavailable</span></div>;
 }
 export function EvidenceBadge({ kind }: { kind: EvidenceKind }) {
   const Icon = { verified: Check, observed: Eye, inferred: Lightbulb, user_provided: MessageSquare, FileText }[kind];

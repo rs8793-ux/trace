@@ -24,7 +24,7 @@ const prompts = [
 ];
 
 export default function SensorMatches({ recordId, version, crops = [], interactive, onDescribe }: {
-  recordId: string; version: number; crops?: Crop[]; interactive: boolean; onDescribe: (text: string) => void;
+  recordId: string; version: number; crops?: Crop[]; interactive: boolean; onDescribe?: (text: string) => void;
 }) {
   const [match, setMatch] = useState<Match | null>(null);
   useEffect(() => {
@@ -32,7 +32,8 @@ export default function SensorMatches({ recordId, version, crops = [], interacti
     api<Match>(`/api/records/${recordId}/sensors`).then(result => { if (active) setMatch(result); }).catch(() => { if (active) setMatch(null); });
     return () => { active = false; };
   }, [recordId, version]);
-  if (!match || (!match.candidates.length && !interactive)) return null;
+  // Without candidates the section only invites a description; with nowhere to send one (the showcase) it stays hidden.
+  if (!match || (!match.candidates.length && (!interactive || !onDescribe))) return null;
 
   return <section className="sensor-matches" aria-labelledby="sensor-matches-title">
     <h2 id="sensor-matches-title">Sensors that could do this</h2>
@@ -49,9 +50,9 @@ export default function SensorMatches({ recordId, version, crops = [], interacti
         </dl>
         <a href={candidate.source.url} target="_blank" rel="noreferrer">{candidate.source.organization}: {candidate.source.title} <ExternalLink size={12}/></a>
       </li>; })}</ol>
-    </> : <>
+    </> : !onDescribe ? null : <>
       <p className="sensor-note">Describe how the work responded and Trace will list the sensors that could produce it. Tap what you noticed, then send.</p>
-      <div className="sensor-prompts">{prompts.map(text => <button key={text} type="button" onClick={() => onDescribe(text)}>{text}</button>)}</div>
+      <div className="sensor-prompts">{prompts.map(text => <button key={text} type="button" onClick={() => onDescribe?.(text)}>{text}</button>)}</div>
     </>}
   </section>;
 }

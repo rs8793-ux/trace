@@ -8,6 +8,7 @@ import type { ExplodedView } from "@/lib/domain";
 import { CalloutLayer } from "./callout-layer";
 import type { Point } from "./callouts";
 import { bandOffset, bandsFor, labelsShown, revealFrame } from "./reveal";
+import { assetUrl } from "./showcase";
 
 type Anchor = { id: string; x: number; y: number };
 type Box = { left: number; top: number; width: number; height: number };
@@ -133,7 +134,7 @@ export default function RevealStage({ view, file, anchors, photo, title, selecte
   useLayoutEffect(() => { apply(state.current.p); });
 
   const place = (value: Box | null) => value ? { left: value.left, top: value.top, width: value.width, height: value.height } : { visibility: "hidden" as const };
-  const src = `/api/illustrations/${file}`;
+  const src = assetUrl(`/api/illustrations/${file}`)!;
   return <section className="reveal" ref={runway} aria-labelledby="exploded-title">
     <div className="reveal-sticky" ref={sticky}>
       <div className="reveal-captions">
