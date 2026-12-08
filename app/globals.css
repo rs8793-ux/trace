@@ -271,3 +271,11 @@ html{scrollbar-color:#d8cdf2 transparent}
 .showcase-note{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:0 0 18px;padding:11px 15px;border-left:2px solid var(--violet);border-radius:0 10px 10px 0;background:#f3effb;font-size:13px;line-height:1.6;color:#4f4a58}
 .showcase-note strong{color:var(--violet-ink);font-weight:650;margin-right:3px}
 .showcase-note a{display:inline-flex;align-items:center;gap:5px;min-height:32px;font-weight:550;white-space:nowrap}
+/* Shared server: who can see and change what */
+.shared-note{margin:-6px 0 18px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.readonly-note{margin:14px 0 0;padding:11px 15px;border-left:2px solid var(--violet);border-radius:0 10px 10px 0;background:#f3effb;font-size:13px;line-height:1.6;color:#4f4a58}
+.owner-line{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.owner-form{display:grid;gap:10px;padding:4px 20px 20px}
+.owner-form label{font-weight:600;font-size:14px}
+.owner-form input{min-height:44px;padding:0 12px;border:1px solid #d9d4e2;border-radius:10px;font:inherit}
+.owner-form small{color:var(--muted);font-size:12.5px;line-height:1.5}

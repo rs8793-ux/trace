@@ -8,7 +8,7 @@ import type { ExplodedView } from "@/lib/domain";
 import { CalloutLayer } from "./callout-layer";
 import type { Point } from "./callouts";
 import { bandOffset, bandsFor, labelsShown, revealFrame } from "./reveal";
-import { assetUrl } from "./showcase";
+import { assetUrl } from "./hosting";
 
 type Anchor = { id: string; x: number; y: number };
 type Box = { left: number; top: number; width: number; height: number };

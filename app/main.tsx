@@ -1,7 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import Studio from "./studio";
-import { loadSnapshot } from "./showcase";
+import { loadSnapshot } from "./hosting";
 import "./globals.css";
 
 const root = document.getElementById("root");

@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
@@ -7,6 +6,7 @@ import { DATA, CATALOG_IMAGES } from './store.mjs';
 import { recordSchema } from '../lib/domain.ts';
 import { recordKnowledge } from './grounding.mjs';
 import { requestJson, webSearchEnabled, providerSummary } from './model.mjs';
+import { imageSize } from './media.mjs';
 import { sensorLibrary, extractBehaviors, matchSensors, studentText } from './sensors.mjs';
 import { techniqueLibrary, extractCues, matchTechniques } from './techniques.mjs';
 import { componentLibrary, extractComponentCues, matchComponents } from './components.mjs';
@@ -30,15 +30,6 @@ const domains = z.enum(['painting', 'sculpture', 'graphic_design', 'product_desi
 const observationsSchema = z.object({ domain: domains, concepts: z.array(z.string().min(2).max(150)).max(20), observations: z.array(z.object({ assetId: z.string().max(100), label: z.string().min(1).max(80), description: z.string().min(1).max(1500), short: z.string().min(1).max(160), x: z.number().min(0).max(1), y: z.number().min(0).max(1) })).max(4), uncertainties: z.array(z.string().max(600)).max(8), interactionBehaviors: z.array(z.string().max(40)).max(20).default([]), visualCues: z.array(z.string().max(40)).max(20).default([]), productCues: z.array(z.string().max(40)).max(20).default([]) });
 const hypothesisSchema = z.object({ title: z.string().min(1).max(200), sensing: z.array(z.string().max(200)).max(6), software: z.array(z.string().max(200)).max(6), output: z.array(z.string().max(200)).max(6), fits: z.string().max(1200), test: z.string().max(800), knowledgeIds: z.array(z.string().max(100)).max(6), sourceUrl: z.string().max(2000).optional() });
 const synthesisSchema = z.object({ buildHypotheses: z.array(hypothesisSchema).max(3).default([]), summary: z.string().max(2000), sections: z.array(z.object({ title: z.string().max(300), body: z.string().max(8000), evidence: z.enum(['observed', 'inferred', 'verified']), knowledgeId: z.string().max(100).optional(), sourceUrl: z.string().max(2000).optional(), reason: z.string().max(1000).optional() })).max(12), questions: z.array(z.object({ id: z.string().max(100), question: z.string().max(500), options: z.array(z.string().max(2000)).max(4), answer: z.string().max(3000).optional() })).max(6) });
-
-// Width and height in pixels via macOS sips; null when unavailable.
-function imageSize(file) {
-  try {
-    const out = execFileSync('/usr/bin/sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', file], { encoding: 'utf8' });
-    const width = Number(/pixelWidth:\s*(\d+)/.exec(out)?.[1]), height = Number(/pixelHeight:\s*(\d+)/.exec(out)?.[1]);
-    return width && height ? { width, height } : null;
-  } catch { return null; }
-}
 
 // Models sometimes answer in percentages or pixels despite the instructions; bring both back to 0–1.
 const knownCue = id => { try { return techniqueLibrary().cues.some(c => c.id === id && c.kind === 'look'); } catch { return false; } };

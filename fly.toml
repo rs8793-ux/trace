@@ -1,0 +1,47 @@
+# Fly.io settings for the public Trace server (the web page itself is on GitHub Pages).
+# Setup steps are in README.md under "Run Trace for everyone". Keys go in Fly secrets, never in this file.
+app = "trace-rs8793"
+primary_region = "ewr"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  TRACE_PUBLIC = "1"
+  # Only this web page may use the server from a browser.
+  TRACE_ALLOWED_ORIGINS = "https://rs8793-ux.github.io"
+  # Visiting the server's own address sends people to the app.
+  TRACE_APP_URL = "https://rs8793-ux.github.io/trace/"
+  # Daily limits (one credit = one photo analysed or one note answered). Raise them here when you're ready.
+  TRACE_VISITOR_DAILY_CREDITS = "10"
+  TRACE_SITE_DAILY_CREDITS = "60"
+  TRACE_SITE_DAILY_DRAWINGS = "25"
+  TRACE_CONCURRENT_JOBS = "2"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Always on, so the first visitor of the day doesn't wait for a cold start.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "180s"
+    interval = "30s"
+    method = "GET"
+    path = "/api/health"
+    timeout = "5s"
+
+# Everyone's traces, uploads and the art database live on this volume, so they survive redeploys.
+[mounts]
+  source = "trace_data"
+  destination = "/app/data"
+  initial_size = "3gb"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
+
+# Extra room for two photos being recognised at once.
+swap_size_mb = 1024

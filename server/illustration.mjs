@@ -88,7 +88,12 @@ export async function drawIllustration(view, photo, { fetchImpl = fetch } = {}) 
   form.append('image[]', new Blob([fs.readFileSync(photo.path)], { type: photo.type }), path.basename(photo.path));
   const response = await fetchImpl('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }, body: form, signal: AbortSignal.timeout(240000) });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(`The image model could not draw this: ${body?.error?.message || `HTTP ${response.status}`}`);
+  if (!response.ok) {
+    const detail = `The image model could not draw this: ${body?.error?.message || `HTTP ${response.status}`}`;
+    // On a public server the provider's wording (account, billing, key details) stays in the server log.
+    if (process.env.TRACE_PUBLIC === '1') { console.error(detail); throw new Error('The drawing service could not make this drawing right now. Try again later.'); }
+    throw new Error(detail);
+  }
   const b64 = body?.data?.[0]?.b64_json;
   if (!b64) throw new Error('The image model returned no image.');
   fs.mkdirSync(ILLUSTRATIONS, { recursive: true });
@@ -177,7 +182,8 @@ export function illustrationStatus(record) {
 const running = new Set();
 // Start a drawing in the background unless an up-to-date one exists or is being drawn. A ready drawing
 // located by an older locateParts is located again; the drawing itself is kept.
-export function ensureIllustration(record, { force = false, draw = drawIllustration, locate = locateParts } = {}) {
+// `allow` can refuse a new drawing (the public server's daily limit) by returning the reason to show.
+export function ensureIllustration(record, { force = false, draw = drawIllustration, locate = locateParts, allow = () => null } = {}) {
   if (!record?.exploded || !illustrationAvailable() || running.has(record.id)) return illustrationStatus(record || {});
   if (locating.has(record.id) && !force) return { ...illustrationStatus(record), locating: true };
   const state = illustrationStatus(record);
@@ -186,6 +192,8 @@ export function ensureIllustration(record, { force = false, draw = drawIllustrat
   const photo = photoFor(record);
   const view = record.exploded, signature = signatureOf(view);
   if (!photo) { write(record.id, signature, 'failed', { error: 'Add a JPEG, PNG or WebP photo of the work so the illustration has something to draw from.' }); return illustrationStatus(record); }
+  const refusal = allow();
+  if (refusal) { write(record.id, signature, 'failed', { error: refusal }); return illustrationStatus(record); }
   const previous = read(record.id)?.file; // replaced (and deleted) once the new drawing is ready
   write(record.id, signature, 'pending', {});
   running.add(record.id);

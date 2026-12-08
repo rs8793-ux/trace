@@ -1,6 +1,6 @@
 // One part, cut out of the exploded drawing, on the drawing's own paper colour.
 import { cropFrame, type PartCrop as Crop } from "./part-crops";
-import { assetUrl } from "./showcase";
+import { assetUrl } from "./hosting";
 
 const px = (value: number) => `${value.toFixed(1)}px`;
 

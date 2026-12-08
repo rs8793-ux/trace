@@ -88,3 +88,8 @@ __pycache__/
 /delivery/
 /reports/
 /research_notes/
+# Public server build inputs (made by scripts/deploy/make_seed.py; large, rebuilt when needed)
+/deploy/seed/
+/deploy/seed.tar.gz
+/deploy/ocr-models/
+/dist/pages-test/

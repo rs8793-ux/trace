@@ -11,6 +11,8 @@ export function pythonExecutable() {
   if (existsSync(local)) return local;
   return existsSync(bundledPython) ? bundledPython : 'python3';
 }
+// The recognition helper needs no keys or tokens, so they are left out of its environment.
+const childEnv = () => Object.fromEntries(Object.entries(process.env).filter(([name]) => !/(API_KEY|TOKEN|SECRET|SALT|PASSWORD)/i.test(name)));
 export async function analyzeMedia(filePath, {ocr = true} = {}) {
   const image = path.resolve(filePath);
   if (!existsSync(image)) throw new Error('待分析文件不存在。');
@@ -19,7 +21,7 @@ export async function analyzeMedia(filePath, {ocr = true} = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(pythonExecutable(), args, {
       cwd: root, shell: false,
-      env: {...process.env, PYTHONDONTWRITEBYTECODE: '1', OMP_NUM_THREADS: '2', PYTHONUNBUFFERED: '1'},
+      env: {...childEnv(), PYTHONDONTWRITEBYTECODE: '1', OMP_NUM_THREADS: '2', PYTHONUNBUFFERED: '1'},
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     let stdout = '', stderr = '', finished = false;

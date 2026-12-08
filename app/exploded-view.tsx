@@ -10,7 +10,7 @@ import type { PartCrop as Crop } from "./part-crops";
 import { CalloutLayer } from "./callout-layer";
 import RevealStage from "./reveal-stage";
 import type { Point } from "./callouts";
-import { assetUrl } from "./showcase";
+import { assetUrl } from "./hosting";
 
 type Anchor = { id: string; x: number; y: number };
 
@@ -66,7 +66,7 @@ const LineKey = () => <div className="exploded-key" aria-label="Line styles"><sp
 // The report opens on the student's photo; once the drawing is ready it takes the photo apart as they
 // scroll (or, with reduced motion, shows the photo and the labelled drawing one after the other).
 export default function ExplodedView({ view, illustration: { state, redraw }, crops, photo, title }: {
-  view: View; illustration: { state: Illustration | null; redraw: () => void }; crops: Crop[]; photo?: string; title: string;
+  view: View; illustration: { state: Illustration | null; redraw?: () => void }; crops: Crop[]; photo?: string; title: string;
 }) {
   const reduce = useReducedMotion();
   const [selected, setSelected] = useState<string | null>(null);
@@ -100,7 +100,7 @@ export default function ExplodedView({ view, illustration: { state, redraw }, cr
         <strong>Drawing the exploded view</strong>
         <small>Usually under a minute. The part list below is ready now.</small>
       </div>}
-      {state?.status === "failed" && <p className="illustration-note error">The illustration couldn’t be drawn{state.error ? `: ${state.error}` : "."} <button type="button" className="text-button" onClick={redraw}>Try again</button></p>}
+      {state?.status === "failed" && <p className="illustration-note error">The illustration couldn’t be drawn{state.error ? `: ${state.error}` : "."} {redraw && <button type="button" className="text-button" onClick={redraw}>Try again</button>}</p>}
       {state?.status === "unavailable" && <p className="illustration-note">Add an OpenAI API key (OPENAI_API_KEY in Trace’s .env file) and Trace will draw an illustrated exploded view for every report. Until then, the parts are listed below.</p>}
       {current && <PartDetail part={current} crop={crops.find(crop => crop.partId === current.id)}/>}
       {partList}

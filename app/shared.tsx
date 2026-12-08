@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { X, ImageOff, Check, Eye, Lightbulb, MessageSquare, FileText } from "lucide-react";
 import { type EvidenceKind, evidenceNames, type Artwork, displayTitle, displayRecordTitle, uiText, type StudyRecord } from "@/lib/domain";
-import { SHOWCASE, READ_ONLY_MESSAGE, snapshotUrl, assetUrl } from "./showcase";
+import { SHOWCASE, READ_ONLY_MESSAGE, API_ORIGIN, REMOTE, snapshotUrl, assetUrl, visitorId, ownerToken } from "./hosting";
 
 export async function api<T = any>(path: string, init?: RequestInit): Promise<T> {
   if (SHOWCASE) {
@@ -10,10 +10,21 @@ export async function api<T = any>(path: string, init?: RequestInit): Promise<T>
     const saved = snapshotUrl(path);
     if (!saved) throw new Error("This part of Trace isn't included in the showcase.");
     path = saved;
+  } else {
+    path = API_ORIGIN + path;
+    if (REMOTE) {
+      // The shared server knows this browser by a random id (for editing its own traces) and the owner by their key.
+      const headers = new Headers(init?.headers);
+      headers.set("X-Trace-Visitor", visitorId());
+      const token = ownerToken();
+      if (token) headers.set("Authorization", `Bearer ${token}`);
+      init = { ...init, headers };
+    }
   }
-  const response = await fetch(path, init);
+  const response = await fetch(path, init).catch(() => { throw new Error("Trace's server can't be reached right now. Check your connection and try again."); });
   const body: any = await response.json().catch(() => ({ error: "The service returned an invalid response. Please try again." }));
-  if (!response.ok) throw new Error(uiText(body.error || "Unable to complete this action. Please try again."));
+  // A long job on the shared server that fails after it started answering reports {error, failed: true}.
+  if (!response.ok || body?.failed) throw new Error(uiText(body.error || "Unable to complete this action. Please try again."));
   return body as T;
 }
 export function jsonRequest(method: string, value: unknown): RequestInit {

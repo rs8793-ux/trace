@@ -4,9 +4,9 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import http2 from 'node:http2';
+import { shrinkToJpeg } from './media.mjs';
 
 const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2026-10-21';
@@ -61,7 +61,7 @@ function dataUrlParts(url) {
   return match ? { mediaType: match[1], data: match[2] } : null;
 }
 
-// Downscale an oversized image with macOS `sips`; returns base64 JPEG or null.
+// Downscale an oversized image (macOS `sips`, or Pillow on Linux); returns base64 JPEG or null.
 function shrinkImage(base64) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'trace-img-'));
   const input = path.join(dir, `${randomUUID()}.img`);
@@ -69,7 +69,7 @@ function shrinkImage(base64) {
   try {
     fs.writeFileSync(input, Buffer.from(base64, 'base64'));
     for (const size of [MAX_IMAGE_SIDE, 1200, 1000]) {
-      execFileSync('/usr/bin/sips', ['-s', 'format', 'jpeg', '-Z', String(size), input, '--out', output], { stdio: 'ignore' });
+      shrinkToJpeg(input, output, size);
       const bytes = fs.readFileSync(output);
       if (bytes.length <= MAX_IMAGE_BYTES) return bytes.toString('base64');
     }
@@ -177,6 +177,11 @@ async function requestAnthropic(content, instructions, { webSearch, schema, effo
     if (!response.ok) {
       let detail = '';
       try { detail = (await response.json())?.error?.message || ''; } catch { /* ignore */ }
+      // On a public server the provider's wording (account, billing, key details) stays in the server log.
+      if (process.env.TRACE_PUBLIC === '1') {
+        console.error(`Anthropic API returned HTTP ${response.status}${detail ? `: ${detail}` : ''}.`);
+        throw new Error(response.status === 429 || response.status >= 500 ? 'The AI service is busy right now. Try again in a few minutes.' : 'The AI service could not take this request right now.');
+      }
       throw new Error(`Anthropic API returned HTTP ${response.status}${detail ? `: ${detail}` : ''}.`);
     }
     // Long server-tool turns pause; send the partial turn back to continue.

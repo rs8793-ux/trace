@@ -113,9 +113,59 @@ OPENAI_WEB_SEARCH=true
 
 已接入的模型流程分成三个环节：先检查实际上传画面，输出可见特征和未确认问题；再用这些线索检索本地知识库；最后依据检索到的条目生成学习解释并引用条目 ID。一般知识不能把特定作品的推测升级为“已核实”。实际模型能力、检索相关性和图片质量仍影响结果。没有配置密钥时不会假装已经运行这个流程；本次交付也没有完成真实云端模型调用验证。
 
+## 让所有人使用 Trace（Run Trace for everyone）
+
+完整版 Trace 可以公开给任何拿到链接的人使用：上传、AI 分析、爆炸图、补充笔记都在。网页放在 GitHub Pages（https://rs8793-ux.github.io/trace/ ），API 密钥只放在 Fly.io 上的 Trace 服务器里，网页和 GitHub 仓库里都没有密钥。
+
+服务器以公开模式运行（`TRACE_PUBLIC=1`，见 `server/public.mjs`）：
+
+- 只有 `TRACE_ALLOWED_ORIGINS` 里的网页能从浏览器调用它。
+- 付费的 AI 工作有每日额度：每位访客 `TRACE_VISITOR_DAILY_CREDITS`（默认 10 张照片），全站 `TRACE_SITE_DAILY_CREDITS`（默认 60），爆炸图全站 `TRACE_SITE_DAILY_DRAWINGS`（默认 25）。同时最多处理 `TRACE_CONCURRENT_JOBS` 个，其余排队。额度在 `fly.toml` 的 `[env]` 里改。
+- 每条 trace 只能由创建它的浏览器修改；所有人都能看到全部 trace（共享档案）。
+- 拥有者用 `TRACE_OWNER_TOKEN` 登录（档案页底部的 “Owner sign-in”），可以修改一切、编辑学习档案，且不受额度限制。
+- 上传的照片会被扶正并去掉位置、相机等元数据，文件名改成中性名称；视频和录音用 ffmpeg 去掉元数据。
+- 给访客看的错误信息不包含文件路径、密钥或 API 账户详情（详情只写进服务器日志）。
+
+### 第一次部署
+
+需要：Fly.io 账户（需绑定付款卡；1 GB 常开机器约 $6.70/月，3 GB 存储约 $0.45/月，另加 API 用量）和 `flyctl`。
+
+1. 准备起始资料库（艺术数据库 + 选定的报告，去掉本机路径、搜索记录和照片元数据）：
+
+   ```bash
+   ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/deploy/make_seed.py <报告 id 的前几位> [更多 id]
+   ```
+
+2. 登录并创建应用和存储卷（应用名要全球唯一；若改名，同时改 `fly.toml` 的 `app`）：
+
+   ```bash
+   fly auth login
+   fly apps create trace-rs8793
+   fly volumes create trace_data --region ewr --size 3 --app trace-rs8793 --yes
+   ```
+
+3. 在自己的终端里设置密钥（从 `.env` 只取 API 相关的行，不会显示在屏幕上），并生成拥有者密钥：
+
+   ```bash
+   grep -E '^(ANTHROPIC|OPENAI)_[A-Z_]+=.+' .env | fly secrets import --app trace-rs8793
+   openssl rand -hex 24 > ~/.trace-owner-key && fly secrets set TRACE_OWNER_TOKEN="$(cat ~/.trace-owner-key)" --app trace-rs8793
+   ```
+
+   登录 Trace 时用 `pbcopy < ~/.trace-owner-key` 复制拥有者密钥。
+
+4. 部署服务器，然后构建并发布网页：
+
+   ```bash
+   fly deploy
+   npm run pages
+   npm run pages:publish
+   ```
+
+以后改了服务器代码就再运行 `fly deploy`（资料库在存储卷里，不会被覆盖）；改了网页就再运行后两条。服务器日志：`fly logs`。
+
 ## 公开展示版（GitHub Pages）
 
-线上展示版在 https://rs8793-ux.github.io/trace/ ，是只读的：几份选定的报告、爆炸图和部件裁图，不能上传、补充或重新分析，也不连接任何 API 密钥。
+只读展示版和完整版共用 `gh-pages` 分支，发布其中一个会替换另一个。只读展示版是：几份选定的报告、爆炸图和部件裁图，不能上传、补充或重新分析，也不连接任何 API 密钥。
 
 更新步骤（Trace 需在本机运行）：
 
