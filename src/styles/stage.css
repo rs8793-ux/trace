@@ -1,0 +1,826 @@
+/* Route A (Calibrated Architectural Plate) & Route B (Architectural 3D Cutaway) Styles */
+
+.plate-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--bg, #fafafa);
+  transition: background-color 200ms ease;
+}
+
+/* Calibration dot-grid ONLY appears when Edit anchors mode is active */
+.plate-stage.is-calibrating-grid {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.plate-stage-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
+}
+
+.plate-photo-layer,
+.plate-exploded-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.plate-photo-frame {
+  position: relative;
+  max-height: 100%;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+  border: none;
+  box-shadow: var(--outline-media, inset 0 0 0 1px rgba(0, 0, 0, 0.08)),
+    0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.plate-photo-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 196px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.photo-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+.photo-pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  flex: none;
+}
+
+.photo-pin.is-inferred .photo-pin-dot {
+  background: transparent;
+  border: 2px solid #ffb224;
+}
+
+.photo-pin.is-user_provided .photo-pin-dot {
+  background: #45d483;
+}
+
+.photo-pin.is-active {
+  background: var(--accent, #0070f3);
+  border-color: rgba(255, 255, 255, 0.45);
+  z-index: 5;
+}
+
+/* Aspect-ratio locked seamless print-merged architectural drawing + left/right callout wings */
+.plate-canvas-wrap {
+  position: relative;
+  height: min(100%, 670px);
+  aspect-ratio: 1060 / 900;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plate-img-box {
+  position: relative;
+  height: 100%;
+  width: 56.6038%; /* 600 / 1060 */
+  background: transparent;
+  overflow: hidden;
+}
+
+.plate-stage--framed-dark {
+  background: transparent;
+}
+
+.plate-stage--framed-dark .plate-img-box {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.52);
+}
+
+.plate-drawing-img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.plate-part-highlight {
+  position: absolute;
+  border: 1.5px dashed var(--accent, #0070f3);
+  border-radius: 4px;
+  background: rgba(0, 112, 243, 0.035);
+  pointer-events: none;
+  transition: left 200ms var(--ease-out), top 200ms var(--ease-out), width 200ms var(--ease-out), height 200ms var(--ease-out);
+}
+
+.plate-callouts-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  transition: opacity 240ms ease;
+}
+
+.callout-group {
+  transition: opacity 180ms ease;
+}
+
+.plate-interactive-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.plate-pins-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 21.6981%; /* 230 / 1060 */
+  width: 56.6038%; /* 600 / 1060 */
+  pointer-events: none;
+}
+
+.plate-pin-hit {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  pointer-events: auto;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plate-pin-mobile-code {
+  display: none;
+}
+
+.plate-pin-hit.is-calibrating {
+  cursor: grab;
+  background: rgba(0, 112, 243, 0.14);
+  border: 1.5px solid var(--accent, #0070f3);
+}
+
+.plate-pin-hit.is-calibrating:active {
+  cursor: grabbing;
+}
+
+.plate-callout-btn {
+  position: absolute;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 21%;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.28;
+  text-align: left;
+  color: var(--plate-callout-fg, #171717);
+  background: var(--plate-callout-bg, rgba(255, 255, 255, 0.94));
+  border: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 2px 8px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(6px);
+  transition: opacity 180ms ease, background-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+}
+
+/* Flush gutter alignment: left labels right-align to inner left leader edge; right labels left-align to inner right leader edge */
+.plate-callout-btn.is-left {
+  right: calc(78.3019% + 12px);
+  justify-content: flex-end;
+  text-align: right;
+  flex-direction: row-reverse;
+}
+
+.plate-callout-btn.is-right {
+  left: calc(78.3019% + 12px);
+}
+
+/* 3-tier legibility: Active (1.0), Related sibling (0.82), Secondary context (0.62) */
+.plate-callout-btn.is-tier-mid {
+  opacity: 0.82;
+}
+
+.plate-callout-btn.is-tier-low {
+  opacity: 0.62;
+}
+
+.plate-callout-btn:hover {
+  opacity: 1;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.plate-callout-btn.is-active {
+  opacity: 1;
+  background: var(--plate-callout-active-bg, #171717);
+  color: var(--plate-callout-active-fg, #ffffff);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  z-index: 4;
+}
+
+.callout-ev-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #171717;
+  flex: none;
+}
+
+.plate-callout-btn.is-inferred .callout-ev-dot {
+  background: transparent;
+  border: 1.6px solid var(--ochre, #a35200);
+}
+
+.plate-callout-btn.is-user_provided .callout-ev-dot {
+  background: var(--jade, #107d32);
+}
+
+.plate-callout-btn.is-active .callout-ev-dot {
+  background: #ffffff;
+}
+
+.plate-callout-btn.is-active.is-inferred .callout-ev-dot {
+  background: transparent;
+  border-color: #ffb224;
+}
+
+.plate-callout-btn.is-active.is-user_provided .callout-ev-dot {
+  background: #45d483;
+}
+
+.callout-code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #525252;
+  flex: none;
+}
+
+.plate-callout-btn.is-inferred .callout-code {
+  color: var(--ochre, #a35200);
+}
+
+.plate-callout-btn.is-user_provided .callout-code {
+  color: var(--jade, #107d32);
+}
+
+.plate-callout-btn.is-active .callout-code {
+  color: #52a8ff;
+}
+
+.plate-callout-btn.is-active.is-user_provided .callout-code {
+  color: #45d483;
+}
+
+.callout-name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.plate-coord-readout {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #171717;
+  color: #ffffff;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  z-index: 10;
+}
+
+/* Route B: Architectural 3D Stage */
+.stage-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.stage-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stage-3d-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.stage-3d-loading {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 4px 14px rgba(0, 0, 0, 0.06);
+  color: #525252;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  z-index: 9;
+}
+
+.stage-3d--dark .stage-3d-loading {
+  background: rgba(26, 25, 23, 0.88);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #c8c4bc;
+}
+
+.stage-3d-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pin-3d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  color: #171717;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 4px 14px rgba(0, 0, 0, 0.09);
+  backdrop-filter: blur(8px);
+  margin-left: 6px;
+  margin-top: -13px;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.pin-3d.is-compact {
+  padding: 3px 7px 3px 5px;
+}
+
+.pin-3d-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #171717;
+  flex: none;
+}
+
+.pin-3d.is-inferred .pin-3d-dot {
+  background: transparent;
+  border: 1.8px solid var(--ochre, #a35200);
+}
+
+.pin-3d.is-user_provided .pin-3d-dot {
+  background: var(--jade, #107d32);
+}
+
+.pin-3d.is-active {
+  background: #171717;
+  border-color: #171717;
+  color: #ffffff;
+  padding: 5px 10px 5px 7px;
+  z-index: 8;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+.pin-3d.is-active .pin-3d-dot {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.pin-3d.is-active.is-inferred .pin-3d-dot {
+  background: transparent;
+  border: 1.8px solid #ffb224;
+}
+
+.pin-3d.is-active.is-user_provided .pin-3d-dot {
+  background: #45d483;
+  border-color: #45d483;
+}
+
+.pin-3d-code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.pin-3d.is-active .pin-3d-code {
+  color: #52a8ff;
+}
+
+.pin-3d-label {
+  font-weight: 500;
+  margin-left: 2px;
+}
+
+.pin-3d.is-active.is-narrow {
+  padding: 3px 8px 3px 6px;
+}
+
+.pin-3d.is-active.is-user_provided .pin-3d-code {
+  color: #45d483;
+}
+
+.stage-3d-mobile-caption {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 8px;
+  border-radius: 999px;
+  background: #171717;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.stage-3d-mobile-caption .pin-3d-dot {
+  background: #ffffff;
+}
+
+.stage-3d-mobile-caption.is-inferred .pin-3d-dot {
+  background: transparent;
+  border: 1.8px solid #ffb224;
+}
+
+.stage-3d-mobile-caption.is-user_provided .pin-3d-dot {
+  background: #45d483;
+}
+
+.stage-3d-mobile-caption .pin-3d-code {
+  color: #52a8ff;
+}
+
+.stage-3d-mobile-caption.is-user_provided .pin-3d-code {
+  color: #45d483;
+}
+
+/* Evidence line swatch (non-icon) */
+.ev-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted, #525252);
+}
+
+.ev-line {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top-width: 2.2px;
+}
+
+.ev-line.is-observed {
+  border-top-style: solid;
+  border-top-color: #171717;
+}
+
+.ev-line.is-inferred {
+  border-top-style: dashed;
+  border-top-color: var(--ochre, #a35200);
+}
+
+.ev-line.is-user_provided {
+  border-top-style: dotted;
+  border-top-width: 2.4px;
+  border-top-color: #107d32;
+}
+
+/* 3D mode dot legend indicators */
+.ev-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.ev-dot.is-observed {
+  background: #171717;
+}
+
+.ev-dot.is-inferred {
+  background: transparent;
+  border: 1.8px solid var(--ochre, #a35200);
+}
+
+.ev-dot.is-user_provided {
+  background: #107d32;
+}
+
+/* Clean custom range scrub slider */
+.trace-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  outline: none;
+  cursor: pointer;
+}
+
+.trace-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--slider-thumb, var(--accent, #0070f3));
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: grab;
+}
+
+@media (max-width: 840px) {
+  .plate-stage,
+  .stage-3d {
+    height: 300px;
+    min-height: 290px;
+  }
+  .plate-exploded-layer {
+    padding: 10px 14px 16px;
+  }
+  .plate-canvas-wrap {
+    aspect-ratio: 2 / 3;
+    height: 100%;
+    max-height: 100%;
+  }
+  .plate-img-box {
+    width: 100%;
+  }
+  .plate-pins-overlay {
+    left: 0;
+    width: 100%;
+  }
+  .plate-callouts-svg,
+  .plate-callout-btn {
+    display: none;
+  }
+  .plate-pin-hit {
+    width: auto;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 6px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1.5px solid #171717;
+    color: #171717;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+  .plate-pin-mobile-code {
+    display: inline;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .plate-pin-hit.is-active {
+    background: var(--accent, #0070f3);
+    border-color: var(--accent, #0070f3);
+    color: #ffffff;
+    z-index: 6;
+  }
+}
+
+/* ===================== EXPLORABLE PLATE LIVE OVERLAY ===================== */
+.plate-live-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.plate-live-canvas,
+.plate-live-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.signal-pulse-line {
+  animation: traceSignalDash 1.4s linear infinite;
+}
+
+@keyframes traceSignalDash {
+  from {
+    stroke-dashoffset: 22;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.plate-callout-btn.is-bypassed {
+  opacity: 0.9;
+  background: #ebebeb;
+  color: #525252;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.plate-callout-btn.is-bypassed .callout-name {
+  text-decoration: line-through;
+}
+
+.plate-callout-btn.is-bypassed .callout-code {
+  color: #cb2a2f;
+  text-decoration: none;
+}
+
+.plate-callout-btn.is-masked {
+  border-style: dashed;
+}
+
+/* Direct manipulation floor distance caliper on MoMA (offset right clear of visitor legs!) */
+.plate-drag-handle {
+  position: absolute;
+  transform: translate(12px, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 6px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #171717;
+  border: 1.5px solid #171717;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+  cursor: ew-resize;
+  touch-action: none;
+  z-index: 6;
+  transition: transform 130ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms ease, background-color 150ms ease;
+}
+
+.plate-drag-handle:active {
+  transform: translate(12px, -50%) scale(0.96);
+}
+
+.plate-drag-handle.is-warning {
+  background: #171717;
+  color: #ffffff;
+  border-color: #0070f3;
+}
+
+.plate-drag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #171717;
+  flex: none;
+}
+
+.plate-drag-handle.is-warning .plate-drag-dot {
+  background: #ffb224;
+}
+
+.plate-drag-readout {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Draggable Optical Viewing-Distance Loupe on Van Gogh */
+.plate-loupe {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 112px;
+  height: 112px;
+  border-radius: 999px;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  background: #ffffff;
+  border: 2px solid #171717;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22), 0 0 0 3px rgba(255, 255, 255, 0.85);
+  z-index: 6;
+  transition: transform 130ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.plate-loupe:active {
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(0.97);
+}
+
+.plate-loupe-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  display: block;
+}
+
+.plate-loupe-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #171717;
+  color: #ffffff;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-pulse-line {
+    animation: none;
+  }
+}
+
+@media (max-width: 840px) {
+  .plate-loupe {
+    width: 88px;
+    height: 88px;
+  }
+  .plate-drag-handle {
+    transform: translate(-18%, -50%);
+    padding: 2px 6px 2px 5px;
+  }
+  .plate-drag-handle:active {
+    transform: translate(-18%, -50%) scale(0.96);
+  }
+}

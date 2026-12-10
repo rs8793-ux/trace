@@ -1,0 +1,889 @@
+[
+  {
+    "id": "particle-mirror",
+    "catalogNo": "01",
+    "title": "Particle Mirror Installation",
+    "artist": "Unidentified artist",
+    "year": "Contemporary",
+    "venue": "Contemporary gallery",
+    "medium": "Interactive LED display",
+    "dimensions": "Approx. 240 × 135 cm",
+    "category": "Installation",
+    "domain": "interaction_design",
+    "identificationStatus": "unidentified",
+    "has3DModel": true,
+    "model3dId": "particle-mirror",
+    "photoUrl": "/media/work-particle-photo.png",
+    "plateUrl": "/media/work-particle-plate.png",
+    "plateSize": [
+      1024,
+      1536
+    ],
+    "summary": "A standing visitor raises a hand before a framed dark dot-grid display showing a luminous speckled silhouette. Live sensing, rendering software, and internal LED architecture cannot be confirmed from a single frame.",
+    "explodedTitle": "Framed particle display — structural breakdown",
+    "explodedKind": "installation",
+    "parts": [
+      {
+        "id": "p1",
+        "code": "A1",
+        "name": "Black display enclosure",
+        "role": "Matte framed screen housing the luminous speckled figure",
+        "evidence": "observed",
+        "anchor": {
+          "x": 0.31,
+          "y": 0.5,
+          "side": "left",
+          "box": {
+            "x0": 0.093,
+            "y0": 0.268,
+            "x1": 0.575,
+            "y1": 0.762
+          }
+        },
+        "detail": "Visible regular dot pattern across the dark screen face with a soft, bright human-shaped particle cluster. Single frame cannot confirm whether the silhouette mirrors live motion.",
+        "roomCheck": "Raise one hand slowly, then freeze for five seconds to test whether points track your pose or keep drifting on a timer.",
+        "libraryRef": null,
+        "verdict": "open"
+      },
+      {
+        "id": "p6",
+        "code": "A2",
+        "name": "Gallery viewing zone",
+        "role": "Floor standoff defining sensor field of view and scale",
+        "evidence": "observed",
+        "anchor": {
+          "x": 0.46,
+          "y": 0.865,
+          "side": "left",
+          "box": {
+            "x0": 0.02,
+            "y0": 0.735,
+            "x1": 0.91,
+            "y1": 0.995
+          }
+        },
+        "detail": "Visitor stands roughly 1.2–1.5 m from the display plane — inside the ideal 0.8–3.5 m depth-sensing sweet spot.",
+        "roomCheck": "Step slowly back to 4 meters to discover where tracking cuts out; depth cameras typically drop past 4.5 m.",
+        "libraryRef": null,
+        "verdict": "open"
+      },
+      {
+        "id": "p4",
+        "code": "B1",
+        "name": "Depth camera",
+        "role": "Hypothesized infrared body-mask capture mounted above display",
+        "evidence": "inferred",
+        "anchor": {
+          "x": 0.612,
+          "y": 0.256,
+          "side": "left",
+          "box": {
+            "x0": 0.558,
+            "y0": 0.225,
+            "x1": 0.658,
+            "y1": 0.29
+          }
+        },
+        "detail": "Not visible in the photograph. A depth sensor such as Azure Kinect or Intel RealSense isolates a clean body mask from gallery background without requiring chroma key or high lighting.",
+        "roomCheck": "Hold a notebook or bag between yourself and the upper bevel; if the silhouette drops out immediately, sensing is optical line-of-sight.",
+        "libraryRef": {
+          "library": "sensor",
+          "id": "depth_camera",
+          "name": "Depth camera",
+          "cost": "$150–$400",
+          "setup": "USB-C to host PC"
+        },
+        "verdict": "open"
+      },
+      {
+        "id": "p3",
+        "code": "B2",
+        "name": "LED pixel matrix",
+        "role": "Possible fine-pitch addressable LED panel behind front diffuser",
+        "evidence": "inferred",
+        "anchor": {
+          "x": 0.632,
+          "y": 0.565,
+          "side": "right",
+          "box": {
+            "x0": 0.45,
+            "y0": 0.28,
+            "x1": 0.675,
+            "y1": 0.64
+          }
+        },
+        "detail": "The regular dot-grid texture across the dark field matches modular fine-pitch LED cabinets (P2.5–P4) or a coarsely sampled LCD behind micro-louvers.",
+        "roomCheck": "Step within 30 cm of the surface at an oblique angle: discrete raised LED packages remain visible, whereas an LCD stays glass-flat.",
+        "libraryRef": {
+          "library": "component",
+          "id": "addressable_leds",
+          "name": "LED matrix / addressable pixels",
+          "cost": "$80–$600/panel",
+          "setup": "5V high-current PSU + controller"
+        },
+        "verdict": "open"
+      },
+      {
+        "id": "p5",
+        "code": "B3",
+        "name": "Controller PCB",
+        "role": "Receiving card and data bridge driving pixel refresh",
+        "evidence": "inferred",
+        "anchor": {
+          "x": 0.805,
+          "y": 0.422,
+          "side": "right",
+          "box": {
+            "x0": 0.757,
+            "y0": 0.361,
+            "x1": 0.848,
+            "y1": 0.488
+          }
+        },
+        "detail": "Hidden inside the enclosure. Modular LED cabinets pair a receiving board (Novastar / Colorlight) or Teensy/Art-Net node with a host computer running TouchDesigner.",
+        "roomCheck": "Listen closely beside the frame edge for faint fan hum from a compact media PC or fanless power supply.",
+        "libraryRef": {
+          "library": "component",
+          "id": "microcontroller",
+          "name": "LED controller / receiving board",
+          "cost": "$35–$180",
+          "setup": "Ethernet / HUB75 ribbon"
+        },
+        "verdict": "open"
+      },
+      {
+        "id": "p2",
+        "code": "B4",
+        "name": "Internal support frame",
+        "role": "Inferred structural steel rigging behind the deep bezel",
+        "evidence": "inferred",
+        "anchor": {
+          "x": 0.878,
+          "y": 0.255,
+          "side": "right",
+          "box": {
+            "x0": 0.475,
+            "y0": 0.095,
+            "x1": 0.955,
+            "y1": 0.652
+          }
+        },
+        "detail": "Not directly visible in the photograph. The depth of the matte-black cabinet implies an internal aluminum or steel truss supporting display modules and rear electronics.",
+        "roomCheck": "Check along the side gap between the black cabinet and the gallery wall for mounting cleats or structural framing.",
+        "libraryRef": {
+          "library": "component",
+          "id": "aluminum_frame",
+          "name": "Extruded aluminum subframe",
+          "cost": "$120–$450",
+          "setup": "Wall cleat or floor stanchion"
+        },
+        "verdict": "open"
+      }
+    ],
+    "photoAnnotations": [
+      {
+        "id": "pa1",
+        "x": 0.63,
+        "y": 0.36,
+        "label": "Speckled silhouette",
+        "partId": "p1",
+        "evidence": "observed"
+      },
+      {
+        "id": "pa2",
+        "x": 0.17,
+        "y": 0.31,
+        "label": "Raised visitor hand",
+        "partId": "p6",
+        "evidence": "observed"
+      },
+      {
+        "id": "pa3",
+        "x": 0.34,
+        "y": 0.14,
+        "label": "Deep matte bezel",
+        "partId": "p2",
+        "evidence": "observed"
+      },
+      {
+        "id": "pa4",
+        "x": 0.77,
+        "y": 0.22,
+        "label": "Regular dot grid",
+        "partId": "p3",
+        "evidence": "inferred"
+      }
+    ],
+    "buildOptions": [
+      {
+        "id": "build-0",
+        "title": "Depth camera silhouette particles",
+        "confidence": "Primary hypothesis",
+        "sensing": "Azure Kinect or Intel RealSense D435",
+        "software": "TouchDesigner (Kinect TOP → Particle SOP)",
+        "output": "Fine-pitch LED matrix cabinet",
+        "whyItFits": "Produces a sharp body silhouette isolated cleanly from a bright white gallery wall without edge spill.",
+        "howToTell": "Stand completely still for 10 seconds. A depth mask keeps the full figure visible even with zero motion.",
+        "tryIt": "Feed a depth threshold matte into a 5,000-point TouchDesigner particle emitter; tune particle lifetime between 0.3 s and 1.8 s to match the halo softness.",
+        "partIds": [
+          "p4",
+          "p3",
+          "p5"
+        ]
+      },
+      {
+        "id": "build-1",
+        "title": "Webcam optical-flow grain",
+        "confidence": "Alternative route",
+        "sensing": "Wide-angle USB webcam",
+        "software": "TouchDesigner Optical Flow TOP or p5.js",
+        "output": "LED matrix or matte LCD monitor",
+        "whyItFits": "Motion vectors naturally generate trailing grain around fast-moving limbs like a raised hand.",
+        "howToTell": "Freeze your posture. Optical flow collapses back to dark noise once movement stops.",
+        "tryIt": "Run OpenCV Farneback optical flow on a live webcam feed and map pixel velocity magnitude directly to white dot alpha.",
+        "partIds": [
+          "p1",
+          "p3"
+        ]
+      },
+      {
+        "id": "build-2",
+        "title": "Pre-rendered particle loop",
+        "confidence": "Baseline control",
+        "sensing": "No live sensor",
+        "software": "Looped video playback (TouchDesigner / BrightSign)",
+        "output": "LED display panel",
+        "whyItFits": "A still photograph cannot distinguish live response from a choreographed pose in front of recorded footage.",
+        "howToTell": "Step completely out of view for 60 seconds and check whether a figure continues moving on screen.",
+        "tryIt": "Export a 15-second Houdini or p5.js point-cloud loop and inspect how dot pitch transforms perceived resolution.",
+        "partIds": [
+          "p1",
+          "p2"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Does the on-screen figure copy your pose live?",
+        "options": [
+          "Yes, instantly",
+          "With delay",
+          "No response",
+          "Not sure"
+        ],
+        "answer": ""
+      },
+      {
+        "id": "q2",
+        "question": "Does the figure remain visible when you stand completely still?",
+        "options": [
+          "Stays sharp",
+          "Fades away",
+          "Keeps moving alone"
+        ],
+        "answer": ""
+      },
+      {
+        "id": "q3",
+        "question": "Is a camera or dark glass window visible on the frame?",
+        "options": [
+          "Depth bar seen",
+          "Small lens seen",
+          "None visible"
+        ],
+        "answer": ""
+      }
+    ],
+    "observations": [
+      {
+        "title": "Dot grid versus camera moiré",
+        "body": "The regular grid across the dark surface aligns with physical LED pixel pitch, though phone-camera sampling against a matte LCD can mimic similar grain."
+      },
+      {
+        "title": "Depth mask versus RGB flow",
+        "body": "Depth cameras measure distance per pixel, cleanly isolating a body against bright gallery walls; RGB webcams detect frame-to-frame motion and lose stationary figures."
+      },
+      {
+        "title": "Particle lifetime cue",
+        "body": "Watch live video for individual points being born, drifting, and fading; static grain would point to sensor noise or a shader dither pass instead of a particle solver."
+      }
+    ],
+    "notes": [],
+    "createdAt": "2026-12-04T04:59:36Z",
+    "favorite": true,
+    "revisions": []
+  },
+  {
+    "id": "moma-unsupervised",
+    "catalogNo": "02",
+    "title": "Unsupervised",
+    "artist": "Refik Anadol",
+    "year": "2022–2023",
+    "venue": "MoMA · Gund Lobby, New York",
+    "medium": "Generative AI media installation on recessed LED wall",
+    "dimensions": "24 × 24 ft (7.3 × 7.3 m)",
+    "category": "Installation",
+    "domain": "interaction_design",
+    "identificationStatus": "identified",
+    "has3DModel": true,
+    "model3dId": "moma-unsupervised",
+    "photoUrl": "/media/work-moma-photo.png",
+    "plateUrl": "/media/work-moma-plate.png",
+    "verifiedPlateUrl": "/media/work-moma-led-plate.png",
+    "verifiedExplodedTitle": "Verified architectural LED wall & rear media server",
+    "verifiedAnchors": {
+      "alcove": {
+        "x": 0.102,
+        "y": 0.34,
+        "side": "left",
+        "box": {
+          "x0": 0.052,
+          "y0": 0.032,
+          "x1": 0.7,
+          "y1": 0.62
+        }
+      },
+      "screen": {
+        "x": 0.545,
+        "y": 0.565,
+        "side": "right",
+        "box": {
+          "x0": 0.275,
+          "y0": 0.358,
+          "x1": 0.762,
+          "y1": 0.77
+        }
+      },
+      "floor": {
+        "x": 0.51,
+        "y": 0.855,
+        "side": "left",
+        "box": {
+          "x0": 0.11,
+          "y0": 0.73,
+          "x1": 0.945,
+          "y1": 0.978
+        }
+      },
+      "projector": {
+        "x": 0.715,
+        "y": 0.308,
+        "side": "right",
+        "box": {
+          "x0": 0.205,
+          "y0": 0.232,
+          "x1": 0.822,
+          "y1": 0.708
+        },
+        "thumbBox": {
+          "x0": 0.56,
+          "y0": 0.24,
+          "x1": 0.82,
+          "y1": 0.4
+        }
+      }
+    },
+    "plateSize": [
+      1024,
+      1536
+    ],
+    "summary": "A 24-foot recessed Gund Lobby wall displays continuous swirling blue and yellow fluid forms trained on MoMA's collection archive. From a single still photograph, the display hardware behind the bright alcove remains unconfirmed until checked in the room.",
+    "explodedTitle": "Recessed gallery display — initial hypothesis vs. 3D structure",
+    "explodedKind": "installation",
+    "parts": [
+      {
+        "id": "alcove",
+        "code": "A1",
+        "name": "Recessed alcove frame",
+        "role": "Deep matte-white architectural wall recess framing the 24 ft display",
+        "evidence": "observed",
+        "anchor": {
+          "x": 0.115,
+          "y": 0.365,
+          "side": "left",
+          "box": {
+            "x0": 0.057,
+            "y0": 0.033,
+            "x1": 0.695,
+            "y1": 0.62
+          }
+        },
+        "detail": "Built flush into the Gund Lobby wall. The deep white reveal shields the screen from overhead skylight glare and bounces saturated blue and yellow light across its inner walls.",
+        "roomCheck": "Notice the crisp shadow-free light bounce along the inner alcove edges — characteristic of an emissive surface rather than front projection.",
+        "libraryRef": null,
+        "verdict": "open"
+      },
+      {
+        "id": "screen",
+        "code": "A2",
+        "name": "Generative fluid surface",
+        "role": "High-luminance real-time fluid sculpture rendered at architectural scale",
+        "evidence": "observed",
+        "anchor": {
+          "x": 0.635,
+          "y": 0.505,
+          "side": "right",
+          "box": {
+            "x0": 0.263,
+            "y0": 0.248,
+            "x1": 0.85,
+            "y1": 0.752
+          }
+        },
+        "detail": "Swirling cobalt blue, cadmium yellow, and umber fluid forms with turbulent speckled micro-particles driven by a latent-space GAN navigation and custom GPU fluid solver.",
+        "roomCheck": "Watch a single pocket of fine blue droplets for 20 seconds: real-time solvers never repeat an identical frame transition.",
+        "libraryRef": null,
+        "verdict": "open"
+      },
+      {
+        "id": "floor",
+        "code": "A3",
+        "name": "Lobby viewing floor",
+        "role": "Polished concrete floor providing scale and public seating sightlines",
+        "evidence": "observed",
+        "anchor": {
+          "x": 0.51,
+          "y": 0.855,
+          "side": "left",
+          "box": {
+            "x0": 0.112,
+            "y0": 0.735,
+            "x1": 0.94,
+            "y1": 0.975
+          }
+        },
+        "detail": "Standing visitors establish the monumental 7.3-meter square proportion; ambient light spill on the polished concrete tracks live color shifts in the work.",
+        "roomCheck": "Compare the color temperature reflected on the floor tiles when the visual shifts from cobalt to yellow.",
+        "libraryRef": null,
+        "verdict": "open"
+      },
+      {
+        "id": "projector",
+        "code": "B1",
+        "name": "Hypothesized ceiling projector",
+        "role": "Possible recessed projection unit inside upper alcove cavity",
+        "evidence": "inferred",
+        "anchor": {
+          "x": 0.435,
+          "y": 0.215,
+          "side": "right",
+          "box": {
+            "x0": 0.357,
+            "y0": 0.147,
+            "x1": 0.508,
+            "y1": 0.252
+          }
+        },
+        "detail": "A deep matte-white architectural recess often conceals a ceiling-mounted short-throw projector. Because a still photo cannot distinguish front projection from a self-emissive wall, test for cast shadows at close range.",
+        "roomCheck": "Walk within one meter of the display edge. Front projection casts your shadow onto the artwork and shows overhead lens glare; an emissive LED wall casts none.",
+        "libraryRef": {
+          "library": "component",
+          "id": "projector",
+          "name": "Short-throw projector (hypothesis)",
+          "cost": "$1,200–$8,000",
+          "setup": "Ceiling truss + lens throw"
+        },
+        "verdict": "open",
+        "verifiedReplacement": {
+          "name": "Architectural LED display wall",
+          "role": "Verified self-emissive wall (MoMA Gund Lobby, 24 × 24 ft)",
+          "detail": "Overturned the initial ceiling-projector hypothesis. Zero visitor shadow at close range and MoMA documentation confirm a self-emissive high-resolution LED wall driven by real-time GPUs.",
+          "evidence": "user_provided",
+          "anchorBox": {
+            "x0": 0.42,
+            "y0": 0.34,
+            "x1": 0.8,
+            "y1": 0.66
+          },
+          "libraryRef": {
+            "library": "component",
+            "id": "addressable_leds",
+            "name": "Architectural LED display wall",
+            "cost": "Custom architectural array",
+            "setup": "Modular LED cabinets + GPU server"
+          }
+        }
+      }
+    ],
+    "photoAnnotations": [
+      {
+        "id": "ma1",
+        "x": 0.5,
+        "y": 0.48,
+        "label": "Turbulent particle cluster",
+        "partId": "screen",
+        "evidence": "observed"
+      },
+      {
+        "id": "ma2",
+        "x": 0.13,
+        "y": 0.3,
+        "label": "Deep white alcove reveal",
+        "partId": "alcove",
+        "evidence": "observed"
+      },
+      {
+        "id": "ma3",
+        "x": 0.64,
+        "y": 0.72,
+        "label": "Visitor scale reference",
+        "partId": "floor",
+        "evidence": "observed"
+      }
+    ],
+    "buildOptions": [
+      {
+        "id": "build-0",
+        "title": "Architectural micro-LED wall + real-time GPU solver",
+        "confidence": "Confirmed venue architecture",
+        "sensing": "Optional ambient / lobby motion sensors",
+        "software": "StyleGAN latent interpolation + custom CUDA/Unreal fluid renderer",
+        "output": "24 × 24 ft fine-pitch modular LED wall",
+        "whyItFits": "Maintains vivid cobalt and yellow saturation in a daylight-lit museum lobby with zero visitor shadows.",
+        "howToTell": "Step close to the bottom edge: no beam glare overhead, no cast shadow on the artwork, crisp emissive pixel grid.",
+        "tryIt": "Drive a TouchDesigner Navier-Stokes fluid shader with smoothly interpolated noise vectors on a high-contrast dark display.",
+        "partIds": [
+          "screen",
+          "alcove"
+        ]
+      },
+      {
+        "id": "build-1",
+        "title": "Recessed short-throw projection (AI initial guess)",
+        "confidence": "Disproved by room check",
+        "sensing": "None required",
+        "software": "TouchDesigner / MadMapper playback",
+        "output": "High-lumen laser projector mounted inside soffit",
+        "whyItFits": "A single still photo of a bright white alcove frequently mimics recessed projection.",
+        "howToTell": "Look up into the alcove ceiling cavity and step near the wall: projection always reveals a lens cone and blocks light on your shoulders.",
+        "tryIt": "Compare identical fluid footage on a matte white wall under room daylight vs. an OLED display to see why daylight lobbies demand LED.",
+        "partIds": [
+          "projector",
+          "alcove"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Does standing near the wall cast a shadow across the artwork?",
+        "options": [
+          "No shadow (emissive LED)",
+          "Casts shadow (projected)",
+          "Not in room"
+        ],
+        "answer": ""
+      },
+      {
+        "id": "q2",
+        "question": "Do the swirling patterns react to lobby movement or light?",
+        "options": [
+          "Shifts subtly with room",
+          "Continuous autonomous drift",
+          "Not sure"
+        ],
+        "answer": ""
+      }
+    ],
+    "observations": [
+      {
+        "title": "Why the 2D plate shows a projector",
+        "body": "From a still photo alone, an AI visual pass often guesses recessed projection. Trace surfaces that hypothesis as a dashed line so you can verify and overturn it in five seconds on site."
+      },
+      {
+        "title": "Rendered impasto illusion",
+        "body": "The thick sculptural folds resemble physical oil paint or clay, yet every ridge is computed lighting over a simulated 3D fluid mesh — never physical pigment."
+      }
+    ],
+    "notes": [
+      {
+        "id": "n-moma-1",
+        "text": "Notice how bright blue and yellow light bounces evenly off the inner alcove reveal with no lens cone overhead.",
+        "createdAt": "2026-12-08T10:15:00Z"
+      }
+    ],
+    "createdAt": "2026-12-04T05:09:52Z",
+    "favorite": true,
+    "revisions": []
+  },
+  {
+    "id": "mesh-projection",
+    "catalogNo": "03",
+    "title": "Suspended Mesh Projection",
+    "artist": "Unidentified artist",
+    "year": "Contemporary",
+    "venue": "Darkened gallery space",
+    "medium": "Ceiling projection onto translucent scrim",
+    "dimensions": "Approx. 300 × 220 cm",
+    "category": "Installation",
+    "domain": "interaction_design",
+    "identificationStatus": "unidentified",
+    "has3DModel": true,
+    "model3dId": "mesh-projection",
+    "photoUrl": "/media/work-mesh-photo.jpg",
+    "plateUrl": "/media/work-mesh-plate.png",
+    "plateSize": [
+      1024,
+      1536
+    ],
+    "summary": "A ceiling projector casts painterly trailing color fields onto a suspended sheer mesh scrim, letting transmitted light spill onto the gallery floor. Visitors in the gallery photo raise their arms toward the screen, suggesting possible motion tracking that requires a live room check.",
+    "explodedTitle": "Translucent mesh projection rig",
+    "explodedKind": "installation",
+    "parts": [
+      {
+        "id": "projector",
+        "code": "A1",
+        "name": "Ceiling projector",
+        "role": "Visible overhead unit casting painterly imagery through the mesh",
+        "evidence": "observed",
+        "anchor": {
+          "x": 0.375,
+          "y": 0.088,
+          "side": "left",
+          "box": {
+            "x0": 0.288,
+            "y0": 0.011,
+            "x1": 0.452,
+            "y1": 0.123
+          }
+        },
+        "detail": "Directly visible hanging from a ceiling mount on the left in the lower gallery photograph, angled toward the suspended scrim.",
+        "roomCheck": "Look along the light cone to see whether a single projector hits the whole scrim or two blended projectors cover both faces.",
+        "libraryRef": {
+          "library": "component",
+          "id": "projector",
+          "name": "Gallery laser projector",
+          "cost": "$1,500–$6,000",
+          "setup": "Ceiling pole mount + HDMI/SDI"
+        },
+        "verdict": "open"
+      },
+      {
+        "id": "mesh",
+        "code": "A2",
+        "name": "Hanging mesh screen",
+        "role": "Semi-transparent theatrical scrim catching front image while transmitting light",
+        "evidence": "observed",
+        "anchor": {
+          "x": 0.425,
+          "y": 0.56,
+          "side": "left",
+          "box": {
+            "x0": 0.182,
+            "y0": 0.345,
+            "x1": 0.816,
+            "y1": 0.857
+          }
+        },
+        "detail": "Three joined sheets of fine dark theatrical scrim (sharkstooth or holo-gauze) hold vivid projected strokes in mid-air while letting visitors view the space behind.",
+        "roomCheck": "Step around to the opposite side: translucent scrim shows a mirrored image on both faces, letting two visitors interact across the veil.",
+        "libraryRef": null,
+        "verdict": "open"
+      },
+      {
+        "id": "floor",
+        "code": "A3",
+        "name": "Floor light spill",
+        "role": "Secondary rectangular light patch transmitted through the mesh",
+        "evidence": "observed",
+        "anchor": {
+          "x": 0.495,
+          "y": 0.89,
+          "side": "left",
+          "box": {
+            "x0": 0.178,
+            "y0": 0.832,
+            "x1": 0.81,
+            "y1": 0.98
+          }
+        },
+        "detail": "Bright mottled light passes straight through the semi-opaque weave and lands cleanly on the dark concrete floor behind the screen.",
+        "roomCheck": "Check whether the projected rectangle aligns tightly to the mesh edges (masked projection mapping) or spills freely onto the floor.",
+        "libraryRef": null,
+        "verdict": "open"
+      },
+      {
+        "id": "depth",
+        "code": "B1",
+        "name": "Possible depth camera",
+        "role": "Hypothesized body-tracking sensor pairing arm gestures with trails",
+        "evidence": "inferred",
+        "anchor": {
+          "x": 0.717,
+          "y": 0.14,
+          "side": "right",
+          "box": {
+            "x0": 0.665,
+            "y0": 0.086,
+            "x1": 0.766,
+            "y1": 0.165
+          }
+        },
+        "detail": "Not confirmed in the photo, though a small dark device is mounted on the far right gallery wall. Dark rooms favor infrared depth cameras over standard RGB webcams.",
+        "roomCheck": "Walk behind another visitor so they occlude you from the wall device; check if your side of the trails pauses.",
+        "libraryRef": {
+          "library": "sensor",
+          "id": "depth_camera",
+          "name": "IR depth sensor",
+          "cost": "$150–$400",
+          "setup": "Overhead or wall-mounted IR"
+        },
+        "verdict": "open"
+      },
+      {
+        "id": "frame",
+        "code": "B2",
+        "name": "Mesh hanging truss",
+        "role": "Overhead aluminum perimeter frame tensioning the three-panel scrim",
+        "evidence": "inferred",
+        "anchor": {
+          "x": 0.792,
+          "y": 0.285,
+          "side": "right",
+          "box": {
+            "x0": 0.176,
+            "y0": 0.176,
+            "x1": 0.827,
+            "y1": 0.353
+          }
+        },
+        "detail": "Three vertical mesh seams hang rigidly plumb, indicating a hidden top truss or tensioned rigging bar with weighted bottom hem pipe.",
+        "roomCheck": "Check the upper edge of the scrim for turnbuckles, aircraft cables, or eye-bolts anchored to the ceiling grid.",
+        "libraryRef": null,
+        "verdict": "open"
+      }
+    ],
+    "photoAnnotations": [
+      {
+        "id": "sa1",
+        "x": 0.48,
+        "y": 0.25,
+        "label": "Painterly trails on sheer scrim",
+        "partId": "mesh",
+        "evidence": "observed"
+      },
+      {
+        "id": "sa2",
+        "x": 0.16,
+        "y": 0.58,
+        "label": "Visible ceiling projector",
+        "partId": "projector",
+        "evidence": "observed"
+      },
+      {
+        "id": "sa3",
+        "x": 0.89,
+        "y": 0.32,
+        "label": "Unidentified wall sensor",
+        "partId": "depth",
+        "evidence": "inferred"
+      },
+      {
+        "id": "sa4",
+        "x": 0.48,
+        "y": 0.47,
+        "label": "Transmitted floor spill",
+        "partId": "floor",
+        "evidence": "observed"
+      }
+    ],
+    "buildOptions": [
+      {
+        "id": "build-0",
+        "title": "Depth camera + TouchDesigner feedback trails",
+        "confidence": "Primary hypothesis",
+        "sensing": "Azure Kinect or Intel RealSense",
+        "software": "TouchDesigner Feedback TOP + Particle SOP",
+        "output": "Ceiling projector onto dark theatrical scrim",
+        "whyItFits": "Expressive arm poses and painterly smeared trails align cleanly with skeleton-driven particle emitters.",
+        "howToTell": "Move one hand slowly, then snap it quickly: interactive feedback widens and brightens proportionally to limb speed.",
+        "tryIt": "Chain a Feedback TOP (opacity 0.94) + Displace TOP behind a circle brush driven by mouse velocity, then project onto translucent tulle.",
+        "partIds": [
+          "projector",
+          "depth",
+          "mesh"
+        ]
+      },
+      {
+        "id": "build-1",
+        "title": "IR-filtered webcam optical flow",
+        "confidence": "Alternative route",
+        "sensing": "IR-pass webcam + 850 nm illuminator",
+        "software": "TouchDesigner Optical Flow or p5.js",
+        "output": "Ceiling projector",
+        "whyItFits": "Works reliably in dark rooms where RGB cameras struggle while staying far cheaper than LiDAR.",
+        "howToTell": "Stand still with arms raised: optical flow fades trails out immediately until you move again.",
+        "tryIt": "Point an IR-modified webcam under an 850 nm LED flood and feed motion vectors into a painterly fluid buffer.",
+        "partIds": [
+          "projector",
+          "depth"
+        ]
+      },
+      {
+        "id": "build-2",
+        "title": "Pre-rendered projection loop",
+        "confidence": "Baseline control",
+        "sensing": "No live sensor",
+        "software": "Looped playback with rectangular projection mask",
+        "output": "Ceiling projector onto mesh",
+        "whyItFits": "Raised arms in a photograph prove visitor curiosity, not closed-loop reactivity.",
+        "howToTell": "Step out of the viewing zone and time whether identical brush clusters reappear on a fixed cycle.",
+        "tryIt": "Project a 20-second animated painting loop onto suspended dark organza at 45° incidence and measure floor spill intensity.",
+        "partIds": [
+          "projector",
+          "mesh",
+          "floor"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Do the visuals change immediately when someone waves?",
+        "options": [
+          "Yes, immediately",
+          "With slight lag",
+          "No change",
+          "Not sure"
+        ],
+        "answer": ""
+      },
+      {
+        "id": "q2",
+        "question": "What is the small mounted box on the far right wall?",
+        "options": [
+          "IR depth sensor",
+          "Camera",
+          "Speaker / lighting",
+          "Unknown"
+        ],
+        "answer": ""
+      },
+      {
+        "id": "q3",
+        "question": "Does the painterly animation repeat on a fixed loop?",
+        "options": [
+          "Exact loop",
+          "Never repeats",
+          "Reacts to people"
+        ],
+        "answer": ""
+      }
+    ],
+    "observations": [
+      {
+        "title": "Dual-sided visibility via scrim",
+        "body": "Light passing through onto the floor confirms low weave opacity. Dark grey or black theatrical scrim preserves rich blacks while hiding ambient room bounce."
+      },
+      {
+        "title": "Feedback buffer vs. particle lifetime",
+        "body": "Smeared brush edges can come from either a GPU feedback buffer or long-lived sprite particles — only live motion separates continuous smear from discrete drifting marks."
+      }
+    ],
+    "notes": [],
+    "createdAt": "2026-12-04T00:18:57Z",
+    "favorite": false,
+    "revisions": []
+  }
+]

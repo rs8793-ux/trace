@@ -93,3 +93,15 @@ __pycache__/
 /deploy/seed.tar.gz
 /deploy/ocr-models/
 /dist/pages-test/
+
+# --- Trace v2 (teacher handover, 2026-12-10) ---
+# Local server data (rebuilt from data/seed-works.json on first start)
+/data/trace.db
+/data/trace.db-shm
+/data/trace.db-wal
+/data/trace-store.json
+# Photos uploaded through "Analyze installation"
+/public/uploads/*
+!/public/uploads/.gitkeep
+# GitHub Pages build
+/dist-pages/

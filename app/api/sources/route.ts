@@ -1,3 +1,0 @@
-import {owner,json,fail,fetchJson} from "@/lib/server";
-import {sources} from "@/lib/catalog";
-export async function GET(req:Request) {try {await owner();const check=new URL(req.url).searchParams.has("check"); const items=await Promise.all(sources.map(async({test,...s})=>{if(!check)return {...s,status:"unchecked"};const start=Date.now();try{await fetchJson(test,9000);return {...s,status:"available",latency:Date.now()-start,checkedAt:new Date().toISOString()};}catch(e){return {...s,status:"unavailable",detail:e instanceof Error?e.message:"暂时不可用",checkedAt:new Date().toISOString()};}}));return json({items});}catch(e){return fail(e);}}

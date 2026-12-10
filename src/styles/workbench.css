@@ -1,0 +1,132 @@
+/* 组件与手感工作台：三套独立视觉语言（纯黑影院 / 石墨深灰 / 暖白纸感）实时切换，共享同一套 Base UI + Motion 行为原语 */
+
+.wb-shell {
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+  padding: 28px 36px 56px;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+/* 主题 1：纯黑影院 */
+:root[data-wb-theme="darkroom"],
+.wb-shell[data-wb-theme="darkroom"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --side: #000000;
+  --raised: #111113;
+  --float: #161618;
+  --line: rgba(255, 255, 255, 0.085);
+  --hover: rgba(255, 255, 255, 0.075);
+  --text: #f3f3f5;
+  --muted: rgba(243, 243, 245, 0.62);
+  --faint: rgba(243, 243, 245, 0.52);
+  --ink-on-light: #0a0a0c;
+  --btn-primary-bg: #f3f3f5;
+  --btn-primary-hover: #ffffff;
+  --btn-primary-fg: #0a0a0c;
+  --btn-ghost-bg: rgba(255, 255, 255, 0.08);
+  --btn-ghost-hover: rgba(255, 255, 255, 0.14);
+  --btn-ghost-fg: #f3f3f5;
+  --danger: #ff5c55;
+  --danger-soft: rgba(255, 92, 85, 0.14);
+  --danger-soft-hover: rgba(255, 92, 85, 0.22);
+  --danger-solid: #d92d28;
+  --danger-solid-hover: #c42420;
+  --on-danger: #ffffff;
+  --nav-pill-bg: rgba(255, 255, 255, 0.13);
+  --nav-active-fg: #ffffff;
+  --nav-active-count: rgba(255, 255, 255, 0.74);
+  --seg-track-bg: rgba(255, 255, 255, 0.08);
+  --seg-thumb-bg: rgba(255, 255, 255, 0.16);
+  --ring: 0 0 0 2px #000000, 0 0 0 4px rgba(255, 255, 255, 0.72);
+}
+
+/* 主题 2：石墨深灰 */
+:root[data-wb-theme="graphite"],
+.wb-shell[data-wb-theme="graphite"] {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --side: #13161c;
+  --raised: #181c24;
+  --float: #1f2430;
+  --line: rgba(255, 255, 255, 0.09);
+  --hover: rgba(255, 255, 255, 0.07);
+  --text: #eef0f6;
+  --muted: rgba(238, 240, 246, 0.66);
+  --faint: rgba(238, 240, 246, 0.54);
+  --ink-on-light: #0f1115;
+  --btn-primary-bg: #5e6ad2;
+  --btn-primary-hover: #6e79e0;
+  --btn-primary-fg: #ffffff;
+  --btn-ghost-bg: rgba(255, 255, 255, 0.08);
+  --btn-ghost-hover: rgba(255, 255, 255, 0.14);
+  --btn-ghost-fg: #eef0f6;
+  --danger: #ff6b63;
+  --danger-soft: rgba(255, 107, 99, 0.15);
+  --danger-soft-hover: rgba(255, 107, 99, 0.24);
+  --danger-solid: #d92d28;
+  --danger-solid-hover: #c42420;
+  --on-danger: #ffffff;
+  --nav-pill-bg: rgba(94, 106, 210, 0.24);
+  --nav-active-fg: #ffffff;
+  --nav-active-count: rgba(255, 255, 255, 0.78);
+  --seg-track-bg: rgba(255, 255, 255, 0.08);
+  --seg-thumb-bg: rgba(255, 255, 255, 0.18);
+  --ring: 0 0 0 2px #0f1115, 0 0 0 4px #7c86ee;
+}
+
+/* 主题 3：暖白纸感 */
+:root[data-wb-theme="paper"],
+.wb-shell[data-wb-theme="paper"] {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --side: #efede7;
+  --raised: #ffffff;
+  --float: #ffffff;
+  --line: rgba(20, 20, 24, 0.09);
+  --hover: rgba(20, 20, 24, 0.06);
+  --text: #161618;
+  --muted: rgba(22, 22, 24, 0.72);
+  --faint: rgba(22, 22, 24, 0.64);
+  --ink-on-light: #ffffff;
+  --btn-primary-bg: #161618;
+  --btn-primary-hover: #2c2c30;
+  --btn-primary-fg: #ffffff;
+  --btn-ghost-bg: rgba(20, 20, 24, 0.07);
+  --btn-ghost-hover: rgba(20, 20, 24, 0.12);
+  --btn-ghost-fg: #161618;
+  --danger: #b42318;
+  --danger-soft: rgba(217, 45, 32, 0.11);
+  --danger-soft-hover: rgba(217, 45, 32, 0.18);
+  --danger-solid: #c81e1e;
+  --danger-solid-hover: #b91c1c;
+  --on-danger: #ffffff;
+  --nav-pill-bg: #ffffff;
+  --nav-active-fg: #161618;
+  --nav-active-count: rgba(22, 22, 24, 0.68);
+  --seg-track-bg: rgba(20, 20, 24, 0.07);
+  --seg-thumb-bg: #ffffff;
+  --ring: 0 0 0 2px #f6f5f1, 0 0 0 4px rgba(22, 22, 24, 0.72);
+}
+
+.wb-shell[data-wb-theme="paper"] .ui-nav-pill,
+.wb-shell[data-wb-theme="paper"] .ui-seg-thumb {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.wb-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.wb-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.wb-header h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin-right: auto; }
+.wb-grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .wb-grid { grid-template-columns: 1fr; } }
+.wb-card { background: var(--raised); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.wb-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wb-card-head h2 { font-size: 15px; font-weight: 600; }
+.wb-pill { font-size: 12px; font-variant-numeric: tabular-nums; padding: 3px 8px; border-radius: 6px; background: var(--btn-ghost-bg); color: var(--muted); }
+.wb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.wb-pair-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+.wb-nav-stage { background: var(--side); border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; }
+.wb-stack { display: flex; flex-direction: column; gap: 20px; }
+.wb-status { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }

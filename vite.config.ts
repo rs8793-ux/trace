@@ -1,9 +1,21 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { fileURLToPath } from 'node:url';
+
 export default defineConfig({
-  plugins:[react()],
-  resolve:{alias:{'@':fileURLToPath(new URL('.',import.meta.url))}},
-  server:{host:'127.0.0.1',port:5173,strictPort:true,proxy:{'/api':'http://127.0.0.1:5174'},watch:{usePolling:true}},
-  build:{outDir:'dist/client',emptyOutDir:true},
+  plugins: [react()],
+  // '/' for the local server and Vercel; GitHub Pages builds set TRACE_BASE=/trace/
+  base: process.env.TRACE_BASE || '/',
+  server: {
+    host: '127.0.0.1',
+    port: 5173,
+    proxy: {
+      '/api': 'http://127.0.0.1:4310',
+      '/uploads': 'http://127.0.0.1:4310',
+    },
+  },
+  build: {
+    outDir: 'dist',
+    assetsDir: 'assets',
+    sourcemap: false,
+  },
 });
