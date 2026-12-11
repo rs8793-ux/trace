@@ -1524,6 +1524,8 @@ const TEARDOWN_REVIEW_SCHEMA = sObj({
 });
 /** Teardowns are engineering work students will order parts from: the strongest model, thinking hard. */
 const teardownModel = () => process.env.ANTHROPIC_TEARDOWN_MODEL || 'claude-opus-5-5';
+// The engineering review checks a finished list, so a faster model at medium effort is enough (about half the wait).
+const teardownReviewModel = () => process.env.ANTHROPIC_TEARDOWN_REVIEW_MODEL || 'claude-sonnet-5-5';
 const teardownRuns = new Set();
 
 function teardownSystemPrompt() {
@@ -1662,12 +1664,12 @@ async function buildTeardown(workId, partId) {
     let checks = [];
     try {
       const review = await callClaudeJson({
-        model,
+        model: teardownReviewModel(),
         system: teardownReviewPrompt(),
         content: [...content, { type: 'text', text: `The build list to check:\n${JSON.stringify(draft.data, null, 1)}` }],
         schema: TEARDOWN_REVIEW_SCHEMA,
         maxTokens: 32000,
-        effort: 'high',
+        effort: 'medium',
         timeoutMs: 600000,
         stream: true,
         label: `${workId}/${partId} teardown review`,
@@ -2971,8 +2973,12 @@ server.listen(PORT, HOST, () => {
   for (const w of listWorks(false)) {
     for (const [pid, t] of Object.entries(w.teardowns || {})) {
       if (['listing', 'drawing', 'locating'].includes(t.status)) {
-        if (clipReaderReady() && openaiImagesReady()) startTeardown(w.id, pid);
-        else patchTeardown(w.id, pid, { status: 'failed', error: SETUP_INSIDE });
+        // A host that keeps cutting the run short (a trial machine stops after 5 minutes) would loop and pay each time.
+        if ((t.resumes || 0) >= 2) patchTeardown(w.id, pid, { status: 'failed', error: 'This took too long and was stopped. Try again.' });
+        else if (clipReaderReady() && openaiImagesReady()) {
+          startTeardown(w.id, pid);
+          patchTeardown(w.id, pid, { resumes: (t.resumes || 0) + 1 });
+        } else patchTeardown(w.id, pid, { status: 'failed', error: SETUP_INSIDE });
       } else if (Object.values(t.models || {}).some(m => ['queued', 'drawing', 'running'].includes(m.status))) {
         if (tripoApiReady() && openaiImagesReady()) startPieceModels(w.id, pid);
       }
