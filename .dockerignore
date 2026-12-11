@@ -9,3 +9,4 @@ public/uploads/
 !data/seed-works.json
 !deploy/fly/start.sh
 !deploy/fly/works-snapshot.tar.gz
+dist/uploads/
