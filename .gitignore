@@ -105,3 +105,5 @@ __pycache__/
 !/public/uploads/.gitkeep
 # GitHub Pages build
 /dist-pages/
+# Fly snapshot of the owner's works (made by scripts/deploy/snapshot-works.sh)
+/deploy/fly/works-snapshot.tar.gz

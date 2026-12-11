@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { COPY } from '../copy';
+import { formatClipTime } from '../media';
 import {
   answerTutorPrompt,
   getCurriculumForWork,
@@ -51,6 +52,7 @@ export function GuidedTutorPanel({
   onClearPin,
   onPinPart,
   onApplyStage,
+  onLookInside,
 }: {
   work: WorkRecord;
   activePartId: string | null;
@@ -59,6 +61,8 @@ export function GuidedTutorPanel({
   onClearPin: () => void;
   onPinPart: (partId: string) => void;
   onApplyStage: (patch: StagePatch) => (() => void) | undefined;
+  /** Take the selected component apart on the stage. */
+  onLookInside?: (partId: string, tab?: 'understand' | 'build') => void;
 }) {
   const curriculum = getCurriculumForWork(work);
   const [phase, setPhase] = useState<'understand' | 'build'>('understand');
@@ -99,6 +103,16 @@ export function GuidedTutorPanel({
 
   const activeGear: BuildGearOption =
     curriculum.gears.find(g => g.id === selectedGearId) || curriculum.gears[0];
+  const activeGearIdx = Math.max(0, curriculum.gears.indexOf(activeGear));
+  // The full route's real parts list, once a component has been taken apart (prefer the selected one)
+  const builtParts = Object.values(work.teardowns || {}).filter(t => t.status === 'ready' && t.build?.total);
+  const partsList =
+    builtParts.find(t => t.partId === (pinnedPartId || activePartId)) ||
+    builtParts.find(t => t.build?.basedOn) ||
+    builtParts[0];
+  const partsListPart = partsList ? work.parts.find(p => p.id === partsList.partId) : undefined;
+  const partsCost = partsList?.build?.total.match(/\$[\d,]+(?:\s*[–-]\s*\$?[\d,]+)?/)?.[0];
+  const isLastGear = (i: number) => i === curriculum.gears.length - 1 && curriculum.gears.length > 1;
   const resolvedPartId = pinnedPartId || activePartId;
   const contextPart: WorkPart | null =
     !ctxDismissed && resolvedPartId
@@ -213,6 +227,28 @@ export function GuidedTutorPanel({
               transition={{ duration: 0.18, ease: EASE_SNAPPY }}
               className="tutor-beats"
             >
+              {work.interaction && work.interaction.steps.length > 0 && (
+                <section className="tutor-clip" aria-label={T.clipTitle}>
+                  <div className="tutor-clip-head">
+                    <h2 className="tutor-clip-title">{T.clipTitle}</h2>
+                    <p className="tutor-clip-meta">
+                      {T.clipMeta(work.interaction.framesRead, work.interaction.durationSec)}
+                    </p>
+                  </div>
+                  {work.interaction.summary && <p className="tutor-clip-summary">{work.interaction.summary}</p>}
+                  <ol className="tutor-clip-steps">
+                    {work.interaction.steps.map((step, i) => (
+                      <li key={`${step.t}-${i}`} className="tutor-clip-step">
+                        <span className="tutor-clip-time">{formatClipTime(step.t)}</span>
+                        <div className="tutor-clip-text">
+                          <p className="tutor-clip-label">{step.label}</p>
+                          <p className="tutor-clip-detail">{step.detail}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
               {curriculum.beats.map((beat, idx) => {
                 const isCurrent = idx === activeBeatIdx;
                 const isDone = idx < activeBeatIdx;
@@ -335,16 +371,24 @@ export function GuidedTutorPanel({
               transition={{ duration: 0.18, ease: EASE_SNAPPY }}
               className="tutor-build"
             >
+              <p className="tutor-build-intro">{T.buildIntro}</p>
               <div className="tutor-gear-row" role="group" aria-label={T.chooseGearAria}>
-                {curriculum.gears.map(g => {
+                {curriculum.gears.map((g, gi) => {
                   const active = g.id === activeGear.id;
+                  const cost = isLastGear(gi) && partsCost ? partsCost : g.cost;
                   return (
                     <button
                       key={g.id}
                       type="button"
                       className={`tutor-gear-chip ${active ? 'is-active' : ''}`}
+                      aria-pressed={active}
                       onClick={() => {
                         setSelectedGearId(g.id);
+                        // The real thing: its parts, print files, 3D and exports all live in Look inside → Build
+                        if (isLastGear(gi) && partsList?.build && partsListPart && onLookInside) {
+                          onLookInside(partsListPart.id, 'build');
+                          return;
+                        }
                         if (work.model3dId === 'particle-mirror') {
                           onApplyStage({
                             labPatch: {
@@ -355,24 +399,43 @@ export function GuidedTutorPanel({
                         }
                       }}
                     >
-                      <span>{g.label}</span>
-                      <span className="tutor-gear-cost">{g.cost}</span>
+                      <span className="tutor-gear-tier">{T.gearTiers[gi] || ''}</span>
+                      <span className="tutor-gear-name">{g.label}</span>
+                      <span className="tutor-gear-cost">
+                        {cost} · {g.time}
+                      </span>
                     </button>
                   );
                 })}
               </div>
 
-              <div className="tutor-build-meta">
-                <span>{activeGear.stack}</span>
-                <span>·</span>
-                <span>{activeGear.time}</span>
-                <span>·</span>
-                <span>{T.stepsProgress(doneCount, activeGear.steps.length)}</span>
-              </div>
-
               <p className="tutor-build-summary">{activeGear.summary}</p>
+              {/* On the full route the parts list below replaces the generic gear line, so the two never disagree */}
+              {!(isLastGear(activeGearIdx) && partsList?.build && partsListPart) && (
+                <div className="tutor-build-meta">
+                  <span>{activeGear.stack}</span>
+                </div>
+              )}
 
-              <LiveBuildPreview mode={activeGear.previewMode} />
+              {isLastGear(activeGearIdx) && partsList?.build && partsListPart && (
+                <div className="tutor-build-parts">
+                  <p className="tutor-build-parts-title">{T.gearPartsTitle(partsListPart.code)}</p>
+                  <p className="tutor-build-parts-body">
+                    {T.gearPartsBody(partsList.build.basedOn.split(/[,(]/)[0].trim() || partsListPart.name, partsList.build.total)}
+                  </p>
+                  {onLookInside && (
+                    <button type="button" className="tutor-build-cta" onClick={() => onLookInside(partsListPart.id, 'build')}>
+                      <span>{T.gearPartsOpen}</span>
+                      <Icon name="arrow-right" className="sm" />
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {/* The live preview is written for the sample pieces; a new piece's own routes go straight to the steps */}
+              {!work.curriculum && <LiveBuildPreview mode={activeGear.previewMode} />}
+
+              <p className="tutor-build-progress">{T.stepsProgress(doneCount, activeGear.steps.length)}</p>
 
               <div className="tutor-bsteps">
                 {activeGear.steps.map((step, i) => {
@@ -584,6 +647,15 @@ export function GuidedTutorPanel({
                     >
                       {T.quickBuild}
                     </button>
+                    {onLookInside && (
+                      <button
+                        type="button"
+                        className="tutor-quick-btn"
+                        onClick={() => onLookInside(contextPart.id)}
+                      >
+                        {COPY.inside.quick}
+                      </button>
+                    )}
                   </div>
                 </div>
               </motion.div>

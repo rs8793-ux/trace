@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+
+<rect id="background" width="1920" height="1080" fill="#FFFFFF"/>
+<g id="map" fill="#E10600">
+<path id="link-root-there" d="M802.3 451.6 C748.2 474.1 722.1 491.3 683.7 469.7 C645.4 448.2 639.8 454.1 631.0 396.2 L540.0 410.0 L575.4 494.9 C629.5 472.4 627.3 480.2 665.7 501.8 C704.1 523.4 702.9 554.6 711.7 612.5 L860.0 590.0 Z"/>
+<path id="link-root-know" d="M1009.9 596.4 C1013.4 513.2 1016.9 501.5 1068.1 464.9 C1119.3 428.4 1102.9 408.5 1182.8 432.1 L1210.0 340.0 L1114.1 335.9 C1110.5 419.1 1097.0 397.1 1045.8 433.7 C994.6 470.3 982.4 469.8 902.5 446.1 L860.0 590.0 Z"/>
+<path id="link-root-learn" d="M710.4 579.7 C705.1 656.3 703.6 673.6 655.7 706.0 C607.7 738.5 621.4 756.1 548.3 732.5 L520.0 820.0 L611.8 826.3 C617.0 749.7 628.3 768.9 676.3 736.5 C724.3 704.0 740.8 709.1 813.8 732.7 L860.0 590.0 Z"/>
+<path id="link-root-make" d="M923.0 726.1 C1000.2 690.4 1010.9 689.9 1068.1 719.2 C1125.3 748.5 1135.8 725.3 1151.8 808.8 L1250.0 790.0 L1208.0 699.3 C1130.8 735.0 1143.5 712.9 1086.4 683.6 C1029.2 654.3 1023.3 645.3 1007.3 561.8 L860.0 590.0 Z"/>
+<path id="link-there-vis" d="M463.5 358.9 C433.4 403.9 430.7 405.3 390.1 408.3 C349.5 411.3 353.8 427.1 317.4 387.0 L270.0 430.0 L323.2 465.6 C353.3 420.5 351.4 436.8 392.0 433.8 C432.6 430.8 435.5 431.7 471.9 471.8 L540.0 410.0 Z"/>
+<path id="link-there-hid" d="M449.3 425.3 C461.3 496.5 452.4 487.6 415.7 527.7 C379.1 567.9 406.7 583.7 334.8 578.2 L330.0 640.0 L391.1 629.7 C379.1 558.5 397.4 584.6 434.0 544.4 C470.7 504.3 461.0 496.2 532.9 501.7 L540.0 410.0 Z"/>
+<path id="link-there-views" d="M630.8 395.3 C622.0 340.7 624.5 339.5 652.7 308.9 C681.0 278.4 669.0 270.1 724.1 274.8 L730.0 205.0 L660.9 216.2 C669.7 270.8 660.5 259.4 632.2 289.9 C603.9 320.4 602.9 323.0 547.7 318.3 L540.0 410.0 Z"/>
+<path id="link-know-seen" d="M1228.2 245.7 C1183.7 237.2 1169.7 238.4 1154.2 208.2 C1138.8 178.0 1128.1 188.0 1147.2 146.9 L1100.0 125.0 L1090.2 176.1 C1134.6 184.6 1120.3 187.5 1135.7 217.7 C1151.2 247.9 1142.0 258.5 1122.9 299.6 L1210.0 340.0 Z"/>
+<path id="link-know-inf" d="M1292.6 291.1 C1269.2 251.6 1260.2 242.5 1272.7 210.5 C1285.3 178.4 1272.1 176.8 1316.0 163.7 L1300.0 110.0 L1251.8 138.5 C1275.2 178.0 1264.4 170.3 1251.9 202.3 C1239.3 234.3 1226.5 234.9 1182.5 248.0 L1210.0 340.0 Z"/>
+<path id="link-know-ver" d="M1303.1 363.5 C1317.9 304.6 1320.3 303.9 1362.1 285.4 C1403.9 266.9 1389.1 247.5 1442.6 276.1 L1470.0 225.0 L1413.8 210.8 C1398.9 269.7 1394.5 245.7 1352.7 264.2 C1310.9 282.7 1308.8 284.0 1255.3 255.3 L1210.0 340.0 Z"/>
+<path id="link-know-room" d="M1258.3 423.0 C1302.4 397.3 1308.4 393.6 1344.0 407.8 C1379.6 422.1 1382.4 409.4 1396.6 458.4 L1460.0 440.0 L1426.8 383.0 C1382.7 408.6 1389.4 397.5 1353.8 383.3 C1318.2 369.1 1316.4 362.2 1302.2 313.2 L1210.0 340.0 Z"/>
+<path id="link-room-moma" d="M1519.5 468.7 C1539.5 427.2 1540.2 436.1 1573.9 428.7 C1607.6 421.4 1607.3 417.5 1642.7 446.9 L1690.0 390.0 L1623.3 357.9 C1603.3 399.4 1602.0 395.6 1568.3 403.0 C1534.6 410.3 1537.6 418.7 1502.2 389.2 L1460.0 440.0 Z"/>
+<path id="link-learn-und" d="M447.5 763.4 C417.7 801.5 413.8 805.6 377.5 805.6 C341.2 805.6 341.5 813.8 311.7 775.7 L255.0 820.0 L311.7 864.3 C341.5 826.2 341.2 834.4 377.5 834.4 C413.8 834.4 417.7 838.5 447.5 876.6 L520.0 820.0 Z"/>
+<path id="link-learn-build" d="M428.4 828.7 C433.4 880.6 433.5 885.4 405.1 912.3 C376.7 939.2 390.4 948.4 338.9 940.7 L330.0 1000.0 L389.7 994.3 C384.8 942.5 393.2 956.6 421.6 929.7 C450.0 902.8 454.8 903.2 506.3 911.0 L520.0 820.0 Z"/>
+<path id="link-learn-unplug" d="M525.8 911.8 C569.1 909.1 580.1 905.7 601.7 929.9 C623.2 954.2 628.8 946.6 621.0 989.2 L680.0 1000.0 L676.2 940.1 C633.0 942.9 641.1 938.2 619.6 914.0 C598.1 889.8 602.7 879.2 610.5 836.6 L520.0 820.0 Z"/>
+<path id="link-make-inside" d="M1348.6 806.8 C1358.2 750.7 1360.8 747.2 1398.5 726.9 C1436.2 706.6 1428.1 694.9 1480.3 717.8 L1510.0 650.0 L1437.1 637.5 C1427.5 693.7 1422.1 680.5 1384.4 700.8 C1346.7 721.1 1342.3 721.3 1290.2 698.4 L1250.0 790.0 Z"/>
+<path id="link-inside-parts" d="M1578.5 678.0 C1597.1 632.4 1598.6 637.9 1634.1 627.8 C1669.7 617.7 1663.6 605.9 1703.4 635.0 L1740.0 585.0 L1682.6 561.6 C1664.0 607.2 1663.0 593.9 1627.4 603.9 C1591.8 614.0 1593.5 619.4 1553.7 590.3 L1510.0 650.0 Z"/>
+<path id="link-inside-review" d="M1537.4 718.7 C1597.5 694.8 1585.8 709.0 1627.9 733.6 C1670.0 758.1 1677.9 734.5 1686.6 798.6 L1750.0 790.0 L1726.3 730.6 C1666.2 754.5 1682.9 736.0 1640.8 711.5 C1598.7 686.9 1592.0 704.2 1583.3 640.0 L1510.0 650.0 Z"/>
+<path id="link-make-libs" d="M1288.7 882.2 C1339.3 861.0 1345.2 859.4 1381.2 879.5 C1417.3 899.7 1422.5 886.3 1430.8 940.7 L1500.0 930.0 L1472.9 865.4 C1422.3 886.7 1431.0 875.3 1394.9 855.1 C1358.9 834.9 1357.2 829.1 1348.8 774.8 L1250.0 790.0 Z"/>
+<path id="link-libs-sens" d="M1540.5 987.1 C1574.4 963.1 1574.7 963.7 1604.6 972.6 C1634.4 981.6 1634.6 970.8 1649.7 1009.6 L1700.0 990.0 L1668.8 945.9 C1634.8 970.0 1640.6 960.9 1610.8 952.0 C1580.9 943.0 1580.3 943.3 1565.2 904.6 L1500.0 930.0 Z"/>
+<path id="link-make-od3d" d="M1151.3 806.4 C1158.3 848.4 1165.0 863.6 1143.4 887.1 C1121.8 910.6 1127.6 914.6 1085.1 911.2 L1080.0 975.0 L1143.1 964.5 C1136.2 922.5 1140.6 927.9 1162.2 904.4 C1183.8 880.9 1199.5 886.3 1242.0 889.7 L1250.0 790.0 Z"/>
+<circle id="node-root" cx="860" cy="590" r="150"/>
+<circle id="node-there" cx="540" cy="410" r="92"/>
+<circle id="node-know" cx="1210" cy="340" r="96"/>
+<circle id="node-learn" cx="520" cy="820" r="92"/>
+<circle id="node-make" cx="1250" cy="790" r="100"/>
+<circle id="node-vis" cx="270" cy="430" r="64"/>
+<circle id="node-hid" cx="330" cy="640" r="62"/>
+<circle id="node-views" cx="730" cy="205" r="70"/>
+<circle id="node-seen" cx="1100" cy="125" r="52"/>
+<circle id="node-inf" cx="1300" cy="110" r="56"/>
+<circle id="node-ver" cx="1470" cy="225" r="58"/>
+<circle id="node-room" cx="1460" cy="440" r="66"/>
+<circle id="node-moma" cx="1690" cy="390" r="74"/>
+<circle id="node-und" cx="255" cy="820" r="72"/>
+<circle id="node-build" cx="330" cy="1000" r="60"/>
+<circle id="node-unplug" cx="680" cy="1000" r="60"/>
+<circle id="node-inside" cx="1510" cy="650" r="74"/>
+<circle id="node-parts" cx="1740" cy="585" r="62"/>
+<circle id="node-review" cx="1750" cy="790" r="64"/>
+<circle id="node-libs" cx="1500" cy="930" r="70"/>
+<circle id="node-sens" cx="1700" cy="990" r="54"/>
+<circle id="node-od3d" cx="1080" cy="975" r="64"/>
+</g>
+<g id="labels" fill="#FFFFFF" text-anchor="middle">
+<text x="860" y="628" font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="118">TRACE</text>
+<text x="540" y="405.0" font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="40" font-weight="400" letter-spacing="1">WHAT&#39;S</text>
+<text x="540" y="443.0" font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="40" font-weight="400" letter-spacing="1">THERE</text>
+<text x="1210" y="335.0" font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="40" font-weight="400" letter-spacing="1">HOW WE</text>
+<text x="1210" y="373.0" font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="40" font-weight="400" letter-spacing="1">KNOW</text>
+<text x="520" y="815.0" font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="40" font-weight="400" letter-spacing="1">HOW TO</text>
+<text x="520" y="853.0" font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="40" font-weight="400" letter-spacing="1">LEARN</text>
+<text x="1250" y="785.0" font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="40" font-weight="400" letter-spacing="1">HOW TO</text>
+<text x="1250" y="823.0" font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="40" font-weight="400" letter-spacing="1">MAKE</text>
+<text x="270" y="424.8" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0">Visible</text>
+<text x="270" y="449.9" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0">parts</text>
+<text x="330" y="634.8" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0">Hidden</text>
+<text x="330" y="660.0" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0">parts</text>
+<text x="730" y="188.8" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">Photo</text>
+<text x="730" y="211.7" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">Exploded</text>
+<text x="730" y="234.4" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">3D</text>
+<text x="1100" y="132.3" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0">Seen</text>
+<text x="1300" y="116.7" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">Inferred</text>
+<text x="1470" y="231.7" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">Verified</text>
+<text x="1460" y="434.8" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0">Room</text>
+<text x="1460" y="459.9" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0">check</text>
+<text x="1690" y="373.8" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">MoMA</text>
+<text x="1690" y="396.6" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">0.7 m</text>
+<text x="1690" y="419.4" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">test</text>
+<text x="255" y="815.5" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="0">Understand</text>
+<text x="255" y="837.1" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="0">4 lessons</text>
+<text x="330" y="995.2" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">Build</text>
+<text x="330" y="1018.0" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">3 routes</text>
+<text x="680" y="995.2" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">Unplug</text>
+<text x="680" y="1018.0" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">a part</text>
+<text x="1510" y="644.8" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0">Look</text>
+<text x="1510" y="670.0" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0">inside</text>
+<text x="1740" y="579.8" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0">Parts</text>
+<text x="1740" y="605.0" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0">list</text>
+<text x="1750" y="785.5" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="0">Engineer</text>
+<text x="1750" y="807.1" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="0">review</text>
+<text x="1500" y="936.6" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">Libraries</text>
+<text x="1700" y="996.3" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="0">Sensors</text>
+<text x="1080" y="970.2" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">3D on</text>
+<text x="1080" y="993.0" font-family="Poppins, Montserrat, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">demand</text>
+</g></svg>

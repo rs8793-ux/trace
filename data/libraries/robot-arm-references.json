@@ -1,0 +1,2913 @@
+{
+ "version": 1,
+ "reviewedAt": "2026-12-11",
+ "note": "Trace's robot-arm reference library. Every value was read from the source listed with it on 2026-12-11; a value no source confirmed is null and named in the design's 'unverified'. 'leads' holds search hints that were not confirmed and is never shown to the teardown. Teardowns of robot arms are drafted and checked against this file (server/arm-library.mjs).",
+ "designs": [
+  {
+   "id": "thor",
+   "name": "Thor",
+   "kind": "open_source",
+   "maker": "Ángel LM (AngelLM)",
+   "url": "https://github.com/AngelLM/Thor",
+   "license": "CC-BY-SA-4.0 (Creative Commons Attribution-ShareAlike 4.0 International)",
+   "dof": 6,
+   "reachMm": null,
+   "payloadKg": 0.75,
+   "repeatabilityMm": null,
+   "weightKg": null,
+   "heightStretchedMm": 625,
+   "configuration": "yaw-roll-roll-yaw-roll-yaw",
+   "joints": [
+    {
+     "axis": "J1",
+     "name": "Base rotation (yaw), Articulation 1",
+     "motor": "1x NEMA 17, 40 mm long, 40 N.cm (BOM) - StepperOnline 17HS15-0404S (part number from BOM shop link)",
+     "reduction": "not stated per joint (project-wide transmission: 3D printed gears, GT2 pulleys and belts)",
+     "ratio": null,
+     "feedback": "homing endstop (BOM has 4 optical endstops + 1 micro endstop for the first five articulations; which type sits on which joint is not stated); open-loop steppers",
+     "bearings": "not stated per joint (BOM lists 1x 16014ZZ large bearing; its location is not stated)"
+    },
+    {
+     "axis": "J2",
+     "name": "Shoulder (roll), Articulation 2",
+     "motor": "2x NEMA 17, 34 mm, 121.2 N.cm with 5:1 mechanical reduction - StepperOnline 17HS13-0404S-PG5 (5:1 planetary gearbox); driven together as GRBL axes B and C",
+     "reduction": "5:1 planetary gearbox on motor; further printed transmission not quantified",
+     "ratio": 5,
+     "feedback": "homing endstop (type per joint not stated)",
+     "bearings": "not stated per joint"
+    },
+    {
+     "axis": "J3",
+     "name": "Elbow (roll), Articulation 3",
+     "motor": "1x 17HS13-0404S-PG5 (NEMA 17, 34 mm, 5:1 planetary) - GRBL axis D",
+     "reduction": "5:1 planetary gearbox on motor + GT2 belt (Hackaday: GT2 belts used for 3rd, 5th, 6th articulations)",
+     "ratio": 5,
+     "feedback": "homing endstop (type per joint not stated)",
+     "bearings": "not stated per joint"
+    },
+    {
+     "axis": "J4",
+     "name": "Forearm roll (yaw), Articulation 4",
+     "motor": "1x NEMA 17, 34 mm, 26 N.cm - StepperOnline 17HS13-0404S1 - GRBL axis X",
+     "reduction": "not stated",
+     "ratio": null,
+     "feedback": "homing endstop (type per joint not stated)",
+     "bearings": "not stated per joint"
+    },
+    {
+     "axis": "J5",
+     "name": "Wrist pitch (roll), Articulation 5",
+     "motor": "shared: 2x 17HS13-0404S1 (NEMA 17, 34 mm, 26 N.cm) drive J5+J6 together (GRBL axes Y and Z)",
+     "reduction": "semi-differential: two small gears act on one big gear, driven by GT2 belts from motors placed low in the arm",
+     "ratio": null,
+     "feedback": "homing endstop (first five articulations are homed per Hackaday)",
+     "bearings": "not stated per joint"
+    },
+    {
+     "axis": "J6",
+     "name": "Wrist roll (yaw), Articulation 6",
+     "motor": "shared with J5 (semi-differential, see J5)",
+     "reduction": "semi-differential (same gear set as J5), GT2 belts",
+     "ratio": null,
+     "feedback": "none stated (Hackaday says endstops home the first five articulations)",
+     "bearings": "not stated per joint"
+    }
+   ],
+   "electronics": {
+    "controller": "Option A: Arduino Mega + Thor ControlPCB (open-source RAMPS 1.4-derived shield, KiCAD, 8 steppers / 8 endstops / 1 PWM tool output). Option B: Mellow Fly Super8Pro (commercial, ~60 EUR, 8 steppers)",
+    "drivers": "8x A4988 (BOM)",
+    "power": "12-24 V supply into the ControlPCB (firmware page); wattage not stated; BOM has DC jack, MF-R700 fuse, 1N4004 diode; fans are 12 V",
+    "software": "Thor GRBL (GRBL 0.9j fork, 'Thor Version 1.0', 7-8 axes, G-code G0 A B C D X Y Z, M3 S for tool) on ControlPCB; RepRapFirmware 3.5.4 on Fly Super8Pro; Asgard control GUI; ROS2/MoveIt2 (Thor-ROS)"
+   },
+   "bom": [
+    {
+     "name": "Stepper motor NEMA 17, 40 mm, 40 N.cm (Articulation 1)",
+     "qty": 1,
+     "partNumber": "17HS15-0404S",
+     "spec": "bipolar 1.8 deg, 0.4 A, 12 V, 42x42x39 mm (from StepperOnline link slug)",
+     "category": "motor"
+    },
+    {
+     "name": "Stepper motor NEMA 17, 34 mm, with 5:1 planetary gearbox (Articulations 2 & 3)",
+     "qty": 3,
+     "partNumber": "17HS13-0404S-PG5",
+     "spec": "121.2 N.cm, 5:1 mechanical reduction",
+     "category": "motor"
+    },
+    {
+     "name": "Stepper motor NEMA 17, 34 mm, 26 N.cm (Articulations 4, 5 & 6)",
+     "qty": 3,
+     "partNumber": "17HS13-0404S1",
+     "spec": "bipolar 1.8 deg, 0.4 A, 12 V, 42x42x34 mm (from link slug)",
+     "category": "motor"
+    },
+    {
+     "name": "Servo motor (gripper)",
+     "qty": 1,
+     "partNumber": "MG995",
+     "spec": "",
+     "category": "motor"
+    },
+    {
+     "name": "GT2 closed belt",
+     "qty": 2,
+     "partNumber": "",
+     "spec": "208 mm (104 teeth), 6 mm wide",
+     "category": "belt"
+    },
+    {
+     "name": "GT2 open belt",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "1000 mm, 6 mm wide",
+     "category": "belt"
+    },
+    {
+     "name": "GT2 pulley 20T",
+     "qty": 3,
+     "partNumber": "",
+     "spec": "20 teeth, 5 mm bore",
+     "category": "belt"
+    },
+    {
+     "name": "GT2 pulley 40T",
+     "qty": 2,
+     "partNumber": "",
+     "spec": "40 teeth, 5 mm bore",
+     "category": "belt"
+    },
+    {
+     "name": "Large thin-section bearing",
+     "qty": 1,
+     "partNumber": "16014ZZ",
+     "spec": "wiki notes a 3D printed alternative exists",
+     "category": "bearing"
+    },
+    {
+     "name": "Ball bearing",
+     "qty": 11,
+     "partNumber": "625ZZ",
+     "spec": "",
+     "category": "bearing"
+    },
+    {
+     "name": "Flanged ball bearing",
+     "qty": 2,
+     "partNumber": "MF84ZZ",
+     "spec": "",
+     "category": "bearing"
+    },
+    {
+     "name": "Loose balls for printed bearing",
+     "qty": "30-40",
+     "partNumber": "",
+     "spec": "plastic or metal, 6 mm",
+     "category": "bearing"
+    },
+    {
+     "name": "Shafts",
+     "qty": 6,
+     "partNumber": "",
+     "spec": "2x 4x14 mm, 1x 5x14.5, 1x 5x32, 1x 5x102, 1x 5x128 mm",
+     "category": "structure"
+    },
+    {
+     "name": "Arduino Mega",
+     "qty": 1,
+     "partNumber": "Arduino Mega 2560 (clone OK)",
+     "spec": "only if using Thor ControlPCB",
+     "category": "electronics"
+    },
+    {
+     "name": "Thor ControlPCB",
+     "qty": 1,
+     "partNumber": "ThorControlPCB v1.0",
+     "spec": "2-layer FR-4, 99.82 x 68.2 mm; gerbers on GitHub / PCBWay",
+     "category": "electronics"
+    },
+    {
+     "name": "Fly Super8Pro (alternative to ControlPCB + Mega)",
+     "qty": 1,
+     "partNumber": "Mellow Fly Super8Pro (H723)",
+     "spec": "RRF firmware",
+     "category": "electronics"
+    },
+    {
+     "name": "Stepper driver",
+     "qty": 8,
+     "partNumber": "A4988",
+     "spec": "",
+     "category": "electronics"
+    },
+    {
+     "name": "Optical endstop",
+     "qty": 4,
+     "partNumber": "",
+     "spec": "",
+     "category": "sensor"
+    },
+    {
+     "name": "Micro endstop",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "",
+     "category": "sensor"
+    },
+    {
+     "name": "Fan 50 mm",
+     "qty": 4,
+     "partNumber": "",
+     "spec": "12 V 50x50x10 mm",
+     "category": "electronics"
+    },
+    {
+     "name": "Fan 40 mm",
+     "qty": 7,
+     "partNumber": "",
+     "spec": "12 V 40x40x10 mm",
+     "category": "electronics"
+    },
+    {
+     "name": "DC jack",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "",
+     "category": "power"
+    },
+    {
+     "name": "PTC fuse",
+     "qty": 1,
+     "partNumber": "MF-R700",
+     "spec": "ControlPCB F1",
+     "category": "power"
+    },
+    {
+     "name": "Filament",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "PLA/PETG 3-4 kg + ABS 0.5 kg",
+     "category": "structure"
+    },
+    {
+     "name": "M3 screws (main fastener)",
+     "qty": 205,
+     "partNumber": "",
+     "spec": "M3 x 6..46 mm, mixed lengths per BOM (plus M2/M4/M5 few)",
+     "category": "structure"
+    }
+   ],
+   "cad": {
+    "available": true,
+    "format": "FreeCAD (.FCStd, incl. per-articulation and full Assembly.FCstd), STEP, STL",
+    "url": "https://github.com/AngelLM/Thor"
+   },
+   "assemblyDocs": "http://thor.angel-lm.com/documentation/assembly/",
+   "sources": [
+    {
+     "title": "AngelLM/Thor README (GitHub)",
+     "url": "https://github.com/AngelLM/Thor",
+     "supports": [
+      "maker",
+      "license",
+      "dof",
+      "payloadKg",
+      "heightStretchedMm",
+      "configuration",
+      "cad",
+      "electronics.software",
+      "transmission summary"
+     ]
+    },
+    {
+     "title": "Thor BOM page",
+     "url": "http://thor.angel-lm.com/documentation/bom/",
+     "supports": [
+      "bom",
+      "joints.motor",
+      "joints.ratio (5:1 on Art 2&3)",
+      "electronics.drivers",
+      "electronics.controller"
+     ]
+    },
+    {
+     "title": "Thor wiki Component list (older BOM, Control PCB V2)",
+     "url": "https://github.com/AngelLM/Thor/wiki/Component-list",
+     "supports": [
+      "bom (cross-check)",
+      "bearings"
+     ]
+    },
+    {
+     "title": "Thor wiki Thor-GRBL",
+     "url": "https://github.com/AngelLM/Thor/wiki/Thor-GRBL",
+     "supports": [
+      "joint-to-motor mapping (B&C = Art 2, D = Art 3, X = Art 4, Y&Z = Art 5&6)",
+      "electronics.software"
+     ]
+    },
+    {
+     "title": "Thor Electronics page",
+     "url": "http://thor.angel-lm.com/documentation/electronics/",
+     "supports": [
+      "electronics.controller"
+     ]
+    },
+    {
+     "title": "Thor Firmware page",
+     "url": "http://thor.angel-lm.com/documentation/firmware/",
+     "supports": [
+      "electronics.software",
+      "electronics.power (12-24 V)"
+     ]
+    },
+    {
+     "title": "Thor FAQ",
+     "url": "http://thor.angel-lm.com/faq/",
+     "supports": [
+      "license",
+      "payloadKg",
+      "height 624.15 mm",
+      "cost ~350 EUR",
+      "print ~200 h, assembly ~10 h"
+     ]
+    },
+    {
+     "title": "Thor Assembly Guide",
+     "url": "http://thor.angel-lm.com/documentation/assembly/",
+     "supports": [
+      "assemblyDocs",
+      "cad"
+     ]
+    },
+    {
+     "title": "Thor Downloads",
+     "url": "http://thor.angel-lm.com/downloads/",
+     "supports": [
+      "release versions v1.0, v2.1, v2.1.1"
+     ]
+    },
+    {
+     "title": "Hackaday.io Thor project",
+     "url": "https://hackaday.io/project/12989-thor",
+     "supports": [
+      "joints.reduction (GT2 belts on Art 3,5,6; semi-differential 5&6)",
+      "joints.feedback (endstops home first five articulations)"
+     ]
+    }
+   ],
+   "unverified": [
+    "reachMm",
+    "repeatabilityMm",
+    "weightKg",
+    "joints[*].bearings (per-joint bearing assignment)",
+    "joints[J1,J4,J5,J6].ratio (belt/gear ratios not stated)",
+    "which joints get optical vs micro endstop",
+    "electronics.power wattage"
+   ],
+   "notes": "Describes current Thor (repo latest release v2.1.1; BOM page current). Payload 750 g includes tool, achieved horizontally stretched (FAQ). Height 625 mm stretched without tool (README); FAQ gives 624.15 mm. 7 steppers for 6 joints: Art 2 uses two geared motors. Wiki Component list is older: lists 39.22 N.cm J1 motor and 21.57 N.cm wrist motors vs 40 / 26 N.cm on the current BOM page, and fewer bolts/fans. Hackaday transmission/homing description dates from v1 (2016). Motor part numbers come from the StepperOnline link URLs on the BOM page (the product pages themselves were not opened). Firmware steps/mm (GRBL $100-$106) exist on the firmware page but gear ratios were not derived from them. Cost ~350 EUR.",
+   "aliases": [
+    "Thor"
+   ]
+  },
+  {
+   "id": "parol6",
+   "name": "PAROL6",
+   "kind": "open_source",
+   "maker": "Source Robotics d.o.o.",
+   "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm",
+   "license": "Hardware (STL, BOM, instructions, models): CERN-OHL-S-2.0; firmware: GPL-3.0 (whole repo was GPL-3.0 until 4 Nov 2026); docs text CC BY-SA 4.0",
+   "dof": 6,
+   "reachMm": 408,
+   "payloadKg": 0.5,
+   "repeatabilityMm": 0.1,
+   "weightKg": 5.5,
+   "joints": [
+    {
+     "axis": "J1",
+     "name": "Joint 1 (base)",
+     "motor": "NEMA 17, 65 N·cm, 42x42x60 mm (StepperOnline 17HS24-2104S per BOM link)",
+     "reduction": "HTD3 belt, 15-tooth pulley to 96-tooth printed pulley",
+     "ratio": 6.4,
+     "feedback": "Inductive sensor (homing only; no encoder, open loop)",
+     "bearings": "NSK HR32907J tapered roller (BOM: 4 pcs shared by joints 1 and 2); AXK3552 needle thrust bearing (joint not stated in BOM)"
+    },
+    {
+     "axis": "J2",
+     "name": "Joint 2",
+     "motor": "NEMA 17, 65 N·cm, 42x42x60 mm (StepperOnline 17HS24-2104S per BOM link)",
+     "reduction": "EG precision planetary gearbox 20:1 (StepperOnline EG17-G20)",
+     "ratio": 20,
+     "feedback": "Limit switch ZW12-3 (homing only; no encoder)",
+     "bearings": "NSK HR32907J tapered roller (4 pcs shared by joints 1 and 2)"
+    },
+    {
+     "axis": "J3",
+     "name": "Joint 3",
+     "motor": "NEMA 17, 45 N·cm, 42x42x40 mm (StepperOnline 17HS16-2004S1 per BOM link)",
+     "reduction": "EG planetary gearbox 20:1, then HTD3 belt 38:42",
+     "ratio": 18.095,
+     "feedback": "Limit switch ZW12-3 (homing only; no encoder)",
+     "bearings": "NSK HR32906J tapered roller (BOM: 5 pcs shared by joints 3, 4 and 5)"
+    },
+    {
+     "axis": "J4",
+     "name": "Joint 4",
+     "motor": "NEMA 17, 45 N·cm, 42x42x40 mm (StepperOnline 17HS16-2004S1 per BOM link)",
+     "reduction": "HTD3 belt, 12-tooth pulley to 48 teeth",
+     "ratio": 4,
+     "feedback": "Inductive sensor (homing only; no encoder)",
+     "bearings": "NSK HR32906J tapered roller (5 pcs shared by joints 3, 4 and 5)"
+    },
+    {
+     "axis": "J5",
+     "name": "Joint 5",
+     "motor": "NEMA 17, 45 N·cm, 42x42x40 mm (StepperOnline 17HS16-2004S1 per BOM link)",
+     "reduction": "HTD3 belt, 12-tooth pulley to 48 teeth",
+     "ratio": 4,
+     "feedback": "Limit switch ZW12-3 (homes against a tool feature; no encoder)",
+     "bearings": "NSK HR32906J tapered roller (5 pcs shared by joints 3, 4 and 5)"
+    },
+    {
+     "axis": "J6",
+     "name": "Joint 6 (flange)",
+     "motor": "NEMA 17, 16 N·cm, 42x42x20 mm (StepperOnline 17HS08-1004S per BOM link)",
+     "reduction": "EG precision planetary gearbox 10:1 (StepperOnline EG17-G10)",
+     "ratio": 10,
+     "feedback": "Inductive sensor + homing pin (no encoder)",
+     "bearings": null
+    }
+   ],
+   "electronics": {
+    "controller": "PAROL6 control board v2.0 (or v1.2): STM32F446RE, USB serial, CAN, 2 isolated in / 2 isolated out, E-stop input",
+    "drivers": "6x TMC5160 StepStick-format modules, SPI-configured, 32 microsteps",
+    "power": "24 V DC, 5 A (18 V minimum); BOM link is Mean Well EDR-120-24 (120 W); about 40 W typical consumption",
+    "software": "Firmware: PlatformIO/Arduino on STM32 (GPL-3.0); PC: PAROL6 commander software, Python API (parol6 v0.9.1), ROS 2 MoveIt, URDF/MuJoCo models"
+   },
+   "bom": [
+    {
+     "name": "Stepper motor NEMA 17 16 N·cm",
+     "qty": 1,
+     "partNumber": "17HS08-1004S",
+     "spec": "42x42x20 mm, 1 A",
+     "category": "motor"
+    },
+    {
+     "name": "Stepper motor NEMA 17 45 N·cm",
+     "qty": 3,
+     "partNumber": "17HS16-2004S1",
+     "spec": "42x42x40 mm, 2 A",
+     "category": "motor"
+    },
+    {
+     "name": "Stepper motor NEMA 17 65 N·cm",
+     "qty": 2,
+     "partNumber": "17HS24-2104S",
+     "spec": "42x42x60 mm, 2.1 A",
+     "category": "motor"
+    },
+    {
+     "name": "Planetary gearbox 20:1",
+     "qty": 2,
+     "partNumber": "EG17-G20",
+     "spec": "NEMA 17 EG series, 20 arc-min backlash (MG series is a cheaper alternative)",
+     "category": "reducer"
+    },
+    {
+     "name": "Planetary gearbox 10:1",
+     "qty": 1,
+     "partNumber": "EG17-G10",
+     "spec": "NEMA 17 EG series, 15 arc-min backlash",
+     "category": "reducer"
+    },
+    {
+     "name": "Joint 1 belt",
+     "qty": 1,
+     "partNumber": "HTD3 396",
+     "spec": "6 mm wide",
+     "category": "belt"
+    },
+    {
+     "name": "Joint 3 belt",
+     "qty": 1,
+     "partNumber": "HTD3 342",
+     "spec": "6 mm wide",
+     "category": "belt"
+    },
+    {
+     "name": "Joint 4 belt",
+     "qty": 1,
+     "partNumber": "HTD3 201",
+     "spec": "6 mm wide",
+     "category": "belt"
+    },
+    {
+     "name": "Joint 5 belt",
+     "qty": 1,
+     "partNumber": "HTD3 246",
+     "spec": "6 mm wide",
+     "category": "belt"
+    },
+    {
+     "name": "J4/J5 pulley",
+     "qty": 2,
+     "partNumber": "HTD3M 12T",
+     "spec": "5 mm bore, 10 mm wide",
+     "category": "belt"
+    },
+    {
+     "name": "J1 pulley",
+     "qty": 1,
+     "partNumber": "HTD3M 15T",
+     "spec": "5 mm bore, 10 mm wide",
+     "category": "belt"
+    },
+    {
+     "name": "Shaft coupler",
+     "qty": 3,
+     "partNumber": "",
+     "spec": "8 mm bore, M4 screw holes",
+     "category": "structure"
+    },
+    {
+     "name": "Needle thrust bearing",
+     "qty": 1,
+     "partNumber": "AXK3552",
+     "spec": "35x52x4, with top and bottom washers",
+     "category": "bearing"
+    },
+    {
+     "name": "Tapered roller bearing",
+     "qty": 5,
+     "partNumber": "NSK HR32906J",
+     "spec": "joints 5, 4 and 3",
+     "category": "bearing"
+    },
+    {
+     "name": "Tapered roller bearing",
+     "qty": 4,
+     "partNumber": "NSK HR32907J",
+     "spec": "joints 1 and 2",
+     "category": "bearing"
+    },
+    {
+     "name": "Belt tension bearing",
+     "qty": 20,
+     "partNumber": "",
+     "spec": "ball bearing 3x8x4",
+     "category": "bearing"
+    },
+    {
+     "name": "Belt tension bearing",
+     "qty": 20,
+     "partNumber": "",
+     "spec": "ball bearing 3x10x4",
+     "category": "bearing"
+    },
+    {
+     "name": "PAROL6 control board",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "STM32F446RE, Source Robotics",
+     "category": "electronics"
+    },
+    {
+     "name": "Stepper driver",
+     "qty": 6,
+     "partNumber": "TMC5160",
+     "spec": "StepStick module, SPI",
+     "category": "electronics"
+    },
+    {
+     "name": "Fan",
+     "qty": 1,
+     "partNumber": "Noctua NF-A4x20 5V",
+     "spec": "40 mm 5 V, not PWM",
+     "category": "electronics"
+    },
+    {
+     "name": "Power supply",
+     "qty": 1,
+     "partNumber": "Mean Well EDR-120-24",
+     "spec": "24 V 5 A, 120 W (BOM: any 24 V 5 A supply)",
+     "category": "power"
+    },
+    {
+     "name": "Limit switch",
+     "qty": 3,
+     "partNumber": "ZW12-3",
+     "spec": "joints 2, 3, 5",
+     "category": "sensor"
+    },
+    {
+     "name": "Inductive sensor 1",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "4 mm NPN NO",
+     "category": "sensor"
+    },
+    {
+     "name": "Inductive sensor 2",
+     "qty": 1,
+     "partNumber": "GX-F8A",
+     "spec": "",
+     "category": "sensor"
+    },
+    {
+     "name": "Inductive sensor 3",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "M5 NPN NO",
+     "category": "sensor"
+    },
+    {
+     "name": "E-stop",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "any NC E-stop, PG7 cable gland",
+     "category": "electronics"
+    },
+    {
+     "name": "Power connector",
+     "qty": 1,
+     "partNumber": "GX16 2-pin",
+     "spec": "male + female",
+     "category": "power"
+    }
+   ],
+   "cad": {
+    "available": true,
+    "format": "STL (printed parts), STEP (mounting plates only), URDF/MuJoCo meshes; no full native CAD found in the repo",
+    "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/tree/main/STL"
+   },
+   "assemblyDocs": "https://docs.source-robotics.com/PAROL-docs/1.1/assets/pdf/PAROL6_building_instructions.pdf",
+   "sources": [
+    {
+     "title": "PAROL6 GitHub README (commit bfa5555, 2026-12-01)",
+     "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm",
+     "supports": [
+      "maker",
+      "license",
+      "dof",
+      "reachMm",
+      "payloadKg",
+      "repeatabilityMm",
+      "weightKg"
+     ]
+    },
+    {
+     "title": "PAROL6 BOM README",
+     "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/tree/main/BOM",
+     "supports": [
+      "bom",
+      "joints.motor",
+      "joints.bearings",
+      "electronics.drivers",
+      "electronics.power"
+     ]
+    },
+    {
+     "title": "PAROL6 firmware motor_init.cpp / constants.h / platformio.ini",
+     "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/tree/main/PAROL6%20control%20board%20main%20software/src",
+     "supports": [
+      "joints.ratio",
+      "electronics.controller",
+      "electronics.software"
+     ]
+    },
+    {
+     "title": "PAROL6 Manual: Specifications",
+     "url": "https://docs.source-robotics.com/PAROL-docs/1.1/03-technical-data/specifications/",
+     "supports": [
+      "reachMm",
+      "payloadKg",
+      "repeatabilityMm",
+      "weightKg",
+      "joints.feedback",
+      "electronics.power",
+      "electronics.controller"
+     ]
+    },
+    {
+     "title": "PAROL6 Manual: Drives, ratios and resolution",
+     "url": "https://docs.source-robotics.com/PAROL-docs/1.1/03-technical-data/drives-and-ratios/",
+     "supports": [
+      "joints.motor",
+      "joints.reduction",
+      "joints.ratio"
+     ]
+    },
+    {
+     "title": "PAROL6 Manual: Homing",
+     "url": "https://docs.source-robotics.com/PAROL-docs/1.1/05-operation/homing/",
+     "supports": [
+      "joints.feedback"
+     ]
+    },
+    {
+     "title": "PAROL6 Manual: Electronics and wiring",
+     "url": "https://docs.source-robotics.com/PAROL-docs/1.1/build/electronics-and-wiring/",
+     "supports": [
+      "joints.feedback"
+     ]
+    },
+    {
+     "title": "PAROL6 Control Board Manual: Technical data",
+     "url": "https://docs.source-robotics.com/PAROL-docs/1.1/board/03-technical-data/",
+     "supports": [
+      "electronics.controller",
+      "electronics.drivers",
+      "electronics.power"
+     ]
+    },
+    {
+     "title": "PAROL6 Manual: Downloads and files",
+     "url": "https://docs.source-robotics.com/PAROL-docs/1.1/cad-files/",
+     "supports": [
+      "cad",
+      "assemblyDocs",
+      "electronics.software"
+     ]
+    },
+    {
+     "title": "PAROL6 Manual: Mechanical assembly",
+     "url": "https://docs.source-robotics.com/PAROL-docs/1.1/build/mechanical-assembly/",
+     "supports": [
+      "assemblyDocs",
+      "joints.bearings"
+     ]
+    },
+    {
+     "title": "PAROL6 Manual: Bill of materials",
+     "url": "https://docs.source-robotics.com/PAROL-docs/1.1/build/bill-of-materials/",
+     "supports": [
+      "bom"
+     ]
+    }
+   ],
+   "unverified": [
+    "joints[J6].bearings",
+    "joints[J1].bearings (which joint uses the AXK3552)",
+    "per-joint split of HR32907J/HR32906J quantities",
+    "which of the three inductive sensor models sits on joints 1, 4 and 6",
+    "bom shaft coupler / tension bearing / inductive sensor 1 and 3 part numbers"
+   ],
+   "notes": "Release V1.1 (2026-11-04), same mechanics and firmware as V1; control board v2.0 or v1.2. Payload: 1 kg near the base, 0.5 kg across the full workspace (reachMm 408 is to the flange; 434 mm to the pneumatic gripper TCP). The repo moved from PCrnjak to the Source-Robotics GitHub org (README links point there). Motor part numbers come from the StepperOnline URLs in the BOM; the motor-to-joint assignment comes from the manual's drives table (65 N·cm on J1/J2, 45 N·cm on J3-J5, 16 N·cm on J6), which matches the BOM quantities and firmware current limits. Gearbox part numbers come from the StepperOnline URL slugs. No brakes, no encoders: position is counted steps since homing. Firmware Joint 1 comment says 'limit_switch_trigger = 0 // temp since sensor is faulty?'.",
+   "aliases": [
+    "PAROL6",
+    "PAROL 6"
+   ]
+  },
+  {
+   "id": "bcn3d-moveo",
+   "name": "BCN3D Moveo",
+   "kind": "open_source",
+   "maker": "BCN3D Technologies (with the Departament d'Ensenyament, Generalitat de Catalunya); based on Andreas Hölldorfer's BetaBots arm",
+   "url": "https://github.com/BCN3D/BCN3D-Moveo",
+   "license": "MIT (LICENSE file, Copyright 2016 BCN3D Technologies)",
+   "dof": 5,
+   "reachMm": null,
+   "payloadKg": null,
+   "repeatabilityMm": null,
+   "weightKg": null,
+   "joints": [
+    {
+     "axis": "J1",
+     "name": "Module 1: base rotary plate",
+     "motor": "NEMA 17 'large', SM42HT47-1684 (1.8°, 1.6 A, 3600 g·cm) - BOM ID 1",
+     "reduction": "T5 timing belt (Breco, 16 mm) from a T5 10-tooth 5 mm-bore pulley (BOM ID 22) to the printed rotary plate",
+     "ratio": null,
+     "feedback": "None listed (no encoders or end-stops in BOM); open-loop steppers",
+     "bearings": "8x 625ZZ (5x16x5) on 5 mm spacers + 2x 608ZZ (8x22x7), 'Sistema rodaments' bearing system with M8x65 pivot"
+    },
+    {
+     "axis": "J2",
+     "name": "Module 2 (two motors)",
+     "motor": "2x NEMA 23 SM57HT112-3004A (112 mm, 8 mm flat shaft, 3 A, 28 kg·cm) - BOM ID 9",
+     "reduction": "T5 belt from 2x T5 14-tooth 8 mm-bore pulleys (BOM ID 21)",
+     "ratio": null,
+     "feedback": "None listed",
+     "bearings": "2x 608ZZ; 6x 624ZZ (4x13x5) in belt tensioners T2M1D/T2M1I"
+    },
+    {
+     "axis": "J3",
+     "name": "Module 3 motor A (geared)",
+     "motor": "NEMA 17 with 5:1 planetary gearbox 17HS19-1684S-PG5 (2 Nm, 1.68 A) - BOM ID 8",
+     "reduction": "5:1 planetary gearbox, then T5 belt from a T5 14-tooth 8 mm-bore pulley (BOM ID 21)",
+     "ratio": null,
+     "feedback": "None listed",
+     "bearings": "Module 3: 3x 624ZZ in tensioner T3M1, 608ZZ x3 (joint split not stated)"
+    },
+    {
+     "axis": "J4",
+     "name": "Module 3 motor B (direct)",
+     "motor": "NEMA 17 34 mm SM42HT33-1334 (1.8°, 1.33 A, 2200 g·cm) - BOM ID 11",
+     "reduction": "Direct drive through a rigid 5-to-8 mm steel coupling (BOM ID 24) and a 42 mm M8 rod",
+     "ratio": null,
+     "feedback": "None listed",
+     "bearings": "608ZZ (shared Module 3 count)"
+    },
+    {
+     "axis": "J5",
+     "name": "Module 4",
+     "motor": "NEMA 14 SM35HT36-1004A (1.8°, 1 A, 1400 g·cm) - BOM ID 10",
+     "reduction": "T5 belt from a T5 10-tooth 5 mm-bore pulley (BOM ID 22)",
+     "ratio": null,
+     "feedback": "None listed",
+     "bearings": "3x 608ZZ; 3x 623ZZ (3x10x4) in tensioner T4M"
+    },
+    {
+     "axis": "Gripper",
+     "name": "Tool: servo gripper",
+     "motor": "Servo motor, 180°, 55 g, 13 kg·cm torque - BOM ID 7",
+     "reduction": "Printed servo gear + idler gear driving two pivot arms",
+     "ratio": null,
+     "feedback": "Hobby servo internal position control",
+     "bearings": null
+    }
+   ],
+   "electronics": {
+    "controller": "Arduino Mega 2560 + RAMPS 1.4",
+    "drivers": "6x TB6560 stepper drivers",
+    "power": "24 V 320 W power supply, plus a 24 V to 12 V converter",
+    "software": "Marlin 1.0.2 fork 'Marlin_BCN3D_Moveo' (MOTHERBOARD 33 = RAMPS 1.3/1.4 EFB, 3 servos, 250000 baud), uploaded with Arduino IDE; driven with G-code from Pronterface"
+   },
+   "bom": [
+    {
+     "name": "Stepper motor NEMA 17 (large)",
+     "qty": 1,
+     "partNumber": "SM42HT47-1684",
+     "spec": "1.8°, 1.6 A, 3600 g·cm",
+     "category": "motor"
+    },
+    {
+     "name": "NEMA 17 stepper with 5:1 planetary gearbox",
+     "qty": 1,
+     "partNumber": "17HS19-1684S-PG5",
+     "spec": "0.35° output step, 2 Nm, 1.68 A",
+     "category": "motor"
+    },
+    {
+     "name": "Stepper motor NEMA 23",
+     "qty": 2,
+     "partNumber": "SM57HT112-3004A",
+     "spec": "112 mm, 8 mm flat shaft, 1.8°, 3 A, 28 kg·cm",
+     "category": "motor"
+    },
+    {
+     "name": "Stepper motor NEMA 14",
+     "qty": 1,
+     "partNumber": "SM35HT36-1004A",
+     "spec": "1.8°, 1 A, 1400 g·cm",
+     "category": "motor"
+    },
+    {
+     "name": "Stepper motor NEMA 17 (34 mm)",
+     "qty": 1,
+     "partNumber": "SM42HT33-1334",
+     "spec": "1.8°, 1.33 A, 2200 g·cm",
+     "category": "motor"
+    },
+    {
+     "name": "Servo motor",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "180°, 55 g, 13 kg·cm",
+     "category": "motor"
+    },
+    {
+     "name": "Timing belt",
+     "qty": 1,
+     "partNumber": "Breco T5",
+     "spec": "16 mm wide, 1.8 m",
+     "category": "belt"
+    },
+    {
+     "name": "Pulley T5 14T",
+     "qty": 3,
+     "partNumber": "",
+     "spec": "8 mm bore, 17 mm wide",
+     "category": "belt"
+    },
+    {
+     "name": "Pulley T5 10T",
+     "qty": 2,
+     "partNumber": "",
+     "spec": "5 mm bore, 17 mm wide",
+     "category": "belt"
+    },
+    {
+     "name": "Rigid coupling",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "steel, 5 to 8 mm",
+     "category": "structure"
+    },
+    {
+     "name": "Ball bearing",
+     "qty": 10,
+     "partNumber": "608ZZ",
+     "spec": "8x22x7 mm",
+     "category": "bearing"
+    },
+    {
+     "name": "Ball bearing",
+     "qty": 8,
+     "partNumber": "625ZZ",
+     "spec": "5x16x5 mm",
+     "category": "bearing"
+    },
+    {
+     "name": "Ball bearing",
+     "qty": 9,
+     "partNumber": "624ZZ",
+     "spec": "4x13x5 mm",
+     "category": "bearing"
+    },
+    {
+     "name": "Ball bearing",
+     "qty": 3,
+     "partNumber": "623ZZ",
+     "spec": "3x10x4 mm",
+     "category": "bearing"
+    },
+    {
+     "name": "Self-lubricating bushing",
+     "qty": 8,
+     "partNumber": "",
+     "spec": "5x8x10 mm",
+     "category": "bearing"
+    },
+    {
+     "name": "Self-lubricating bushing",
+     "qty": 2,
+     "partNumber": "",
+     "spec": "8x12x20 mm",
+     "category": "bearing"
+    },
+    {
+     "name": "Chrome steel smooth bar",
+     "qty": 3,
+     "partNumber": "",
+     "spec": "134 mm, 114 mm, 80 mm (one each)",
+     "category": "structure"
+    },
+    {
+     "name": "Threaded rod M8",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "42 mm",
+     "category": "structure"
+    },
+    {
+     "name": "Arduino Mega 2560",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "",
+     "category": "electronics"
+    },
+    {
+     "name": "RAMPS",
+     "qty": 1,
+     "partNumber": "RAMPS V1.4",
+     "spec": "",
+     "category": "electronics"
+    },
+    {
+     "name": "Stepper driver",
+     "qty": 6,
+     "partNumber": "TB6560",
+     "spec": "",
+     "category": "electronics"
+    },
+    {
+     "name": "Power supply",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "24 V, 320 W",
+     "category": "power"
+    },
+    {
+     "name": "Power converter",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "24 V to 12 V",
+     "category": "power"
+    },
+    {
+     "name": "Axial fan",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "24 V DC 80x80 mm",
+     "category": "electronics"
+    },
+    {
+     "name": "Axial fan",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "24 V DC 50x50 mm",
+     "category": "electronics"
+    },
+    {
+     "name": "Wood base",
+     "qty": 1,
+     "partNumber": "",
+     "spec": "550x550x16 mm",
+     "category": "structure"
+    }
+   ],
+   "cad": {
+    "available": true,
+    "format": "SolidWorks (.SLDPRT/.SLDASM, top assembly 'BCN3D Moveo assembly.SLDASM') + STL",
+    "url": "https://github.com/BCN3D/BCN3D-Moveo/tree/master/CAD%20files"
+   },
+   "assemblyDocs": "https://github.com/BCN3D/BCN3D-Moveo/blob/master/USER%20MANUAL/User%20Manual%20BCN3D%20Moveo.pdf",
+   "sources": [
+    {
+     "title": "BCN3D-Moveo README and LICENSE (commit 0866a92, 2016-10-03)",
+     "url": "https://github.com/BCN3D/BCN3D-Moveo",
+     "supports": [
+      "maker",
+      "license",
+      "cad",
+      "assemblyDocs"
+     ]
+    },
+    {
+     "title": "BCN3D Moveo BOM (PDF)",
+     "url": "https://github.com/BCN3D/BCN3D-Moveo/blob/master/BOM/BCN3D%20Moveo%20BOM.pdf",
+     "supports": [
+      "bom",
+      "joints.motor",
+      "electronics.controller",
+      "electronics.drivers",
+      "electronics.power"
+     ]
+    },
+    {
+     "title": "User Manual BCN3D Moveo (PDF, assembly + firmware + use)",
+     "url": "https://github.com/BCN3D/BCN3D-Moveo/blob/master/USER%20MANUAL/User%20Manual%20BCN3D%20Moveo.pdf",
+     "supports": [
+      "dof",
+      "joints.name",
+      "joints.motor",
+      "joints.reduction",
+      "joints.bearings",
+      "electronics.software"
+     ]
+    },
+    {
+     "title": "Marlin_BCN3D_Moveo Configuration.h / boards.h / Marlin_main.cpp",
+     "url": "https://github.com/BCN3D/BCN3D-Moveo/tree/master/FIRMWARE/Marlin_BCN3D_Moveo",
+     "supports": [
+      "electronics.software",
+      "electronics.controller"
+     ]
+    },
+    {
+     "title": "BCN3D blog: BCN3D MOVEO, a fully Open Source 3D printed robot arm (2016-07-28)",
+     "url": "https://www.bcn3d.com/bcn3d-moveo-the-future-of-learning-robotic-arm/",
+     "supports": [
+      "maker"
+     ]
+    }
+   ],
+   "unverified": [
+    "reachMm",
+    "payloadKg",
+    "repeatabilityMm",
+    "weightKg",
+    "joints.ratio (all; printed driven-pulley tooth counts not stated)",
+    "joints[J2].name/J3/J4 functional names (shoulder/elbow/wrist roll): the manual only names modules",
+    "which Module 3 motor is the elbow and which is the wrist roll",
+    "per-joint split of Module 3 608ZZ bearings",
+    "joints.feedback (no end-stops listed; firmware keeps Marlin endstop code but none are in the BOM)",
+    "PSU and driver part numbers beyond 'TB6560' and '24V 320W'"
+   ],
+   "notes": "Repo last commit 2016-10-03; not commercialized. DOF 5 from the manual's statement that Pronterface shows '3 of the 5 axis'; plus a servo gripper. Joint labels J1-J5 here follow assembly modules (Module 1 base, Module 2 two NEMA 23, Module 3 two NEMA 17, Module 4 NEMA 14 + tool); the manual gives no joint names or ratios. Firmware is stock Marlin 1.0.2 configured as a 3D printer (X/Y/Z/E steps-per-unit {128.5, 45.5, 206.8019, 836}, EXTRUDERS 1, NUM_SERVOS 3); how 5 stepper joints map onto RAMPS channels is not documented in the repo. BOM gives the belt as a single 1.8 m length of Breco T5 16 mm cut to size. The 'TB6560' driver count is 6 in the BOM. Fastener list (M3-M8) omitted.",
+   "aliases": [
+    "BCN3D Moveo",
+    "Moveo"
+   ]
+  },
+  {
+   "id": "ar4",
+   "name": "AR4",
+   "kind": "open_source",
+   "maker": "Annin Robotics (Chris Annin)",
+   "url": "https://www.anninrobotics.com",
+   "license": null,
+   "dof": 6,
+   "reachMm": null,
+   "payloadKg": null,
+   "repeatabilityMm": 0.2,
+   "weightKg": null,
+   "joints": [
+    {
+     "axis": "J1",
+     "name": "Base rotation",
+     "motor": null,
+     "reduction": null,
+     "ratio": null,
+     "feedback": "incremental quadrature encoder read by Teensy + limit switch (MK1-MK3 firmware); MK5: Hall-effect calibration sensor, motor-integrated encoder",
+     "bearings": null,
+     "limitsDeg": [
+      -170,
+      170
+     ]
+    },
+    {
+     "axis": "J2",
+     "name": "Shoulder",
+     "motor": null,
+     "reduction": null,
+     "ratio": null,
+     "feedback": "encoder + limit switch (MK1-MK3); MK5: Hall-effect sensor",
+     "bearings": null,
+     "limitsDeg": [
+      -42,
+      90
+     ]
+    },
+    {
+     "axis": "J3",
+     "name": "Elbow",
+     "motor": null,
+     "reduction": null,
+     "ratio": null,
+     "feedback": "encoder + limit switch (MK1-MK3); MK5: Hall-effect sensor",
+     "bearings": null,
+     "limitsDeg": [
+      -89,
+      52
+     ]
+    },
+    {
+     "axis": "J4",
+     "name": "Forearm roll",
+     "motor": null,
+     "reduction": null,
+     "ratio": null,
+     "feedback": "encoder + limit switch (MK1-MK3); MK5: microswitch",
+     "bearings": null,
+     "limitsDeg": [
+      -180,
+      180
+     ]
+    },
+    {
+     "axis": "J5",
+     "name": "Wrist pitch",
+     "motor": null,
+     "reduction": null,
+     "ratio": null,
+     "feedback": "encoder + limit switch (MK1-MK3); MK5: microswitch",
+     "bearings": null,
+     "limitsDeg": [
+      -105,
+      105
+     ]
+    },
+    {
+     "axis": "J6",
+     "name": "Wrist roll",
+     "motor": null,
+     "reduction": null,
+     "ratio": null,
+     "feedback": "encoder + limit switch (MK1-MK3); MK5: microswitch",
+     "bearings": null,
+     "limitsDeg": [
+      -180,
+      180
+     ]
+    }
+   ],
+   "electronics": {
+    "controller": "Teensy (main) + Arduino Nano (MK1-MK3, per ROS driver firmware); Teensy 4.1 (MK5, per Circuitrocks)",
+    "drivers": "MK1: DM542T (J4: DM320T); MK2/MK3: DM320T / DM332T (joint split not stated in fetched sources)",
+    "power": "max 8.25 A / 198 W (OSE wiki, version unstated); supply model and voltage not confirmed",
+    "software": "Official AR4 Control Software (anninrobotics.com/downloads); third-party ROS 2 driver ycheng517/ar4_ros_driver (MIT, MoveIt/Gazebo, supports MK1-MK3); RoboDK support"
+   },
+   "bom": [
+    {
+     "name": "Stepper driver",
+     "qty": null,
+     "partNumber": "DM542T",
+     "spec": "MK1, all joints except J4 (per firmware comments)",
+     "category": "electronics"
+    },
+    {
+     "name": "Stepper driver",
+     "qty": null,
+     "partNumber": "DM320T",
+     "spec": "MK1 J4; MK2/MK3 (with DM332T)",
+     "category": "electronics"
+    },
+    {
+     "name": "Stepper driver",
+     "qty": null,
+     "partNumber": "DM332T",
+     "spec": "MK2/MK3",
+     "category": "electronics"
+    },
+    {
+     "name": "Main microcontroller",
+     "qty": 1,
+     "partNumber": "Teensy 4.1",
+     "spec": "Teensy 4.1 named for MK5; MK1-MK3 firmware targets a Teensy (model not stated in fetched file)",
+     "category": "electronics"
+    },
+    {
+     "name": "Auxiliary microcontroller",
+     "qty": 1,
+     "partNumber": "Arduino Nano",
+     "spec": "MK1-MK3 (gripper/IO per ROS driver)",
+     "category": "electronics"
+    },
+    {
+     "name": "Joint encoders",
+     "qty": 6,
+     "partNumber": null,
+     "spec": "quadrature, read on Teensy pins 14-25; MK5 motors have integrated encoders",
+     "category": "sensor"
+    },
+    {
+     "name": "Joint limit / calibration switches",
+     "qty": 6,
+     "partNumber": null,
+     "spec": "MK1-MK3: 6 limit inputs; MK5: Hall sensors J1-J3, microswitches J4-J6",
+     "category": "sensor"
+    }
+   ],
+   "cad": {
+    "available": null,
+    "format": null,
+    "url": null
+   },
+   "assemblyDocs": null,
+   "sources": [
+    {
+     "title": "ycheng517/ar4_ros_driver README",
+     "url": "https://github.com/ycheng517/ar4_ros_driver",
+     "supports": [
+      "maker",
+      "versions MK1/MK2/MK3",
+      "electronics.controller (Teensy + Arduino Nano)",
+      "electronics.software"
+     ]
+    },
+    {
+     "title": "ar4_ros_driver AR4_teensy.ino firmware v2.1.0",
+     "url": "https://github.com/ycheng517/ar4_ros_driver/blob/main/annin_ar4_firmware/AR4_teensy/AR4_teensy.ino",
+     "supports": [
+      "joints.feedback",
+      "joints.limitsDeg",
+      "electronics.drivers",
+      "motor steps/deg per MK"
+     ]
+    },
+    {
+     "title": "ar4_ros_driver annin_ar4_description/config/mk3.yaml",
+     "url": "https://github.com/ycheng517/ar4_ros_driver/blob/main/annin_ar4_description/config/mk3.yaml",
+     "supports": [
+      "joints.limitsDeg (MK3)"
+     ]
+    },
+    {
+     "title": "Open Source Ecology wiki: AR4 Robot Arm",
+     "url": "https://wiki.opensourceecology.org/wiki/AR4_Robot_Arm",
+     "supports": [
+      "repeatabilityMm",
+      "reach 629 mm (conflict)",
+      "payload 1.9 kg (conflict)",
+      "weight 12.25 kg (conflict)",
+      "electronics.power"
+     ]
+    },
+    {
+     "title": "RoboDK robot library: Annin Robotics AR4",
+     "url": "https://robodk.com/robot/Annin-Robotics/AR4",
+     "supports": [
+      "repeatabilityMm",
+      "reach 600 mm (conflict)",
+      "payload 1.0 kg (conflict)",
+      "weight 10 kg (conflict)"
+     ]
+    },
+    {
+     "title": "Circuitrocks blog on AR4 Mark 5",
+     "url": "https://blog.circuit.rocks/?p=6520",
+     "supports": [
+      "MK5 is final revision",
+      "Teensy 4.1",
+      "Hall sensors J1-J3, microswitches J4-J6",
+      "integrated motor encoders"
+     ]
+    },
+    {
+     "title": "makiuto blog: AR4 6 Axis Robot Arm",
+     "url": "https://makiuto.github.io/p/ar4-6-axis-robot-arm.html",
+     "supports": [
+      "downloads location",
+      "RoboDK support",
+      "motor package sold by StepperOnline"
+     ]
+    }
+   ],
+   "unverified": [
+    "license",
+    "reachMm",
+    "payloadKg",
+    "weightKg",
+    "joints[*].motor",
+    "joints[*].reduction",
+    "joints[*].ratio",
+    "joints[*].bearings",
+    "electronics.power (PSU model, voltage)",
+    "bom motors/gearboxes/belts/bearings/PSU",
+    "bom driver quantities",
+    "cad",
+    "assemblyDocs",
+    "Teensy model for MK1-MK3"
+   ],
+   "notes": "Official anninrobotics.com returned a bot check / HTTP 429 and StepperOnline product pages returned 403, so the official manual, BOM, CAD and motor kit lists could NOT be read; the Scribd manual copy returned 410 and the OSE-linked Google Drive manual 404. Everything here comes from secondary sources. Versions: firmware data covers MK1, MK2 and MK3; MK3 doubles motor steps/deg vs MK2 (DIP-switch microstep change) and widens J4/J6 limits from +/-165 and +/-155 deg to +/-180 deg. MK5 (Circuitrocks, 14 Jun 2026) is the final revision: Teensy 4.1, Hall sensors on J1-J3, microswitches on J4-J6, motors with integrated encoders. Spec conflicts (version unstated in both): reach 629 mm vs 600 mm, payload 1.9 kg vs 1.0 kg, weight 12.25 kg (aluminium) vs 10 kg; both give 0.2 mm repeatability. OSE: max power 8.25 A / 198 W; cost about $1,791. Firmware motor steps/deg MK3: J1 88.89, J2 111.11, J3 111.11, J4 99.56, J5 43.72, J6 44.44 (MK1/MK2 half of these, J4 42.73 MK1 / 49.78 MK2); comment says encoder 4000 steps/rev. Gear ratios were not derived because microstepping is not stated.",
+   "aliases": [
+    "AR4",
+    "Annin AR4"
+   ],
+   "leads": "UNFETCHED LEADS (search-result snippets only, do not treat as verified): StepperOnline AR4 kits list J1 17HS15-1684D-EG10-AR4 / HG10, J3 17HS15-1684D-EG50-AR4 / HG50 (50:1 planetary, 1000 PPR magnetic encoder), J2 23HS22-series, J4 11HS20-0674D-PG14-AR4, J5 17LS19-series, PSU LYD2409000, drivers DM332T (J1-J3) and DM320T (J4-J6). Confirm these against the official AR4 manual before use."
+  },
+  {
+   "id": "ur5e",
+   "name": "UR5e",
+   "kind": "industrial",
+   "maker": "Universal Robots",
+   "url": "https://www.universal-robots.com/media/1829346/11_2023_collective_data-sheet.pdf",
+   "dof": 6,
+   "reachMm": 850,
+   "payloadKg": 5,
+   "repeatabilityMm": 0.03,
+   "weightKg": 20.6,
+   "joints": [
+    {
+     "axis": "J1",
+     "name": "Base",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "Motor encoder plus a separate joint (output) encoder read from a magnetic ring by a readhead (per UR error codes C75/C85)",
+     "brake": "Yes - joint brake released at start-up (UR error C57 'Brake release failure'; manuals list a 'Safe Brake System')",
+     "bearings": "",
+     "rangeDeg": 360,
+     "maxSpeedDegS": 180
+    },
+    {
+     "axis": "J2",
+     "name": "Shoulder",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "Motor encoder plus a separate joint (output) encoder read from a magnetic ring by a readhead (per UR error codes C75/C85)",
+     "brake": "Yes - joint brake released at start-up (UR error C57 'Brake release failure'; manuals list a 'Safe Brake System')",
+     "bearings": "",
+     "rangeDeg": 360,
+     "maxSpeedDegS": 180
+    },
+    {
+     "axis": "J3",
+     "name": "Elbow",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "Motor encoder plus a separate joint (output) encoder read from a magnetic ring by a readhead (per UR error codes C75/C85)",
+     "brake": "Yes - joint brake released at start-up (UR error C57 'Brake release failure'; manuals list a 'Safe Brake System')",
+     "bearings": "",
+     "rangeDeg": 360,
+     "maxSpeedDegS": 180
+    },
+    {
+     "axis": "J4",
+     "name": "Wrist 1",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "Motor encoder plus a separate joint (output) encoder read from a magnetic ring by a readhead (per UR error codes C75/C85)",
+     "brake": "Yes - joint brake released at start-up (UR error C57 'Brake release failure'; manuals list a 'Safe Brake System')",
+     "bearings": "",
+     "rangeDeg": 360,
+     "maxSpeedDegS": 180
+    },
+    {
+     "axis": "J5",
+     "name": "Wrist 2",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "Motor encoder plus a separate joint (output) encoder read from a magnetic ring by a readhead (per UR error codes C75/C85)",
+     "brake": "Yes - joint brake released at start-up (UR error C57 'Brake release failure'; manuals list a 'Safe Brake System')",
+     "bearings": "",
+     "rangeDeg": 360,
+     "maxSpeedDegS": 180
+    },
+    {
+     "axis": "J6",
+     "name": "Wrist 3",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "Motor encoder plus a separate joint (output) encoder read from a magnetic ring by a readhead (per UR error codes C75/C85)",
+     "brake": "Yes - joint brake released at start-up (UR error C57 'Brake release failure'; manuals list a 'Safe Brake System')",
+     "bearings": "",
+     "rangeDeg": 360,
+     "maxSpeedDegS": 180
+    }
+   ],
+   "electronics": {
+    "controller": "e-Series Control Box (CB 5.5 with PolyScope 5 / CB 5.6 with PolyScope X; OEM 5.5/5.6 variants)",
+    "drivers": "",
+    "power": "Control box 100-240 VAC, 47-440 Hz; arm power consumption max 570 W, moderate settings 200 W",
+    "software": "PolyScope (12 inch teach pendant touchscreen)"
+   },
+   "mounting": "Any orientation",
+   "ipRating": "Arm IP54; control box IP44",
+   "extra": {
+    "footprintMm": "Ø 149",
+    "maxTcpSpeedMS": 4,
+    "materials": "Aluminium, Plastic, Steel",
+    "toolFlange": "EN ISO-9409-1-50-4-M6, M8 8-pin tool connector",
+    "armCableM": 6,
+    "ambientC": "0-50"
+   },
+   "bom": [],
+   "cad": {
+    "available": null,
+    "format": "",
+    "url": ""
+   },
+   "assemblyDocs": "UR publishes an e-Series Joint Replacement Manual and Service Manual on universal-robots.com (procedures, not internals)",
+   "sources": [
+    {
+     "title": "Universal Robots collective data sheet (Dec 2024)",
+     "url": "https://www.universal-robots.com/media/1829346/11_2023_collective_data-sheet.pdf",
+     "supports": [
+      "reachMm",
+      "payloadKg",
+      "repeatabilityMm",
+      "weightKg",
+      "dof",
+      "joints.rangeDeg",
+      "joints.maxSpeedDegS",
+      "mounting",
+      "ipRating",
+      "electronics.controller",
+      "electronics.power",
+      "electronics.software",
+      "extra"
+     ]
+    },
+    {
+     "title": "UR error code C75 Joint encoder error",
+     "url": "https://www.universal-robots.com/manuals/EN/HTML/SW5_24/Content/prod-err-codes/topics/CODE_75.html",
+     "supports": [
+      "joints.feedback"
+     ]
+    },
+    {
+     "title": "UR error code C85 Motor encoder error",
+     "url": "https://www.universal-robots.com/manuals/EN/HTML/SW5_23/Content/prod-err-codes/topics/CODE_85.html",
+     "supports": [
+      "joints.feedback"
+     ]
+    },
+    {
+     "title": "UR error code C57 Brake release failure",
+     "url": "https://www.universal-robots.com/manuals/EN/HTML/SW5_24/Content/prod-err-codes/topics/CODE_57.html",
+     "supports": [
+      "joints.brake"
+     ]
+    },
+    {
+     "title": "UR e-Series Joint Replacement Manual (replacing parts)",
+     "url": "https://www.universal-robots.com/manuals/EN/HTML/SW10_12_1/Content/prod-joint_replace/e-series/replacing_parts.htm",
+     "supports": [
+      "assemblyDocs"
+     ]
+    }
+   ],
+   "unverified": [
+    "joints.motor (frameless motor claim: source 403)",
+    "joints.reduction (strain wave/harmonic not confirmed by a fetched UR source)",
+    "joints.ratio",
+    "joints.bearings",
+    "electronics.drivers",
+    "bom",
+    "cad",
+    "colors"
+   ],
+   "notes": "Spec values from UR's collective data sheet (copyright 2024, published Dec 2024). rangeDeg 360 means ±360°. UR does not publish motor type, gear type/ratio or bearings in the documents fetched. A 2014 Kollmorgen case study (UR5/UR10, pre-e-Series) reportedly says UR joints use Kollmorgen KBM frameless motors with the gear carrying the rotor, but the page returned 403 and could not be read, so it is not used. UR holds patents on a strain wave gear and a joint brake, but patents do not prove what ships. Encoder resolution is not published (forum statement, not used). Control box: CB 5.5 (PolyScope 5) or CB 5.6 (PolyScope X), IP44, 100-240 VAC 47-440 Hz, 1500 W PSU output; OEM box IP20 with AC or 24-48 VDC."
+  },
+  {
+   "id": "ur10e",
+   "name": "UR10e",
+   "kind": "industrial",
+   "maker": "Universal Robots",
+   "url": "https://www.universal-robots.com/media/1829346/11_2023_collective_data-sheet.pdf",
+   "dof": 6,
+   "reachMm": 1300,
+   "payloadKg": 12.5,
+   "repeatabilityMm": 0.05,
+   "weightKg": 33.5,
+   "joints": [
+    {
+     "axis": "J1",
+     "name": "Base",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "Motor encoder plus a separate joint (output) encoder read from a magnetic ring by a readhead (per UR error codes C75/C85)",
+     "brake": "Yes - joint brake released at start-up (UR error C57 'Brake release failure'; manuals list a 'Safe Brake System')",
+     "bearings": "",
+     "rangeDeg": 360,
+     "maxSpeedDegS": 120
+    },
+    {
+     "axis": "J2",
+     "name": "Shoulder",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "Motor encoder plus a separate joint (output) encoder read from a magnetic ring by a readhead (per UR error codes C75/C85)",
+     "brake": "Yes - joint brake released at start-up (UR error C57 'Brake release failure'; manuals list a 'Safe Brake System')",
+     "bearings": "",
+     "rangeDeg": 360,
+     "maxSpeedDegS": 120
+    },
+    {
+     "axis": "J3",
+     "name": "Elbow",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "Motor encoder plus a separate joint (output) encoder read from a magnetic ring by a readhead (per UR error codes C75/C85)",
+     "brake": "Yes - joint brake released at start-up (UR error C57 'Brake release failure'; manuals list a 'Safe Brake System')",
+     "bearings": "",
+     "rangeDeg": 360,
+     "maxSpeedDegS": 180
+    },
+    {
+     "axis": "J4",
+     "name": "Wrist 1",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "Motor encoder plus a separate joint (output) encoder read from a magnetic ring by a readhead (per UR error codes C75/C85)",
+     "brake": "Yes - joint brake released at start-up (UR error C57 'Brake release failure'; manuals list a 'Safe Brake System')",
+     "bearings": "",
+     "rangeDeg": 360,
+     "maxSpeedDegS": 180
+    },
+    {
+     "axis": "J5",
+     "name": "Wrist 2",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "Motor encoder plus a separate joint (output) encoder read from a magnetic ring by a readhead (per UR error codes C75/C85)",
+     "brake": "Yes - joint brake released at start-up (UR error C57 'Brake release failure'; manuals list a 'Safe Brake System')",
+     "bearings": "",
+     "rangeDeg": 360,
+     "maxSpeedDegS": 180
+    },
+    {
+     "axis": "J6",
+     "name": "Wrist 3",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "Motor encoder plus a separate joint (output) encoder read from a magnetic ring by a readhead (per UR error codes C75/C85)",
+     "brake": "Yes - joint brake released at start-up (UR error C57 'Brake release failure'; manuals list a 'Safe Brake System')",
+     "bearings": "",
+     "rangeDeg": 360,
+     "maxSpeedDegS": 180
+    }
+   ],
+   "electronics": {
+    "controller": "e-Series Control Box (CB 5.5 with PolyScope 5 / CB 5.6 with PolyScope X; OEM 5.5/5.6 variants)",
+    "drivers": "",
+    "power": "Control box 100-240 VAC, 47-440 Hz; arm power consumption max 615 W, moderate settings 350 W",
+    "software": "PolyScope (12 inch teach pendant touchscreen)"
+   },
+   "mounting": "Any orientation",
+   "ipRating": "Arm IP54; control box IP44",
+   "extra": {
+    "footprintMm": "Ø 190",
+    "maxTcpSpeedMS": 4,
+    "materials": "Aluminium, Plastic, Steel",
+    "toolFlange": "EN ISO-9409-1-50-4-M6, M8 8-pin tool connector",
+    "armCableM": 6,
+    "ambientC": "0-50"
+   },
+   "bom": [],
+   "cad": {
+    "available": null,
+    "format": "",
+    "url": ""
+   },
+   "assemblyDocs": "UR publishes an e-Series Joint Replacement Manual and Service Manual on universal-robots.com (procedures, not internals)",
+   "sources": [
+    {
+     "title": "Universal Robots collective data sheet (Dec 2024)",
+     "url": "https://www.universal-robots.com/media/1829346/11_2023_collective_data-sheet.pdf",
+     "supports": [
+      "reachMm",
+      "payloadKg",
+      "repeatabilityMm",
+      "weightKg",
+      "dof",
+      "joints.rangeDeg",
+      "joints.maxSpeedDegS",
+      "mounting",
+      "ipRating",
+      "electronics.controller",
+      "electronics.power",
+      "electronics.software",
+      "extra"
+     ]
+    },
+    {
+     "title": "UR error code C75 Joint encoder error",
+     "url": "https://www.universal-robots.com/manuals/EN/HTML/SW5_24/Content/prod-err-codes/topics/CODE_75.html",
+     "supports": [
+      "joints.feedback"
+     ]
+    },
+    {
+     "title": "UR error code C85 Motor encoder error",
+     "url": "https://www.universal-robots.com/manuals/EN/HTML/SW5_23/Content/prod-err-codes/topics/CODE_85.html",
+     "supports": [
+      "joints.feedback"
+     ]
+    },
+    {
+     "title": "UR error code C57 Brake release failure",
+     "url": "https://www.universal-robots.com/manuals/EN/HTML/SW5_24/Content/prod-err-codes/topics/CODE_57.html",
+     "supports": [
+      "joints.brake"
+     ]
+    },
+    {
+     "title": "UR e-Series Joint Replacement Manual (replacing parts)",
+     "url": "https://www.universal-robots.com/manuals/EN/HTML/SW10_12_1/Content/prod-joint_replace/e-series/replacing_parts.htm",
+     "supports": [
+      "assemblyDocs"
+     ]
+    }
+   ],
+   "unverified": [
+    "joints.motor (frameless motor claim: source 403)",
+    "joints.reduction (strain wave/harmonic not confirmed by a fetched UR source)",
+    "joints.ratio",
+    "joints.bearings",
+    "electronics.drivers",
+    "bom",
+    "cad",
+    "colors"
+   ],
+   "notes": "Spec values from UR's collective data sheet (copyright 2024, published Dec 2024). rangeDeg 360 means ±360°. UR does not publish motor type, gear type/ratio or bearings in the documents fetched. A 2014 Kollmorgen case study (UR5/UR10, pre-e-Series) reportedly says UR joints use Kollmorgen KBM frameless motors with the gear carrying the rotor, but the page returned 403 and could not be read, so it is not used. UR holds patents on a strain wave gear and a joint brake, but patents do not prove what ships. Encoder resolution is not published (forum statement, not used). Control box: CB 5.5 (PolyScope 5) or CB 5.6 (PolyScope X), IP44, 100-240 VAC 47-440 Hz, 1500 W PSU output; OEM box IP20 with AC or 24-48 VDC."
+  },
+  {
+   "id": "kr6-r900-sixx",
+   "name": "KUKA KR 6 R900 sixx (KR AGILUS)",
+   "kind": "industrial",
+   "maker": "KUKA",
+   "url": "https://technologie.fsv.cvut.cz/aitom/podklady/vr/files/2/1-ff325a862fc7445d3941096e5214e79e.pdf",
+   "dof": 6,
+   "reachMm": null,
+   "payloadKg": 6,
+   "repeatabilityMm": 0.03,
+   "weightKg": 52,
+   "joints": [
+    {
+     "axis": "A1",
+     "name": "Rotating column (A1)",
+     "motor": "Electric motor (type not stated)",
+     "reduction": "Gear unit (type not stated)",
+     "ratio": null,
+     "feedback": "Resolver via RDC (Resolver Digital Converter) box integrated in robot",
+     "brake": "Yes - 'Each axis is fitted with a brake'",
+     "bearings": "",
+     "rangeDeg": "±170",
+     "maxSpeedDegS": 360
+    },
+    {
+     "axis": "A2",
+     "name": "Link arm (A2)",
+     "motor": "Electric motor (type not stated)",
+     "reduction": "Gear unit (type not stated)",
+     "ratio": null,
+     "feedback": "Resolver via RDC (Resolver Digital Converter) box integrated in robot",
+     "brake": "Yes - 'Each axis is fitted with a brake'",
+     "bearings": "",
+     "rangeDeg": "+45 to -190",
+     "maxSpeedDegS": 300
+    },
+    {
+     "axis": "A3",
+     "name": "Arm (A3)",
+     "motor": "Electric motor (type not stated)",
+     "reduction": "Gear unit (type not stated)",
+     "ratio": null,
+     "feedback": "Resolver via RDC (Resolver Digital Converter) box integrated in robot",
+     "brake": "Yes - 'Each axis is fitted with a brake'",
+     "bearings": "",
+     "rangeDeg": "+156 to -120",
+     "maxSpeedDegS": 360
+    },
+    {
+     "axis": "A4",
+     "name": "In-line wrist A4",
+     "motor": "Electric motor (type not stated)",
+     "reduction": "Gear unit (type not stated)",
+     "ratio": null,
+     "feedback": "Resolver via RDC (Resolver Digital Converter) box integrated in robot",
+     "brake": "Yes - 'Each axis is fitted with a brake'",
+     "bearings": "",
+     "rangeDeg": "±185",
+     "maxSpeedDegS": 381
+    },
+    {
+     "axis": "A5",
+     "name": "In-line wrist A5",
+     "motor": "Electric motor (type not stated)",
+     "reduction": "Gear unit (type not stated)",
+     "ratio": null,
+     "feedback": "Resolver via RDC (Resolver Digital Converter) box integrated in robot",
+     "brake": "Yes - 'Each axis is fitted with a brake'",
+     "bearings": "",
+     "rangeDeg": "±120",
+     "maxSpeedDegS": 388
+    },
+    {
+     "axis": "A6",
+     "name": "In-line wrist A6",
+     "motor": "Electric motor (type not stated)",
+     "reduction": "Gear unit (type not stated)",
+     "ratio": null,
+     "feedback": "Resolver via RDC (Resolver Digital Converter) box integrated in robot",
+     "brake": "Yes - 'Each axis is fitted with a brake'",
+     "bearings": "",
+     "rangeDeg": "±350",
+     "maxSpeedDegS": 615
+    }
+   ],
+   "electronics": {
+    "controller": "KR C4 compact",
+    "drivers": "",
+    "power": "",
+    "software": "KUKA System Software (KSS) - not stated in fetched spec"
+   },
+   "mounting": "Floor, wall (W variant), ceiling (C variant)",
+   "ipRating": "IP54 (robot and in-line wrist)",
+   "extra": {
+    "ratedPayloadKg": 3,
+    "maxPayloadKg": 6,
+    "footprintMm": "320 x 320",
+    "colors": "Base and link-arm covers black RAL 9011; moving parts KUKA orange 2567",
+    "structure": "6-axis jointed-arm, cast light alloy; 3-axis in-line wrist with three 5/2-way solenoid valves and CAT5 cable",
+    "ambientC": "+5 to +45",
+    "standardCableM": 4
+   },
+   "bom": [],
+   "cad": {
+    "available": null,
+    "format": "",
+    "url": ""
+   },
+   "assemblyDocs": "",
+   "sources": [
+    {
+     "title": "KUKA Specification KR AGILUS sixx V12 (26.03.2015), copy hosted by CTU Prague",
+     "url": "https://technologie.fsv.cvut.cz/aitom/podklady/vr/files/2/1-ff325a862fc7445d3941096e5214e79e.pdf",
+     "supports": [
+      "dof",
+      "payloadKg",
+      "repeatabilityMm",
+      "weightKg",
+      "joints",
+      "electronics.controller",
+      "mounting",
+      "ipRating",
+      "extra"
+     ]
+    },
+    {
+     "title": "KUKA KR AGILUS product page (current -2 generation)",
+     "url": "https://www.kuka.com/en-de/products/robotics-systems/industrial-robots/kr-agilus",
+     "supports": [
+      "notes (successor KR 10 R1100-2: 11 kg, 1101 mm, IP65/IP67, KR C5 micro-2)"
+     ]
+    }
+   ],
+   "unverified": [
+    "reachMm (only in a working-envelope drawing that did not extract)",
+    "joints.motor type",
+    "joints.reduction type",
+    "joints.ratio",
+    "joints.bearings",
+    "electronics.drivers",
+    "electronics.power",
+    "electronics.software",
+    "bom",
+    "cad"
+   ],
+   "notes": "Discontinued sixx generation; data from KUKA's 2015 specification (official document, third-party host). payloadKg is max payload; rated payload in extra. Axis ranges are software-limited; speeds with rated payload; rangeDeg holds text ranges where asymmetric. Current successor KR 6 R900-2 is listed on kuka.com at 6 kg, 901 mm."
+  },
+  {
+   "id": "kr10-r1100-sixx",
+   "name": "KUKA KR 10 R1100 sixx (KR AGILUS)",
+   "kind": "industrial",
+   "maker": "KUKA",
+   "url": "https://technologie.fsv.cvut.cz/aitom/podklady/vr/files/2/1-ff325a862fc7445d3941096e5214e79e.pdf",
+   "dof": 6,
+   "reachMm": null,
+   "payloadKg": 10,
+   "repeatabilityMm": 0.03,
+   "weightKg": 55,
+   "joints": [
+    {
+     "axis": "A1",
+     "name": "Rotating column (A1)",
+     "motor": "Electric motor (type not stated)",
+     "reduction": "Gear unit (type not stated)",
+     "ratio": null,
+     "feedback": "Resolver via RDC (Resolver Digital Converter) box integrated in robot",
+     "brake": "Yes - 'Each axis is fitted with a brake'",
+     "bearings": "",
+     "rangeDeg": "±170",
+     "maxSpeedDegS": 300
+    },
+    {
+     "axis": "A2",
+     "name": "Link arm (A2)",
+     "motor": "Electric motor (type not stated)",
+     "reduction": "Gear unit (type not stated)",
+     "ratio": null,
+     "feedback": "Resolver via RDC (Resolver Digital Converter) box integrated in robot",
+     "brake": "Yes - 'Each axis is fitted with a brake'",
+     "bearings": "",
+     "rangeDeg": "+45 to -190",
+     "maxSpeedDegS": 225
+    },
+    {
+     "axis": "A3",
+     "name": "Arm (A3)",
+     "motor": "Electric motor (type not stated)",
+     "reduction": "Gear unit (type not stated)",
+     "ratio": null,
+     "feedback": "Resolver via RDC (Resolver Digital Converter) box integrated in robot",
+     "brake": "Yes - 'Each axis is fitted with a brake'",
+     "bearings": "",
+     "rangeDeg": "+156 to -120",
+     "maxSpeedDegS": 225
+    },
+    {
+     "axis": "A4",
+     "name": "In-line wrist A4",
+     "motor": "Electric motor (type not stated)",
+     "reduction": "Gear unit (type not stated)",
+     "ratio": null,
+     "feedback": "Resolver via RDC (Resolver Digital Converter) box integrated in robot",
+     "brake": "Yes - 'Each axis is fitted with a brake'",
+     "bearings": "",
+     "rangeDeg": "±185",
+     "maxSpeedDegS": 381
+    },
+    {
+     "axis": "A5",
+     "name": "In-line wrist A5",
+     "motor": "Electric motor (type not stated)",
+     "reduction": "Gear unit (type not stated)",
+     "ratio": null,
+     "feedback": "Resolver via RDC (Resolver Digital Converter) box integrated in robot",
+     "brake": "Yes - 'Each axis is fitted with a brake'",
+     "bearings": "",
+     "rangeDeg": "±120",
+     "maxSpeedDegS": 311
+    },
+    {
+     "axis": "A6",
+     "name": "In-line wrist A6",
+     "motor": "Electric motor (type not stated)",
+     "reduction": "Gear unit (type not stated)",
+     "ratio": null,
+     "feedback": "Resolver via RDC (Resolver Digital Converter) box integrated in robot",
+     "brake": "Yes - 'Each axis is fitted with a brake'",
+     "bearings": "",
+     "rangeDeg": "±350",
+     "maxSpeedDegS": 492
+    }
+   ],
+   "electronics": {
+    "controller": "KR C4 compact",
+    "drivers": "",
+    "power": "",
+    "software": "KUKA System Software (KSS) - not stated in fetched spec"
+   },
+   "mounting": "Floor, wall (W variant), ceiling (C variant)",
+   "ipRating": "IP54 (robot and in-line wrist)",
+   "extra": {
+    "ratedPayloadKg": 5,
+    "maxPayloadKg": 10,
+    "footprintMm": "320 x 320",
+    "colors": "Base and link-arm covers black RAL 9011; moving parts KUKA orange 2567",
+    "structure": "6-axis jointed-arm, cast light alloy; 3-axis in-line wrist with three 5/2-way solenoid valves and CAT5 cable",
+    "ambientC": "+5 to +45",
+    "standardCableM": 4
+   },
+   "bom": [],
+   "cad": {
+    "available": null,
+    "format": "",
+    "url": ""
+   },
+   "assemblyDocs": "",
+   "sources": [
+    {
+     "title": "KUKA Specification KR AGILUS sixx V12 (26.03.2015), copy hosted by CTU Prague",
+     "url": "https://technologie.fsv.cvut.cz/aitom/podklady/vr/files/2/1-ff325a862fc7445d3941096e5214e79e.pdf",
+     "supports": [
+      "dof",
+      "payloadKg",
+      "repeatabilityMm",
+      "weightKg",
+      "joints",
+      "electronics.controller",
+      "mounting",
+      "ipRating",
+      "extra"
+     ]
+    },
+    {
+     "title": "KUKA KR AGILUS product page (current -2 generation)",
+     "url": "https://www.kuka.com/en-de/products/robotics-systems/industrial-robots/kr-agilus",
+     "supports": [
+      "notes (successor KR 10 R1100-2: 11 kg, 1101 mm, IP65/IP67, KR C5 micro-2)"
+     ]
+    }
+   ],
+   "unverified": [
+    "reachMm (only in a working-envelope drawing that did not extract)",
+    "joints.motor type",
+    "joints.reduction type",
+    "joints.ratio",
+    "joints.bearings",
+    "electronics.drivers",
+    "electronics.power",
+    "electronics.software",
+    "bom",
+    "cad"
+   ],
+   "notes": "Discontinued sixx generation; data from KUKA's 2015 specification (official document, third-party host). payloadKg is max payload; rated payload in extra. Axis ranges are software-limited; speeds with rated payload; rangeDeg holds text ranges where asymmetric. Axis table is stated for KR 10 R900 sixx and KR 10 R1100 sixx alike. Reach not extracted; the current successor KR 10 R1100-2 is listed on kuka.com at 1101 mm, 11 kg, IP65/IP67, mounting floor/wall/ceiling/angle, KR C5 micro-2."
+  },
+  {
+   "id": "irb1200-7-0.7",
+   "name": "ABB IRB 1200-7/0.7",
+   "kind": "industrial",
+   "maker": "ABB",
+   "url": "https://library.e.abb.com/public/a2343909f52f463794af0380c8525df7/IRB1200%20datasheet_220308.pdf",
+   "dof": 6,
+   "reachMm": 703,
+   "payloadKg": 7,
+   "repeatabilityMm": 0.02,
+   "weightKg": 52,
+   "joints": [
+    {
+     "axis": "A1",
+     "name": "Axis 1 rotation",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": "+170 to -170",
+     "maxSpeedDegS": 288
+    },
+    {
+     "axis": "A2",
+     "name": "Axis 2 arm",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": "+135 to -100 (5/0.9: +130 to -100)",
+     "maxSpeedDegS": 240
+    },
+    {
+     "axis": "A3",
+     "name": "Axis 3 arm",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": "+70 to -200",
+     "maxSpeedDegS": 300
+    },
+    {
+     "axis": "A4",
+     "name": "Axis 4 wrist",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": "+270 to -270",
+     "maxSpeedDegS": 400
+    },
+    {
+     "axis": "A5",
+     "name": "Axis 5 bend",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": "+130 to -130",
+     "maxSpeedDegS": 405
+    },
+    {
+     "axis": "A6",
+     "name": "Axis 6 turn",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": "default ±400 (max ±242 rev)",
+     "maxSpeedDegS": 600
+    }
+   ],
+   "electronics": {
+    "controller": "OmniCore C30, OmniCore C90XT, IRC5 Compact / IRC5 Single Cabinet",
+    "drivers": "",
+    "power": "Supply 200-600 V, 50-60 Hz; transformer rating 4.5 kVA; power consumption 0.39 kW",
+    "software": ""
+   },
+   "mounting": "Any angle",
+   "ipRating": "IP40 standard; IP67 and Foundry Plus 2 optional; Clean Room ISO class 3 option",
+   "extra": {
+    "baseMm": "210 x 210",
+    "heightMm": 869,
+    "armloadKg": 0.3,
+    "wristServices": "10 signals, 4 air (5 bar), one 100/10 Base-TX Ethernet routed internally wrist to foot",
+    "noAxis2Offset": true,
+    "ambientC": "+5 to +45"
+   },
+   "bom": [],
+   "cad": {
+    "available": null,
+    "format": "",
+    "url": ""
+   },
+   "assemblyDocs": "",
+   "sources": [
+    {
+     "title": "ABB IRB 1200 data sheet (file dated 2022-03-08, 9AKK106103A6066)",
+     "url": "https://library.e.abb.com/public/a2343909f52f463794af0380c8525df7/IRB1200%20datasheet_220308.pdf",
+     "supports": [
+      "dof",
+      "reachMm",
+      "payloadKg",
+      "repeatabilityMm",
+      "weightKg",
+      "joints.rangeDeg",
+      "joints.maxSpeedDegS",
+      "electronics",
+      "mounting",
+      "ipRating",
+      "extra"
+     ]
+    }
+   ],
+   "unverified": [
+    "joints.motor",
+    "joints.reduction",
+    "joints.ratio",
+    "joints.feedback",
+    "joints.brake",
+    "joints.bearings",
+    "electronics.drivers",
+    "electronics.software",
+    "bom",
+    "cad",
+    "colors"
+   ],
+   "notes": "Repeatability is 'position repeatability' per ISO 9283 as stated by ABB. Speeds extracted from a PDF with spacing artefacts ('28 8' read as 288). Drive internals not given in the data sheet; the full product specification 3HAC046982-001 was not fetched."
+  },
+  {
+   "id": "irb1200-5-0.9",
+   "name": "ABB IRB 1200-5/0.9",
+   "kind": "industrial",
+   "maker": "ABB",
+   "url": "https://library.e.abb.com/public/a2343909f52f463794af0380c8525df7/IRB1200%20datasheet_220308.pdf",
+   "dof": 6,
+   "reachMm": 901,
+   "payloadKg": 5,
+   "repeatabilityMm": 0.025,
+   "weightKg": 54,
+   "joints": [
+    {
+     "axis": "A1",
+     "name": "Axis 1 rotation",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": "+170 to -170",
+     "maxSpeedDegS": 288
+    },
+    {
+     "axis": "A2",
+     "name": "Axis 2 arm",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": "+135 to -100 (5/0.9: +130 to -100)",
+     "maxSpeedDegS": 240
+    },
+    {
+     "axis": "A3",
+     "name": "Axis 3 arm",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": "+70 to -200",
+     "maxSpeedDegS": 300
+    },
+    {
+     "axis": "A4",
+     "name": "Axis 4 wrist",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": "+270 to -270",
+     "maxSpeedDegS": 400
+    },
+    {
+     "axis": "A5",
+     "name": "Axis 5 bend",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": "+130 to -130",
+     "maxSpeedDegS": 405
+    },
+    {
+     "axis": "A6",
+     "name": "Axis 6 turn",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": "default ±400 (max ±242 rev)",
+     "maxSpeedDegS": 600
+    }
+   ],
+   "electronics": {
+    "controller": "OmniCore C30, OmniCore C90XT, IRC5 Compact / IRC5 Single Cabinet",
+    "drivers": "",
+    "power": "Supply 200-600 V, 50-60 Hz; transformer rating 4.5 kVA; power consumption 0.39 kW",
+    "software": ""
+   },
+   "mounting": "Any angle",
+   "ipRating": "IP40 standard; IP67 and Foundry Plus 2 optional; Clean Room ISO class 3 option",
+   "extra": {
+    "baseMm": "210 x 210",
+    "heightMm": 967,
+    "armloadKg": 0.3,
+    "wristServices": "10 signals, 4 air (5 bar), one 100/10 Base-TX Ethernet routed internally wrist to foot",
+    "noAxis2Offset": true,
+    "ambientC": "+5 to +45"
+   },
+   "bom": [],
+   "cad": {
+    "available": null,
+    "format": "",
+    "url": ""
+   },
+   "assemblyDocs": "",
+   "sources": [
+    {
+     "title": "ABB IRB 1200 data sheet (file dated 2022-03-08, 9AKK106103A6066)",
+     "url": "https://library.e.abb.com/public/a2343909f52f463794af0380c8525df7/IRB1200%20datasheet_220308.pdf",
+     "supports": [
+      "dof",
+      "reachMm",
+      "payloadKg",
+      "repeatabilityMm",
+      "weightKg",
+      "joints.rangeDeg",
+      "joints.maxSpeedDegS",
+      "electronics",
+      "mounting",
+      "ipRating",
+      "extra"
+     ]
+    }
+   ],
+   "unverified": [
+    "joints.motor",
+    "joints.reduction",
+    "joints.ratio",
+    "joints.feedback",
+    "joints.brake",
+    "joints.bearings",
+    "electronics.drivers",
+    "electronics.software",
+    "bom",
+    "cad",
+    "colors"
+   ],
+   "notes": "Repeatability is 'position repeatability' per ISO 9283 as stated by ABB. Speeds extracted from a PDF with spacing artefacts ('28 8' read as 288). Drive internals not given in the data sheet; the full product specification 3HAC046982-001 was not fetched."
+  },
+  {
+   "id": "kr210-r2700-2",
+   "name": "KUKA KR 210 R2700-2 (KR QUANTEC)",
+   "kind": "industrial",
+   "maker": "KUKA",
+   "url": "https://www.kuka.com/en-de/products/robotics-systems/industrial-robots/kr-quantec",
+   "dof": 6,
+   "reachMm": 2701,
+   "payloadKg": 210,
+   "repeatabilityMm": 0.05,
+   "weightKg": 1077,
+   "joints": [
+    {
+     "axis": "A1",
+     "name": "",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": null,
+     "maxSpeedDegS": null
+    },
+    {
+     "axis": "A2",
+     "name": "",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": null,
+     "maxSpeedDegS": null
+    },
+    {
+     "axis": "A3",
+     "name": "",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": null,
+     "maxSpeedDegS": null
+    },
+    {
+     "axis": "A4",
+     "name": "",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": null,
+     "maxSpeedDegS": null
+    },
+    {
+     "axis": "A5",
+     "name": "",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": null,
+     "maxSpeedDegS": null
+    },
+    {
+     "axis": "A6",
+     "name": "",
+     "motor": "",
+     "reduction": "",
+     "ratio": null,
+     "feedback": "",
+     "brake": "",
+     "bearings": "",
+     "rangeDeg": null,
+     "maxSpeedDegS": null
+    }
+   ],
+   "electronics": {
+    "controller": "KR C5 / KR C5-2 (kuka.com); brochure also lists KR C4",
+    "drivers": "",
+    "power": "",
+    "software": ""
+   },
+   "mounting": "Floor",
+   "ipRating": "IP65, IP67 (kuka.com listing)",
+   "extra": {
+    "ratedPayloadKg": 210,
+    "variants": "F (foundry) per brochure; kuka.com also lists C01 and F"
+   },
+   "bom": [],
+   "cad": {
+    "available": null,
+    "format": "",
+    "url": ""
+   },
+   "assemblyDocs": "",
+   "sources": [
+    {
+     "title": "KUKA KR QUANTEC brochure (© 2022 KUKA, third-party host)",
+     "url": "https://portalimages.blob.core.windows.net/products/pdfs/3lpz31bj_KUKABrochure_KR_QUANTEC_EN.pdf",
+     "supports": [
+      "dof",
+      "payloadKg",
+      "reachMm",
+      "repeatabilityMm",
+      "weightKg",
+      "mounting",
+      "electronics.controller"
+     ]
+    },
+    {
+     "title": "KUKA KR QUANTEC product page",
+     "url": "https://www.kuka.com/en-de/products/robotics-systems/industrial-robots/kr-quantec",
+     "supports": [
+      "payloadKg",
+      "reachMm",
+      "mounting",
+      "ipRating",
+      "electronics.controller"
+     ]
+    }
+   ],
+   "unverified": [
+    "joints (all axis ranges, speeds and drive internals)",
+    "electronics.drivers",
+    "electronics.power",
+    "electronics.software",
+    "bom",
+    "cad",
+    "colors (KUKA orange is documented only for KR AGILUS sixx in this library)"
+   ],
+   "notes": "Older KR 210 R2700 extra / prime generations differ (search snippets suggested ±0.06 mm and ~1068-1111 kg) but those datasheets were not opened, so they are not used. kuka.com spec PDFs redirect to the Download Center / KUKA Xpert (login), so axis data was not obtainable."
+  }
+ ],
+ "standardParts": {
+  "bearings": [
+   {
+    "number": "608",
+    "d": 8,
+    "D": 22,
+    "B": 7,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "625",
+    "d": 5,
+    "D": 16,
+    "B": 5,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "623",
+    "d": 3,
+    "D": 10,
+    "B": 4,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "688",
+    "d": 8,
+    "D": 16,
+    "B": 5,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6000",
+    "d": 10,
+    "D": 26,
+    "B": 8,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6001",
+    "d": 12,
+    "D": 28,
+    "B": 8,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6002",
+    "d": 15,
+    "D": 32,
+    "B": 9,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6003",
+    "d": 17,
+    "D": 35,
+    "B": 10,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6004",
+    "d": 20,
+    "D": 42,
+    "B": 12,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6005",
+    "d": 25,
+    "D": 47,
+    "B": 12,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6200",
+    "d": 10,
+    "D": 30,
+    "B": 9,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6201",
+    "d": 12,
+    "D": 32,
+    "B": 10,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6202",
+    "d": 15,
+    "D": 35,
+    "B": 11,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6801",
+    "d": 12,
+    "D": 21,
+    "B": 5,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table",
+    "crossCheck": "Schaeffler 61801-HLC datasheet 12x21x5: https://docs.rs-online.com/af36/A700000012931368.pdf"
+   },
+   {
+    "number": "6802",
+    "d": 15,
+    "D": 24,
+    "B": 5,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6803",
+    "d": 17,
+    "D": 26,
+    "B": 5,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6804",
+    "d": 20,
+    "D": 32,
+    "B": 7,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6805",
+    "d": 25,
+    "D": 37,
+    "B": 7,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table",
+    "crossCheck": "Schaeffler 61805-2Z-HLC datasheet 25x37x7: https://docs.rs-online.com/e20f/A700000012931436.pdf"
+   },
+   {
+    "number": "6806",
+    "d": 30,
+    "D": 42,
+    "B": 7,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6807",
+    "d": 35,
+    "D": 47,
+    "B": 7,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6808",
+    "d": 40,
+    "D": 52,
+    "B": 7,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table",
+    "crossCheck": "Schaeffler 61808-HLC datasheet 40x52x7: https://docs.rs-online.com/14f9/A700000012931516.pdf"
+   },
+   {
+    "number": "6810",
+    "d": 50,
+    "D": 65,
+    "B": 7,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6812",
+    "d": 60,
+    "D": 78,
+    "B": 10,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6900",
+    "d": 10,
+    "D": 22,
+    "B": 6,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6901",
+    "d": 12,
+    "D": 24,
+    "B": 6,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6902",
+    "d": 15,
+    "D": 28,
+    "B": 7,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6904",
+    "d": 20,
+    "D": 37,
+    "B": 9,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6905",
+    "d": 25,
+    "D": 42,
+    "B": 9,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "6906",
+    "d": 30,
+    "D": 47,
+    "B": 9,
+    "source": "https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table"
+   },
+   {
+    "number": "61806",
+    "d": 30,
+    "D": 42,
+    "B": 7,
+    "source": "https://shop.rolling.hu/index.php/catalog/product/121550",
+    "sourceNote": "FAG 61806 HLC listing at distributor; matches igus 6806 (30x42x7)"
+   },
+   {
+    "number": "61808",
+    "d": 40,
+    "D": 52,
+    "B": 7,
+    "source": "https://docs.rs-online.com/14f9/A700000012931516.pdf",
+    "sourceNote": "Schaeffler medias datasheet 61808-HLC (2025-01-24); 61808-2Z-HLC datasheet https://docs.rs-online.com/beba/A700000012931500.pdf gives identical 40x52x7"
+   }
+  ],
+  "steppers": [
+   {
+    "model": "17HS19-2004S1",
+    "frame": "NEMA 17",
+    "bodyLengthMm": 48,
+    "holdingTorqueNm": 0.59,
+    "ratedCurrentA": 2.0,
+    "stepAngleDeg": 1.8,
+    "phaseResistanceOhm": 1.6,
+    "source": "https://static.maritex.eu/file/display/5sXxpHH1SP-JwnhJEZ0lhfX-xdYKZRi3/17HS19-2004S1_Full_Datasheet.pdf",
+    "sourceNote": "OMC drawing A0842 (dated 8.1.2025): body 48 MAX, 1.60 ohm +/-10%, 3.0 mH. Reseller page https://www.oyostepper.com/goods-50-Nema-17-Stepper-Motor-Bipolar-59Ncm-84ozin-2A-42x48mm-4-Wires-w-1m-Cable-Connector.html lists 1.4 ohm and 47/48 mm."
+   },
+   {
+    "model": "17HS4401",
+    "frame": null,
+    "bodyLengthMm": null,
+    "holdingTorqueNm": null,
+    "ratedCurrentA": null,
+    "stepAngleDeg": null,
+    "phaseResistanceOhm": null,
+    "source": null,
+    "sourceNote": "Not a StepperOnline part; generic number sold by many vendors with conflicting specs (1.5 vs 1.7 A, 40 vs 43 N.cm). No manufacturer page fetched."
+   },
+   {
+    "model": "17HS15-1504S",
+    "frame": null,
+    "bodyLengthMm": null,
+    "holdingTorqueNm": null,
+    "ratedCurrentA": null,
+    "stepAngleDeg": null,
+    "phaseResistanceOhm": null,
+    "source": null,
+    "sourceNote": "omc-stepperonline.com returned 403 to every fetch; no other primary page found. Do not confuse with 17HS15-1504S-X1 (different torque)."
+   },
+   {
+    "model": "17HS24-2104S",
+    "frame": "NEMA 17",
+    "bodyLengthMm": 60,
+    "holdingTorqueNm": 0.65,
+    "ratedCurrentA": 2.1,
+    "stepAngleDeg": 1.8,
+    "phaseResistanceOhm": 1.6,
+    "source": "https://www.oyostepper.com/goods-53-Nema-17-Stepper-Motor-Bipolar-18-deg-65Ncm-92ozin-21A-336V-42x42x60mm-4-Wires.html",
+    "sourceNote": "Reseller spec table (65 Ncm); page description also wrongly says 42x42x48mm."
+   },
+   {
+    "model": "23HS22-2804S",
+    "frame": "NEMA 23",
+    "bodyLengthMm": 56,
+    "holdingTorqueNm": 1.26,
+    "ratedCurrentA": 2.8,
+    "stepAngleDeg": 1.8,
+    "phaseResistanceOhm": 0.9,
+    "source": "https://oyostepper.com/goods-73-Nema-23-Stepper-Motor-Bipolar-18-deg-126Nm-1784ozin-28A-25V-57x57x56mm-4-Wires.html",
+    "sourceNote": "Reseller spec table. Other StepperOnline material (not fetched) reportedly says 1.24 Nm."
+   },
+   {
+    "model": "23HS30-3004S",
+    "frame": "NEMA 23",
+    "bodyLengthMm": 76,
+    "holdingTorqueNm": 1.9,
+    "ratedCurrentA": 3.0,
+    "stepAngleDeg": 1.8,
+    "phaseResistanceOhm": 1.12,
+    "source": "https://oyostepper.com/goods-80-Nema-23-Stepper-Motor-Bipolar-18-deg-19Nm-269ozin-3A-336V-57x57x76mm-4-Wires.html",
+    "sourceNote": "Reseller page; a second spec table on the same page says 1.89 Nm."
+   }
+  ],
+  "drivers": [
+   {
+    "name": "A4988 (Pololu carrier #1182)",
+    "maxCurrentA": "~1 A/phase without heat sink or airflow; up to 2 A/coil with additional cooling",
+    "voltageV": "8-35",
+    "microstep": "1/16",
+    "source": "https://www.pololu.com/product/1182"
+   },
+   {
+    "name": "DRV8825",
+    "maxCurrentA": "2.5 A full-scale per output (heat-sunk, 24 V, 25 C); 3 A peak. Pololu carrier: ~1.5 A/phase without cooling, 2.2 A with cooling",
+    "voltageV": "8.2-45 (47 abs max)",
+    "microstep": "1/32",
+    "source": "https://www.ti.com/product/DRV8825",
+    "sourceAlt": "https://www.pololu.com/product/2133"
+   },
+   {
+    "name": "TMC2209",
+    "maxCurrentA": "2 A RMS, 2.8 A peak coil current",
+    "voltageV": "4.75-29",
+    "microstep": "1/256 (pins select 8/16/32/64; 256 via MicroPlyer interpolation or UART)",
+    "source": "https://www.lcsc.com/product-detail/C465949.html",
+    "sourceNote": "Distributor page quoting the Trinamic/ADI datasheet; analog.com timed out."
+   },
+   {
+    "name": "TB6600 (Toshiba TB6600HG IC)",
+    "maxCurrentA": "4.5 A operating max; 5.0 A absolute max peak",
+    "voltageV": "8-42 operating (output withstand 50 V)",
+    "microstep": "1/16",
+    "source": "https://www.makerguides.com/wp-content/uploads/2019/10/TB6600HG-Datasheet.pdf",
+    "sourceNote": "Toshiba datasheet 2014-01-30 (hosted copy). Generic 'TB6600' driver modules have their own ratings, not confirmed here."
+   },
+   {
+    "name": "DM542 (Leadshine)",
+    "maxCurrentA": "1.0-4.2 A peak (3.0 A RMS)",
+    "voltageV": "20-50 VDC (36 typical)",
+    "microstep": "25600 steps/rev max (1/128 on a 1.8 deg motor)",
+    "source": "https://forum.linuxcnc.org/media/kunena/attachments/25011/dm542_2019-12-07.pdf",
+    "sourceNote": "Leadshine DM542 manual V1.0 (2012), hosted on LinuxCNC forum; its feature list says 18-50 VDC but the spec table and power pin say 20-50. Later revisions (DM542T etc.) differ."
+   }
+  ],
+  "encoders": [
+   {
+    "name": "AS5600",
+    "resolutionBits": 12,
+    "interface": "I2C (programming + RAW ANGLE/ANGLE registers); output analog (ratiometric) or PWM",
+    "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-as5600-datasheet-en.pdf"
+   },
+   {
+    "name": "AS5048A",
+    "resolutionBits": 14,
+    "interface": "SPI (16-bit frames) + PWM output (AS5048B is the I2C variant)",
+    "source": "https://www.infineon.com/row/public/documents/24/49/infineon-as5048a-as5048b-datasheet-en.pdf"
+   }
+  ],
+  "strainWave": [
+   {
+    "series": "CSF",
+    "size": 14,
+    "ratios": [
+     30,
+     50,
+     80,
+     100
+    ],
+    "ratedTorqueNm": 4.0,
+    "atRatio": 30,
+    "ratedTorqueByRatioNm": {
+     "30": 4.0,
+     "50": 5.4,
+     "80": 7.8,
+     "100": 7.8
+    },
+    "source": "https://www.harmonicdrive.net/_hd/content/documents/csf-csg.pdf"
+   },
+   {
+    "series": "CSF",
+    "size": 17,
+    "ratios": [
+     30,
+     50,
+     80,
+     100,
+     120
+    ],
+    "ratedTorqueNm": 8.8,
+    "atRatio": 30,
+    "ratedTorqueByRatioNm": {
+     "30": 8.8,
+     "50": 16,
+     "80": 22,
+     "100": 24,
+     "120": 24
+    },
+    "source": "https://www.harmonicdrive.net/_hd/content/documents/csf-csg.pdf"
+   },
+   {
+    "series": "CSF",
+    "size": 20,
+    "ratios": [
+     30,
+     50,
+     80,
+     100,
+     120,
+     160
+    ],
+    "ratedTorqueNm": 15,
+    "atRatio": 30,
+    "ratedTorqueByRatioNm": {
+     "30": 15,
+     "50": 25,
+     "80": 34,
+     "100": 40,
+     "120": 40,
+     "160": 40
+    },
+    "source": "https://www.harmonicdrive.net/_hd/content/documents/csf-csg.pdf"
+   },
+   {
+    "series": "CSF",
+    "size": 25,
+    "ratios": [
+     30,
+     50,
+     80,
+     100,
+     120,
+     160
+    ],
+    "ratedTorqueNm": 27,
+    "atRatio": 30,
+    "ratedTorqueByRatioNm": {
+     "30": 27,
+     "50": 39,
+     "80": 63,
+     "100": 67,
+     "120": 67,
+     "160": 67
+    },
+    "source": "https://www.harmonicdrive.net/_hd/content/documents/csf-csg.pdf"
+   },
+   {
+    "series": "CSG",
+    "size": 14,
+    "ratios": [
+     50,
+     80,
+     100
+    ],
+    "ratedTorqueNm": 7.0,
+    "atRatio": 50,
+    "ratedTorqueByRatioNm": {
+     "50": 7.0,
+     "80": 10,
+     "100": 10
+    },
+    "source": "https://www.harmonicdrive.net/_hd/content/documents/csf-csg.pdf"
+   },
+   {
+    "series": "CSG",
+    "size": 17,
+    "ratios": [
+     50,
+     80,
+     100,
+     120
+    ],
+    "ratedTorqueNm": 21,
+    "atRatio": 50,
+    "ratedTorqueByRatioNm": {
+     "50": 21,
+     "80": 29,
+     "100": 31,
+     "120": 31
+    },
+    "source": "https://www.harmonicdrive.net/_hd/content/documents/csf-csg.pdf"
+   },
+   {
+    "series": "CSG",
+    "size": 20,
+    "ratios": [
+     50,
+     80,
+     100,
+     120,
+     160
+    ],
+    "ratedTorqueNm": 33,
+    "atRatio": 50,
+    "ratedTorqueByRatioNm": {
+     "50": 33,
+     "80": 44,
+     "100": 52,
+     "120": 52,
+     "160": 52
+    },
+    "source": "https://www.harmonicdrive.net/_hd/content/documents/csf-csg.pdf"
+   },
+   {
+    "series": "CSG",
+    "size": 25,
+    "ratios": [
+     50,
+     80,
+     100,
+     120,
+     160
+    ],
+    "ratedTorqueNm": 51,
+    "atRatio": 50,
+    "ratedTorqueByRatioNm": {
+     "50": 51,
+     "80": 82,
+     "100": 87,
+     "120": 87,
+     "160": 87
+    },
+    "source": "https://www.harmonicdrive.net/_hd/content/documents/csf-csg.pdf"
+   }
+  ],
+  "notes": "Bearings: main table from igus (bearing maker) dimension table; igus says 'errors excepted'. Cross-checked against Schaeffler/FAG datasheets for 61801 (=6801), 61805 (=6805), 61808 (=6808), 61806. 61806/61808 (Schaeffler/SKF naming) match 6806/6808 dimensions in the fetched sources; treating 618xx and 68xx as the same size is consistent with these sources but not stated by them. Suffix check: Schaeffler 61808-HLC (open) and 61808-2Z-HLC (shielded) datasheets give identical d/D/B, as does 61805-2Z vs igus 6805; 2RS/ZZ/2Z/2RSR denote seals/shields and do not change boundary dimensions (2RS itself not separately confirmed). Steppers: omc-stepperonline.com blocks automated fetches (403), so 17HS15-1504S and 17HS4401 are null; three values come from reseller oyostepper.com, not the manufacturer, and two show internal conflicts (noted per entry). 17HS19-2004S1 is from the OMC drawing; its phase resistance (1.60 ohm) differs from store listings (1.4 ohm). No planetary-gearbox (PG) models checked. Drivers: A4988 values are the Pololu carrier board ratings (Allegro page gave no electrical ratings). Driver current figures are not comparable across rows (peak vs RMS vs carrier thermal limit) - read the string. Strain wave: Harmonic Drive LLC CSF/CSG catalog (csf-csg.pdf), rated torque = allowable continuous load torque at 2000 rpm input. CSF smallest ratio is 30; CSG starts at 50 (no 30:1)."
+ }
+}

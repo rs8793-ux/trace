@@ -143,6 +143,42 @@
   display: block;
 }
 
+/* Plates OpenAI draws have a white ground: multiply it into the stage colour so only the drawing
+   shows. The layer's transform isolates blending, so the box itself carries the stage colour. */
+.plate-drawing-img.is-generated {
+  mix-blend-mode: multiply;
+}
+
+/* OpenAI's "white" ground comes back as #FDFDFD; lift it to pure white so no box shows. */
+.plate-drawing-img.is-generated:not(.is-pending) {
+  filter: brightness(1.02);
+}
+
+.plate-img-box:has(> .plate-drawing-img.is-generated) {
+  background: var(--canvas);
+}
+
+.plate-stage--framed-dark .plate-img-box:has(> .plate-drawing-img.is-generated) {
+  background: #ffffff;
+}
+
+.plate-drawing-img.is-pending {
+  object-fit: cover;
+  opacity: 0.32;
+  filter: grayscale(0.4);
+}
+
+.plate-pending-note {
+  position: absolute;
+  inset: auto 16px 50% 16px;
+  margin: 0;
+  transform: translateY(50%);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .plate-part-highlight {
   position: absolute;
   border: 1.5px dashed var(--accent, #0070f3);

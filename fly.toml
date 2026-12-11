@@ -1,0 +1,39 @@
+# Fly.io settings for the public Trace server (web app + API on one address).
+# Keys go in Fly secrets, never in this file. See docs/deploy.md.
+app = "trace-rs8793"
+primary_region = "ewr"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  TRACE_PUBLIC = "1"
+  # Daily limits for visitors; the owner (signed in with /owner?token=…) has none.
+  TRACE_DAILY_ANALYSES = "8"
+  TRACE_DAILY_TEARDOWNS = "6"
+  TRACE_DAILY_3D = "2"
+  TRACE_VISITOR_DAILY = "2"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Sleeps when nobody is using it and wakes on the next visit, so it costs little when idle.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "60s"
+    interval = "30s"
+    method = "GET"
+    path = "/api/health"
+    timeout = "5s"
+
+# Works, uploads and generated models live on this volume, so they survive redeploys.
+[mounts]
+  source = "trace_data"
+  destination = "/app/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

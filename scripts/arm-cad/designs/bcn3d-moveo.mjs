@@ -1,0 +1,47 @@
+// BCN3D Moveo (BCN3D Technologies, MIT). Assembled from the URDF in jesseweisberg/moveo_ros (MIT),
+// exported from BCN3D's SolidWorks assembly, one mesh per link. Print files: BCN3D/BCN3D-Moveo, "STL files".
+export default {
+  design: 'bcn3d-moveo',
+  name: 'BCN3D Moveo',
+  source: 'https://github.com/BCN3D/BCN3D-Moveo',
+  license: 'MIT',
+  licenseUrl: 'https://github.com/BCN3D/BCN3D-Moveo/blob/master/LICENSE',
+  credit:
+    'BCN3D Moveo by BCN3D Technologies, MIT licence. Assembled from the URDF in moveo_ros by Jesse Weisberg (MIT). Trace grouped, recoloured and exploded it; meshes thinned for the web.',
+  note: 'Each link is one mesh in this model: its motors, belts and pulleys are inside it, not separate pieces. The base mesh includes the electronics box.',
+  gap: 0.11,
+  weldM: 4e-4,
+  view: [0.8, -1, 0.55],
+  pieces: [
+    { id: 'base', name: 'Base, electronics box and J1 drive', links: ['base_link'], drives: ['J1'], match: ['base', 'base housing', 'electronics box', 'base rotation', 'base drive', 'rotary plate', 'turntable', 'waist', 'j1', 'articulation 1'] },
+    { id: 'shoulder', name: 'Shoulder (two NEMA 23)', links: ['Link_1'], joint: 'Joint_1', drives: ['J2'], match: ['shoulder', 'shoulder drive', 'shoulder joint', 'turret', 'j2', 'articulation 2'] },
+    { id: 'upper', name: 'Upper arm and elbow drive', links: ['Link_2'], joint: 'Joint_2', drives: ['J3'], match: ['upper arm', 'lower arm', 'elbow', 'elbow drive', 'j3', 'articulation 3'] },
+    { id: 'forearm', name: 'Forearm roll', links: ['Link_3'], joint: 'Joint_3', drives: ['J4'], match: ['forearm', 'forearm roll', 'forearm link', 'j4'] },
+    { id: 'wrist', name: 'Wrist pitch (NEMA 14)', links: ['Link_4'], joint: 'Joint_4', drives: ['J5'], match: ['wrist', 'wrist pitch', 'wrist joint', 'j5', 'articulation 4'] },
+    { id: 'hand', name: 'Gripper body and servo', links: ['Link_5'], joint: 'Joint_5', match: ['gripper body', 'gripper base', 'flange', 'tool flange', 'wrist roll', 'servo'] },
+    { id: 'gripper', name: 'Gripper fingers and gears', links: ['Gripper_Servo_Gear', 'Gripper_Idol_Gear', 'Tip_Gripper_Servo', 'Tip_Gripper_Idol', 'Pivot_Arm_Gripper_Servo', 'Pivot_Arm_Gripper_Idol'], joint: 'Gripper_Servo_Gear_Joint', match: ['gripper', 'gripper fingers', 'fingers', 'claw', 'end effector', 'tool'] },
+  ],
+  print: {
+    source: 'https://github.com/BCN3D/BCN3D-Moveo',
+    folder: 'folder STL files/',
+    license: 'MIT',
+    licenseUrl: 'https://github.com/BCN3D/BCN3D-Moveo/blob/master/LICENSE',
+    quantities: 'How many of each to print is in the BCN3D Moveo user manual (USER MANUAL folder of the repository).',
+    groups: [
+      { id: 'base', name: 'Articulation 1, base feet and electronics box', files: '^(Articulation 1|Base|Electronics box)/', cad: ['base'] },
+      { id: 'articulation-2', name: 'Articulation 2 (shoulder) and belt tensioners', files: '^Articulation 2/', cad: ['shoulder'] },
+      { id: 'articulation-3', name: 'Articulation 3 (upper arm, elbow)', files: '^Articulation 3/', cad: ['upper', 'forearm'] },
+      { id: 'articulation-4', name: 'Articulation 4 (wrist)', files: '^Articulation 4/', cad: ['wrist', 'hand'] },
+      { id: 'covers', name: 'Covers', files: '^Cover/', cad: ['shoulder', 'upper', 'wrist'] },
+      { id: 'gripper', name: 'Gripper (machine tool)', files: '^Machine - tool/', cad: ['hand', 'gripper'] },
+    ],
+  },
+  lines: [
+    ['base', 'shoulder', 'Joint_1'],
+    ['shoulder', 'upper', 'Joint_2'],
+    ['upper', 'forearm', 'Joint_3'],
+    ['forearm', 'wrist', 'Joint_4'],
+    ['wrist', 'hand', 'Joint_5'],
+    ['hand', 'gripper', 'Gripper_Servo_Gear_Joint'],
+  ],
+};

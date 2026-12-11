@@ -12,15 +12,15 @@ export type TripoAssetName =
   | 'ceiling-projector';
 
 const loader = new GLTFLoader();
-const templateCache = new Map<TripoAssetName, Promise<THREE.Group>>();
+const templateCache = new Map<string, Promise<THREE.Group>>();
 
-function loadTemplate(name: TripoAssetName): Promise<THREE.Group> {
-  const existing = templateCache.get(name);
+function loadTemplate(url: string): Promise<THREE.Group> {
+  const existing = templateCache.get(url);
   if (existing) return existing;
 
   const promise = new Promise<THREE.Group>((resolve, reject) => {
     loader.load(
-      withBase(`/models/${name}.glb`),
+      url,
       gltf => {
         const root = gltf.scene;
         root.traverse(obj => {
@@ -32,11 +32,14 @@ function loadTemplate(name: TripoAssetName): Promise<THREE.Group> {
         resolve(root);
       },
       undefined,
-      err => reject(err),
+      err => {
+        templateCache.delete(url);
+        reject(err);
+      },
     );
   });
 
-  templateCache.set(name, promise);
+  templateCache.set(url, promise);
   return promise;
 }
 
@@ -45,6 +48,8 @@ export interface TripoMountOptions {
   height?: number;
   /** Exact target [width, height, depth] in meters (after rotation). */
   boxSize?: [number, number, number];
+  /** Largest allowed [width, height, depth] in meters; scales uniformly (combines with height as a cap). */
+  fitWithin?: [number, number, number];
   /** Euler rotation applied before measuring/fitting bounds. */
   rotation?: [number, number, number];
   /** Place bottom of bounding box cleanly at y = 0 instead of centering vertically. */
@@ -61,11 +66,19 @@ export interface TripoMountOptions {
  * Loads a cached Tripo 3D PBR GLB asset, applies exact axis alignment and metric sizing,
  * and returns a normalized Group plus all child meshes for raycasting & opacity control.
  */
-export async function instantiateTripoAsset(
+export function instantiateTripoAsset(
   name: TripoAssetName,
   opts: TripoMountOptions = {},
 ): Promise<{ group: THREE.Group; meshes: THREE.Mesh[] }> {
-  const template = await loadTemplate(name);
+  return instantiateGlb(withBase(`/models/${name}.glb`), opts);
+}
+
+/** Same as instantiateTripoAsset, for any GLB URL (e.g. parts Tripo generated for one installation). */
+export async function instantiateGlb(
+  url: string,
+  opts: TripoMountOptions = {},
+): Promise<{ group: THREE.Group; meshes: THREE.Mesh[] }> {
+  const template = await loadTemplate(url);
   const clone = template.clone(true);
 
   // Apply orientation inside an inner pivot before measuring bounds
@@ -93,8 +106,14 @@ export async function instantiateTripoAsset(
     scaleX = opts.boxSize[0] / sx;
     scaleY = opts.boxSize[1] / sy;
     scaleZ = opts.boxSize[2] / sz;
-  } else if (opts.height) {
-    const s = opts.height / sy;
+  } else if (opts.height || opts.fitWithin) {
+    const caps = [
+      opts.height ? opts.height / sy : Infinity,
+      opts.fitWithin ? opts.fitWithin[0] / sx : Infinity,
+      opts.fitWithin ? opts.fitWithin[1] / sy : Infinity,
+      opts.fitWithin ? opts.fitWithin[2] / sz : Infinity,
+    ];
+    const s = Math.min(...caps);
     scaleX = s;
     scaleY = s;
     scaleZ = s;

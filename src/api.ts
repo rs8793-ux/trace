@@ -244,6 +244,61 @@ export async function addFieldNote(
   return structuredClone(w);
 }
 
+/** Re-read one work from the server (e.g. after its own 3D parts were imported). */
+export async function fetchWork(workId: string): Promise<WorkRecord | null> {
+  const res = await tryFetch(`/api/works/${encodeURIComponent(workId)}`);
+  if (res && res.ok) {
+    const data = await res.json();
+    return data.work as WorkRecord;
+  }
+  return null;
+}
+
+/** Ask the server to sculpt the work's missing parts through the Tripo API. */
+export async function sculptCustomModel(workId: string): Promise<{ work?: WorkRecord; error?: string }> {
+  const res = await tryFetch(`/api/works/${encodeURIComponent(workId)}/model/sculpt`, { method: 'POST' });
+  if (!res) return { error: 'Sculpting needs the local Trace server.' };
+  const data = await res.json();
+  return res.ok ? { work: data.work as WorkRecord } : { error: data.error || 'Could not start building in 3D.' };
+}
+
+/** Ask the server to take one component apart (Claude lists the pieces, OpenAI draws them). */
+export async function lookInsidePart(workId: string, partId: string): Promise<{ work?: WorkRecord; error?: string }> {
+  const res = await tryFetch(
+    `/api/works/${encodeURIComponent(workId)}/parts/${encodeURIComponent(partId)}/teardown`,
+    { method: 'POST' },
+  );
+  if (!res) return { error: 'Looking inside a part needs the local Trace server.' };
+  const data = await res.json();
+  return res.ok ? { work: data.work as WorkRecord } : { error: data.error || 'Could not look inside this part.' };
+}
+
+/** Build every piece of a finished teardown in 3D (OpenAI picture of each piece, then Tripo). */
+export async function buildInsidePieces(workId: string, partId: string): Promise<{ work?: WorkRecord; error?: string }> {
+  const res = await tryFetch(
+    `/api/works/${encodeURIComponent(workId)}/parts/${encodeURIComponent(partId)}/teardown/model`,
+    { method: 'POST' },
+  );
+  if (!res) return { error: 'Building pieces in 3D needs the local Trace server.' };
+  const data = await res.json();
+  return res.ok ? { work: data.work as WorkRecord } : { error: data.error || 'Could not start building the pieces.' };
+}
+
+/** Show the teardown in 3D as the reference design's own CAD ('cad') or as its built pieces ('pieces'). */
+export async function chooseInside3D(
+  workId: string,
+  partId: string,
+  view3d: 'cad' | 'pieces',
+): Promise<{ work?: WorkRecord; error?: string }> {
+  const res = await tryFetch(
+    `/api/works/${encodeURIComponent(workId)}/parts/${encodeURIComponent(partId)}/teardown/view`,
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ view3d }) },
+  );
+  if (!res) return { error: 'Choosing the 3D view needs the local Trace server.' };
+  const data = await res.json();
+  return res.ok ? { work: data.work as WorkRecord } : { error: data.error || 'Could not change the 3D view.' };
+}
+
 export async function toggleFavorite(workId: string): Promise<WorkRecord | null> {
   const res = await tryFetch(`/api/works/${encodeURIComponent(workId)}/favorite`, {
     method: 'PATCH',
@@ -296,6 +351,10 @@ export async function streamAnalyzeWork(
     mimeType: string;
     dataUrl: string;
     previewUrl?: string;
+    /** Local clip shown while scanning; never uploaded — the report keeps only its still frame. */
+    videoUrl?: string;
+    frames?: { t: number; dataUrl: string }[];
+    durationSec?: number | null;
     titleHint: string;
     venue: string;
     note: string;
@@ -306,7 +365,7 @@ export async function streamAnalyzeWork(
   const res = await tryFetch('/api/analyze/stream', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ ...payload, videoUrl: undefined }),
     signal,
   });
 
@@ -318,10 +377,18 @@ export async function streamAnalyzeWork(
 
     while (true) {
       if (signal?.aborted) {
-        await reader.cancel();
+        await reader.cancel().catch(() => undefined);
         return null;
       }
-      const { value, done } = await reader.read();
+      let chunk: ReadableStreamReadResult<Uint8Array>;
+      try {
+        chunk = await reader.read();
+      } catch (err) {
+        // Stop (or leaving the scan) aborts the request mid-read.
+        if (signal?.aborted) return null;
+        throw err;
+      }
+      const { value, done } = chunk;
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
       const blocks = buffer.split('\n\n');
@@ -371,8 +438,11 @@ export async function streamAnalyzeWork(
   cloned.catalogNo = String(memoryWorks.length + 1).padStart(2, '0');
   cloned.title = payload.titleHint || `Installation Study ${cloned.catalogNo}`;
   cloned.venue = payload.venue || 'Field capture';
-  if (payload.dataUrl) cloned.photoUrl = payload.dataUrl;
-  else if (payload.previewUrl) cloned.photoUrl = payload.previewUrl;
+  if (payload.dataUrl) {
+    cloned.photoUrl = payload.dataUrl;
+    // The sample's photo pins were placed on the sample photo, not on this upload.
+    cloned.photoAnnotations = [];
+  } else if (payload.previewUrl) cloned.photoUrl = payload.previewUrl;
   onStage({ step: 5, total: 5, key: 'complete', label: 'Interactive 3D cutaway & build guide ready', detail: 'Ready', work: cloned });
   memoryWorks.push(cloned);
   return cloned;

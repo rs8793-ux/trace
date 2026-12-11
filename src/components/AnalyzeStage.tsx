@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { COPY } from '../copy';
+import { prefersReducedMotion, releaseVideoOnUnmount } from '../media';
 import type { StreamStageEvent } from '../types';
 import { Icon } from '../ui/Icon';
 
@@ -9,6 +10,8 @@ const EASE_SNAPPY: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 export interface AnalyzeSessionState {
   previewUrl: string;
+  /** Set when the capture is a video; previewUrl is then its poster frame. */
+  videoUrl?: string;
   title: string;
   venue: string;
   stages: StreamStageEvent[];
@@ -36,6 +39,8 @@ export function AnalyzeStage({
   const latestStage = session.stages[session.stages.length - 1];
   const evidenceStage = session.stages.find(s => s.previewParts && s.previewParts.length > 0);
   const detectedParts = evidenceStage?.previewParts || [];
+  // For clips, pins are placed on the frame the analysis chose, so the stage settles on that still.
+  const chosenStill = session.stages.find(s => s.photoUrl)?.photoUrl;
   const earlyQuestion = evidenceStage?.earlyQuestions?.[0] || null;
   const isAnswered = Boolean(earlyQuestion && session.earlyAnswers[earlyQuestion.id]);
   const isWaitingForUser = Boolean(earlyQuestion && !isAnswered && session.awaitingRoomCheck);
@@ -64,7 +69,22 @@ export function AnalyzeStage({
       {/* Left stage: uploaded photograph + optical scan beam + calibrated spatial pins */}
       <section className="analyze-stage-pane" aria-label={T.analyzingLabel}>
         <div className="analyze-photo-frame">
-          <img src={session.previewUrl} alt="" className="analyze-photo-img" />
+          {session.videoUrl && !chosenStill ? (
+            <video
+              ref={releaseVideoOnUnmount}
+              src={session.videoUrl}
+              poster={session.previewUrl}
+              className="analyze-photo-img"
+              muted
+              loop
+              playsInline
+              autoPlay={!prefersReducedMotion()}
+              controls={prefersReducedMotion()}
+              aria-label={session.title}
+            />
+          ) : (
+            <img src={chosenStill || session.previewUrl} alt="" className="analyze-photo-img" />
+          )}
 
           {!isComplete && (
             <div

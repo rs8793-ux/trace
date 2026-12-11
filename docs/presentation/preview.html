@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222}div{width:1920px;height:1080px;margin-bottom:20px}</style></head><body>
+<div id="a"></div><div id="r"></div><div id="b"></div><div id="c"></div><div id="d"></div>
+<script>
+const files=['01-mindmap.svg','01-mindmap-red.svg','02-storyboard.svg','03-diagrams-sketches.svg','03b-workbench-sketch.svg'];
+document.fonts.ready.then(()=>Promise.all(files.map(f=>fetch(f).then(r=>r.text()))).then(t=>{['a','r','b','c','d'].forEach((id,i)=>document.getElementById(id).innerHTML=t[i])}));
+</script></body></html>

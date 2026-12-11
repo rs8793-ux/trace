@@ -1,0 +1,696 @@
+{
+ "design": "thor",
+ "name": "Thor",
+ "source": "https://github.com/AngelLM/Thor",
+ "license": "CC BY-SA 4.0",
+ "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "credit": "Thor by Ángel LM (AngelLM), CC BY-SA 4.0. Assembled from the URDF by b-adkins (thor_arm_description, GPL-3.0). Trace grouped, recoloured and exploded it; the shapes are unchanged.",
+ "glbUrl": "/models/arm-cad/thor.glb",
+ "plateUrl": "/models/arm-cad/thor-exploded.png",
+ "plateSize": [
+  1024,
+  1536
+ ],
+ "plateExplode": 1,
+ "heightM": 0.617,
+ "note": "Each articulation is one mesh in this model: its motors, gears and belts are inside it, not separate pieces.",
+ "pieces": [
+  {
+   "id": "base",
+   "name": "Base and electronics box",
+   "drives": [],
+   "match": [
+    "base",
+    "base housing",
+    "base box",
+    "electronics box",
+    "main base",
+    "base plate",
+    "mounting plate"
+   ],
+   "triangles": 23998,
+   "anchor": {
+    "x": 0.502,
+    "y": 0.876,
+    "box": {
+     "x0": 0.413,
+     "y0": 0.828,
+     "x1": 0.591,
+     "y1": 0.92
+    },
+    "visiblePx": 79158
+   }
+  },
+  {
+   "id": "art1",
+   "name": "Art 1 base rotation",
+   "drives": [
+    "J1"
+   ],
+   "match": [
+    "base rotation",
+    "base drive",
+    "waist",
+    "turntable",
+    "art1",
+    "articulation 1",
+    "j1"
+   ],
+   "triangles": 19974,
+   "anchor": {
+    "x": 0.505,
+    "y": 0.741,
+    "box": {
+     "x0": 0.438,
+     "y0": 0.683,
+     "x1": 0.571,
+     "y1": 0.786
+    },
+    "visiblePx": 63058
+   }
+  },
+  {
+   "id": "art2",
+   "name": "Art 2 shoulder (two motors)",
+   "drives": [
+    "J2"
+   ],
+   "match": [
+    "shoulder",
+    "shoulder drive",
+    "shoulder joint",
+    "lower arm",
+    "art2",
+    "articulation 2",
+    "j2"
+   ],
+   "triangles": 40250,
+   "anchor": {
+    "x": 0.487,
+    "y": 0.612,
+    "box": {
+     "x0": 0.409,
+     "y0": 0.519,
+     "x1": 0.565,
+     "y1": 0.705
+    },
+    "visiblePx": 141758
+   }
+  },
+  {
+   "id": "art3",
+   "name": "Art 3 elbow",
+   "drives": [
+    "J3"
+   ],
+   "match": [
+    "elbow",
+    "elbow drive",
+    "elbow joint",
+    "upper arm",
+    "art3",
+    "articulation 3",
+    "j3"
+   ],
+   "triangles": 11732,
+   "anchor": {
+    "x": 0.487,
+    "y": 0.4,
+    "box": {
+     "x0": 0.438,
+     "y0": 0.352,
+     "x1": 0.535,
+     "y1": 0.451
+    },
+    "visiblePx": 53980
+   }
+  },
+  {
+   "id": "art4",
+   "name": "Art 4 forearm roll",
+   "drives": [
+    "J4"
+   ],
+   "match": [
+    "forearm",
+    "forearm roll",
+    "forearm link",
+    "art4",
+    "articulation 4",
+    "j4"
+   ],
+   "triangles": 16966,
+   "anchor": {
+    "x": 0.506,
+    "y": 0.256,
+    "box": {
+     "x0": 0.458,
+     "y0": 0.203,
+     "x1": 0.555,
+     "y1": 0.307
+    },
+    "visiblePx": 56316
+   }
+  },
+  {
+   "id": "art5",
+   "name": "Art 5 wrist pitch",
+   "drives": [
+    "J5"
+   ],
+   "match": [
+    "wrist",
+    "wrist pitch",
+    "wrist joint",
+    "art5",
+    "articulation 5",
+    "j5"
+   ],
+   "triangles": 2056,
+   "anchor": {
+    "x": 0.508,
+    "y": 0.126,
+    "box": {
+     "x0": 0.463,
+     "y0": 0.097,
+     "x1": 0.549,
+     "y1": 0.151
+    },
+    "visiblePx": 13176
+   }
+  },
+  {
+   "id": "art6",
+   "name": "Art 6 wrist roll and flange",
+   "drives": [
+    "J6"
+   ],
+   "match": [
+    "wrist roll",
+    "flange roll",
+    "flange",
+    "tool flange",
+    "art6",
+    "articulation 6",
+    "j6"
+   ],
+   "triangles": 17209,
+   "anchor": {
+    "x": 0.503,
+    "y": 0.102,
+    "box": {
+     "x0": 0.472,
+     "y0": 0.08,
+     "x1": 0.531,
+     "y1": 0.122
+    },
+    "visiblePx": 10693
+   }
+  }
+ ],
+ "print": {
+  "source": "https://github.com/AngelLM/Thor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "units": "mm",
+  "groups": [
+   {
+    "id": "base",
+    "name": "Base and electronics box",
+    "url": "/models/arm-cad/thor-print/base.zip",
+    "bytes": 1447240,
+    "cad": [
+     "base"
+    ],
+    "parts": [
+     {
+      "file": "BaseBearingFix.stl",
+      "size": [
+       150,
+       150,
+       5
+      ]
+     },
+     {
+      "file": "BaseBot.stl",
+      "size": [
+       175,
+       200,
+       65.5
+      ]
+     },
+     {
+      "file": "BaseBoxBody.stl",
+      "size": [
+       195,
+       180,
+       65.5
+      ]
+     },
+     {
+      "file": "BaseBoxCover.stl",
+      "size": [
+       195,
+       180,
+       5
+      ]
+     },
+     {
+      "file": "BaseTop.stl",
+      "size": [
+       150,
+       150,
+       27.5
+      ]
+     }
+    ]
+   },
+   {
+    "id": "art1",
+    "name": "Art 1 (base rotation)",
+    "url": "/models/arm-cad/thor-print/art1.zip",
+    "bytes": 1767650,
+    "cad": [
+     "art1"
+    ],
+    "parts": [
+     {
+      "file": "Art1Body.stl",
+      "size": [
+       150,
+       150,
+       161.5
+      ]
+     },
+     {
+      "file": "Art1Bot.stl",
+      "size": [
+       110.1,
+       110.1,
+       35
+      ]
+     },
+     {
+      "file": "Art1FanHolder.stl",
+      "size": [
+       60,
+       40,
+       3
+      ]
+     },
+     {
+      "file": "Art1GearMotor.stl",
+      "size": [
+       24,
+       24,
+       22
+      ]
+     },
+     {
+      "file": "Art1OptoFix.stl",
+      "size": [
+       37,
+       54,
+       6
+      ]
+     },
+     {
+      "file": "Art1Top.stl",
+      "size": [
+       150,
+       150,
+       43
+      ]
+     }
+    ]
+   },
+   {
+    "id": "art2",
+    "name": "Art 2 (shoulder) and its optical disk",
+    "url": "/models/arm-cad/thor-print/art2.zip",
+    "bytes": 1765064,
+    "cad": [
+     "art2"
+    ],
+    "parts": [
+     {
+      "file": "Art23Optodisk.stl",
+      "size": [
+       58.4,
+       32.2,
+       15
+      ]
+     },
+     {
+      "file": "Art2BodyA.stl",
+      "size": [
+       130,
+       290,
+       32
+      ]
+     },
+     {
+      "file": "Art2BodyACover1.stl",
+      "size": [
+       122,
+       122,
+       5
+      ]
+     },
+     {
+      "file": "Art2BodyACover2.stl",
+      "size": [
+       120,
+       171.2,
+       7
+      ]
+     },
+     {
+      "file": "Art2BodyAWindow.stl",
+      "size": [
+       97.6,
+       97.6,
+       11
+      ]
+     },
+     {
+      "file": "Art2BodyB.stl",
+      "size": [
+       130,
+       290,
+       32
+      ]
+     },
+     {
+      "file": "Art2BodyBCover.stl",
+      "size": [
+       120,
+       280,
+       7
+      ]
+     },
+     {
+      "file": "Art2BodyUnion.stl",
+      "size": [
+       79,
+       32.5,
+       72
+      ]
+     },
+     {
+      "file": "Art2MotorGear.stl",
+      "size": [
+       24,
+       24,
+       23
+      ]
+     },
+     {
+      "file": "Art2SideCover.stl",
+      "size": [
+       120,
+       280,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "id": "art3",
+    "name": "Art 3 (elbow), pulley and tensioner",
+    "url": "/models/arm-cad/thor-print/art3.zip",
+    "bytes": 688801,
+    "cad": [
+     "art3"
+    ],
+    "parts": [
+     {
+      "file": "Art3Body.stl",
+      "size": [
+       110.1,
+       110.1,
+       152.5
+      ]
+     },
+     {
+      "file": "Art3Pulley.stl",
+      "size": [
+       80,
+       80,
+       18
+      ]
+     },
+     {
+      "file": "Art3TensionerBody.stl",
+      "size": [
+       11.4,
+       13.5,
+       10.6
+      ]
+     },
+     {
+      "file": "Art3TensionerPulley.stl",
+      "size": [
+       20,
+       20,
+       9
+      ]
+     }
+    ]
+   },
+   {
+    "id": "art4",
+    "name": "Art 4 (forearm roll) and transmission",
+    "url": "/models/arm-cad/thor-print/art4.zip",
+    "bytes": 2189990,
+    "cad": [
+     "art4"
+    ],
+    "parts": [
+     {
+      "file": "Art4BearingFix.stl",
+      "size": [
+       30,
+       15.8,
+       4
+      ]
+     },
+     {
+      "file": "Art4BearingPlug.stl",
+      "size": [
+       6.9,
+       7.2,
+       7.2
+      ]
+     },
+     {
+      "file": "Art4BearingRing.stl",
+      "size": [
+       100,
+       100,
+       10
+      ]
+     },
+     {
+      "file": "Art4Body.stl",
+      "size": [
+       110,
+       110,
+       152.8
+      ]
+     },
+     {
+      "file": "Art4BodyBot.stl",
+      "size": [
+       110,
+       110,
+       14.5
+      ]
+     },
+     {
+      "file": "Art4BodyFan.stl",
+      "size": [
+       16.8,
+       50,
+       50
+      ]
+     },
+     {
+      "file": "Art4MotorFix.stl",
+      "size": [
+       42.3,
+       40.3,
+       8
+      ]
+     },
+     {
+      "file": "Art4MotorGear.stl",
+      "size": [
+       24,
+       24,
+       23
+      ]
+     },
+     {
+      "file": "Art4Optodisk.stl",
+      "size": [
+       60.4,
+       60.4,
+       15
+      ]
+     },
+     {
+      "file": "Art4TransmissionColumn.stl",
+      "size": [
+       70,
+       70,
+       76
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wrist",
+    "name": "Art 5 and 6 (wrist) gears and holders",
+    "url": "/models/arm-cad/thor-print/wrist.zip",
+    "bytes": 1001030,
+    "cad": [
+     "art5",
+     "art6"
+    ],
+    "parts": [
+     {
+      "file": "Art56GearPlate.stl",
+      "size": [
+       77.2,
+       77.1,
+       51
+      ]
+     },
+     {
+      "file": "Art56Interface.stl",
+      "size": [
+       50,
+       50,
+       13.7
+      ]
+     },
+     {
+      "file": "Art56MotorCoverRing.stl",
+      "size": [
+       94,
+       92.9,
+       30
+      ]
+     },
+     {
+      "file": "Art56MotorHolderA.stl",
+      "size": [
+       44.4,
+       43,
+       11.6
+      ]
+     },
+     {
+      "file": "Art56MotorHolderB.stl",
+      "size": [
+       39,
+       43,
+       11.6
+      ]
+     },
+     {
+      "file": "Art56SmallGear.stl",
+      "size": [
+       41.7,
+       41.9,
+       12.4
+      ]
+     }
+    ]
+   },
+   {
+    "id": "common",
+    "name": "Bearing holders used in several joints",
+    "url": "/models/arm-cad/thor-print/common.zip",
+    "bytes": 10252,
+    "cad": [],
+    "parts": [
+     {
+      "file": "CommonBearingFix.stl",
+      "size": [
+       30,
+       15.8,
+       4
+      ]
+     },
+     {
+      "file": "CommonBearingFixThrough.stl",
+      "size": [
+       30,
+       15.8,
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gripper",
+    "name": "Gripper",
+    "url": "/models/arm-cad/thor-print/gripper.zip",
+    "bytes": 1807532,
+    "cad": [],
+    "parts": [
+     {
+      "file": "GripperActiveArm.stl",
+      "size": [
+       53.9,
+       30.7,
+       5
+      ]
+     },
+     {
+      "file": "GripperArm.stl",
+      "size": [
+       7,
+       42,
+       5
+      ]
+     },
+     {
+      "file": "GripperBot.stl",
+      "size": [
+       65,
+       55,
+       19.8
+      ]
+     },
+     {
+      "file": "GripperFinger.stl",
+      "size": [
+       18.5,
+       60,
+       15.5
+      ]
+     },
+     {
+      "file": "GripperPassiveArm.stl",
+      "size": [
+       53.6,
+       30.7,
+       5
+      ]
+     },
+     {
+      "file": "GripperTop.stl",
+      "size": [
+       65,
+       55,
+       15
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

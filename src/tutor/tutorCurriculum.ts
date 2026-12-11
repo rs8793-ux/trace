@@ -671,6 +671,8 @@ circle(p.x, p.y, 2.5);`,
 };
 
 export function getCurriculumForWork(work: WorkRecord): InstallationCurriculum {
+  // A work read from someone's own upload carries the lessons Claude wrote for it.
+  if (work.curriculum?.beats.length) return work.curriculum;
   const key = (work.model3dId || 'particle-mirror') as InstallationModelId;
   return BUILTIN_CURRICULA[key] || BUILTIN_CURRICULA['particle-mirror'];
 }
@@ -689,7 +691,8 @@ export function answerTutorPrompt(
   momaOverturned: boolean,
 ): TutorReply {
   const q = prompt.toLowerCase().trim();
-  const modelId = (work.model3dId || 'particle-mirror') as InstallationModelId;
+  // Works read from an upload have their own parts; the built-in answers below only fit the three samples.
+  const modelId: InstallationModelId | null = work.curriculum ? null : ((work.model3dId || 'particle-mirror') as InstallationModelId);
 
   if (
     /build|repro|make|code|p5|touchdesigner|laptop|macbook|webcam|iphone|lidar|budget|cheap|复刻|怎么做|代码|预算|便宜|摄像头|手机/.test(
@@ -742,7 +745,13 @@ export function answerTutorPrompt(
   if (/unplug|disconnect|remove|break|without|off|拔|断电|拆掉|去掉/.test(q)) {
     const targetId =
       pinnedPart?.id ||
-      (modelId === 'particle-mirror' ? 'p4' : modelId === 'moma-unsupervised' ? 'projector' : 'depth');
+      (modelId === null
+        ? (work.parts.find(p => p.evidence === 'inferred') || work.parts[0])?.id
+        : modelId === 'particle-mirror'
+          ? 'p4'
+          : modelId === 'moma-unsupervised'
+            ? 'projector'
+            : 'depth');
     const targetPart = work.parts.find(p => p.id === targetId);
     return {
       text: `Unplugged ${targetPart?.code || ''} ${targetPart?.name || 'module'} on the 3D stage. Watch how the downstream visual signal drops out immediately—proving its place in the hardware chain.`,

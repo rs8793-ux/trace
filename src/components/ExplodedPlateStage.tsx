@@ -12,13 +12,24 @@ interface LabelSlot {
 }
 
 function solveLabelSlots(parts: WorkPart[]): LabelSlot[] {
+  // One column holds about seven labels at the usual spacing. A drawing with more pieces on one
+  // side (a component's teardown) splits them by position instead: leftmost half on the left.
+  const PER_SIDE = 7;
+  const sideOf = new Map(parts.map(p => [p.id, p.anchor.side]));
+  const leftCount = parts.filter(p => p.anchor.side === 'left').length;
+  if (leftCount > PER_SIDE || parts.length - leftCount > PER_SIDE) {
+    const byX = [...parts].sort((a, b) => a.anchor.x - b.anchor.x);
+    const half = Math.ceil(parts.length / 2);
+    byX.forEach((p, i) => sideOf.set(p.id, i < half ? 'left' : 'right'));
+  }
+
   const layoutSide = (side: 'left' | 'right'): LabelSlot[] => {
     const items = parts
-      .filter(p => p.anchor.side === side)
+      .filter(p => sideOf.get(p.id) === side)
       .sort((a, b) => a.anchor.y - b.anchor.y);
-    const minGap = 0.12;
     const minY = 0.08;
     const maxY = 0.92;
+    const minGap = Math.min(0.12, (maxY - minY) / Math.max(1, items.length - 1));
     const ys = items.map(p => Math.max(minY, Math.min(maxY, p.anchor.y)));
 
     for (let i = 1; i < ys.length; i++) {
@@ -67,6 +78,7 @@ export function ExplodedPlateStage({
   lab,
   accentColor = '#0070f3',
   darkPlateFrame = false,
+  generatedPlate,
   onSelectPart,
   onHoverPart,
   onUpdateAnchor,
@@ -82,6 +94,8 @@ export function ExplodedPlateStage({
   lab?: LabState;
   accentColor?: string;
   darkPlateFrame?: boolean;
+  /** A drawing made for this view (e.g. a component's teardown) instead of the work's own plate. */
+  generatedPlate?: { status: string; note?: string; error?: string };
   onSelectPart: (partId: string) => void;
   onHoverPart: (partId: string | null) => void;
   onUpdateAnchor?: (partId: string, x: number, y: number, side: 'left' | 'right') => void;
@@ -108,7 +122,12 @@ export function ExplodedPlateStage({
     const pre = new Image();
     pre.src = alt;
   }, [work.plateUrl, work.verifiedPlateUrl, work.originalPlateUrl]);
-  const showCallouts = mode === 'exploded' && effectiveReveal >= 0.42;
+  // Works read from an upload get their plate drawn after the report is saved; until then the
+  // plate box holds the report photo, softened, with the drawing's status instead of leader lines.
+  const plateInfo = generatedPlate || work.customModel?.plate;
+  const plateState = plateInfo?.status;
+  const platePending = Boolean(plateState && plateState !== 'ready');
+  const showCallouts = mode === 'exploded' && effectiveReveal >= 0.42 && !platePending;
   const calloutOpacity = showCallouts ? Math.min(1, (effectiveReveal - 0.42) / 0.32) : 0;
 
   const displayParts = useMemo(() => {
@@ -120,7 +139,8 @@ export function ExplodedPlateStage({
     );
   }, [work.parts, dragging]);
 
-  const slots = useMemo(() => solveLabelSlots(displayParts), [displayParts]);
+  // Pieces not on this drawing get no label or leader (they are still in the side panel's list)
+  const slots = useMemo(() => solveLabelSlots(displayParts.filter(p => !p.anchor.offPlate)), [displayParts]);
   const focusId = hoveredPartId || activePartId;
   const focusedPart = displayParts.find(p => p.id === focusId) || null;
   const maskedPartId =
@@ -230,9 +250,16 @@ export function ExplodedPlateStage({
               <img
                 src={work.plateUrl}
                 alt={work.explodedTitle}
-                className="plate-drawing-img"
+                className={`plate-drawing-img${plateInfo ? ' is-generated' : ''}${platePending ? ' is-pending' : ''}`}
                 draggable={false}
               />
+              {platePending && (
+                <p className="plate-pending-note" role="status">
+                  {plateState === 'failed'
+                    ? plateInfo?.error || COPY.app.plateFailed
+                    : generatedPlate?.note || COPY.app.plateDrawing}
+                </p>
+              )}
 
               {/* Live Explorable Physics, Optical Beams, Signal Flow & Direct Manipulation */}
               {lab && onPatchLab && (
@@ -271,6 +298,7 @@ export function ExplodedPlateStage({
               aria-hidden="true"
             >
               {slots.map(({ part, side, labelY }) => {
+                if (part.anchor.offPlate) return null;
                 const ax = part.anchor.x * PW;
                 const ay = part.anchor.y * PH;
                 const ly = labelY * PH;
@@ -328,6 +356,7 @@ export function ExplodedPlateStage({
                 <div className="plate-pins-overlay">
                   {displayParts.map(part => {
                     const isActive = focusId === part.id;
+                    if (part.anchor.offPlate) return null;
                     return (
                       <button
                         key={part.id}

@@ -4,7 +4,7 @@
 // The branch holds only the built site, replaced on every publish, committed with this folder's git identity.
 // Usage: npm run deploy:pages
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,6 +33,14 @@ if (!existsSync(path.join(outDir, 'index.html'))) {
 // Never publish photos uploaded on this machine.
 rmSync(path.join(outDir, 'uploads'), { recursive: true, force: true });
 writeFileSync(path.join(outDir, '.nojekyll'), '');
+// The full Trace (with analysis, Look inside and 3D) runs on Fly.io. When it answers, send visitors there;
+// otherwise this static copy keeps working with the 3 samples.
+const LIVE = process.env.TRACE_LIVE_URL ?? 'https://trace-rs8793.fly.dev';
+if (LIVE) {
+  const indexPath = path.join(outDir, 'index.html');
+  const go = `<script>(function(){var u=${JSON.stringify(LIVE)};var c=new AbortController();setTimeout(function(){c.abort()},15000);fetch(u+'/api/health',{signal:c.signal}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok)location.replace(u+'/'+location.search)}).catch(function(){})})()</script>`;
+  writeFileSync(indexPath, readFileSync(indexPath, 'utf8').replace('</head>', `${go}</head>`));
+}
 
 if (process.argv.includes('--build-only')) {
   console.log(`Built ${outDir} (not published).`);

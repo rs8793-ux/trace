@@ -5,6 +5,15 @@ import { COPY } from '../copy';
 import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
 import { withBase } from '../base';
+import {
+  MAX_VIDEO_BYTES,
+  imageFileToFrame,
+  isVideoFile,
+  prefersReducedMotion,
+  releaseVideoOnUnmount,
+  sampleVideoFrames,
+  type VideoFrame,
+} from '../media';
 
 const U = COPY.upload;
 
@@ -13,6 +22,11 @@ export interface AnalyzeSubmitPayload {
   mimeType: string;
   dataUrl: string;
   previewUrl: string;
+  /** Local object URL of an uploaded clip, played during the scan; previewUrl/dataUrl hold its still frame. */
+  videoUrl?: string;
+  /** Evenly spaced frames from the clip; only these are uploaded, never the video itself. */
+  frames?: VideoFrame[];
+  durationSec?: number | null;
   titleHint: string;
   venue: string;
   note: string;
@@ -61,18 +75,74 @@ export function AnalyzeModal({
   const [titleHint, setTitleHint] = useState('');
   const [venue, setVenue] = useState('');
   const [note, setNote] = useState('');
+  const [video, setVideo] = useState<{ url: string; durationSec: number | null; frames: VideoFrame[] } | null>(null);
+  const [readingVideo, setReadingVideo] = useState(false);
+  const [photoFrame, setPhotoFrame] = useState<VideoFrame | null>(null);
+  const [readingPhoto, setReadingPhoto] = useState(false);
+  const [mediaError, setMediaError] = useState('');
+  // Object URL of the clip on screen; revoked when it is replaced or the sheet is cancelled.
+  const videoUrlRef = useRef<string | null>(null);
 
-  const reset = () => {
+  const dropVideo = (revoke = true) => {
+    if (revoke && videoUrlRef.current) URL.revokeObjectURL(videoUrlRef.current);
+    videoUrlRef.current = null;
+    setVideo(null);
+  };
+
+  const reset = (keepVideo = false) => {
+    dropVideo(!keepVideo);
     setPreviewUrl('');
     setFilename('');
     setTitleHint('');
     setVenue('');
     setNote('');
+    setMediaError('');
+    setReadingVideo(false);
+    setPhotoFrame(null);
+    setReadingPhoto(false);
+  };
+
+  const handleVideo = async (file: File) => {
+    if (file.size > MAX_VIDEO_BYTES) {
+      setMediaError(U.videoTooLarge);
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setReadingVideo(true);
+    try {
+      const sampled = await sampleVideoFrames(url);
+      dropVideo();
+      setPhotoFrame(null);
+      videoUrlRef.current = url;
+      setVideo({ url, durationSec: sampled.durationSec, frames: sampled.frames });
+      setPreviewUrl(sampled.posterDataUrl);
+      setFilename(file.name);
+      setMimeType(file.type || 'video/mp4');
+    } catch {
+      URL.revokeObjectURL(url);
+      setMediaError(U.videoUnsupported);
+    } finally {
+      setReadingVideo(false);
+    }
   };
 
   const handleFile = (file: File) => {
+    setMediaError('');
+    if (isVideoFile(file)) {
+      void handleVideo(file);
+      return;
+    }
+    if (!file.type.startsWith('image/')) return;
+    dropVideo();
     setFilename(file.name);
     setMimeType(file.type || 'image/jpeg');
+    // The photo is read like a one-frame clip, so it gets the same full report.
+    setPhotoFrame(null);
+    setReadingPhoto(true);
+    void imageFileToFrame(file)
+      .then(setPhotoFrame)
+      .catch(() => setPhotoFrame(null))
+      .finally(() => setReadingPhoto(false));
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') setPreviewUrl(reader.result);
@@ -81,6 +151,9 @@ export function AnalyzeModal({
   };
 
   const pickSample = (sample: (typeof SAMPLE_FRAMES)[number]) => {
+    dropVideo();
+    setPhotoFrame(null);
+    setMediaError('');
     setPreviewUrl(sample.photoUrl);
     setFilename(`${sample.id}.jpg`);
     setTitleHint(sample.title);
@@ -96,11 +169,15 @@ export function AnalyzeModal({
       mimeType,
       dataUrl: previewUrl.startsWith('data:') ? previewUrl : '',
       previewUrl,
+      videoUrl: video?.url,
+      frames: video?.frames || (photoFrame ? [photoFrame] : undefined),
+      durationSec: video?.durationSec,
       titleHint,
       venue,
       note,
     });
-    reset();
+    // The clip's object URL now belongs to the scan view (App revokes it when the scan ends).
+    reset(true);
     onOpenChange(false);
   };
 
@@ -138,32 +215,53 @@ export function AnalyzeModal({
                 onDrop={e => {
                   e.preventDefault();
                   const f = e.dataTransfer.files?.[0];
-                  if (f && f.type.startsWith('image/')) handleFile(f);
+                  if (f) handleFile(f);
                 }}
                 onClick={() => fileRef.current?.click()}
               >
                 <input
                   ref={fileRef}
                   type="file"
-                  accept="image/*"
+                  accept="image/*,video/*"
                   style={{ display: 'none' }}
                   onChange={e => {
                     const f = e.target.files?.[0];
                     if (f) handleFile(f);
+                    e.target.value = '';
                   }}
                 />
-                {previewUrl ? (
+                {previewUrl && !readingVideo ? (
                   <>
-                    <img src={previewUrl} alt="" className="analyze-preview-img" />
+                    {video ? (
+                      <video
+                        ref={releaseVideoOnUnmount}
+                        src={video.url}
+                        poster={previewUrl}
+                        className="analyze-preview-img"
+                        muted
+                        loop
+                        playsInline
+                        autoPlay={!prefersReducedMotion()}
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <img src={previewUrl} alt="" className="analyze-preview-img" />
+                    )}
+                    {video && <span className="analyze-media-chip">{U.videoBadge(video.durationSec)}</span>}
                     <span className="analyze-replace-pill">{U.changePhoto}</span>
                   </>
                 ) : (
                   <div className="analyze-drop-empty">
                     <Icon name="camera" />
-                    <span>{U.choosePhoto}</span>
+                    <span>{readingVideo ? U.readingVideo : U.choosePhoto}</span>
                   </div>
                 )}
               </div>
+              {mediaError && (
+                <p className="analyze-media-error" role="alert">
+                  {mediaError}
+                </p>
+              )}
 
               <div className="analyze-samples">
                 <span className="analyze-kicker">{U.quickSampleLabel}</span>
@@ -220,7 +318,7 @@ export function AnalyzeModal({
                 <Dialog.Close render={props => <Button {...(props as any)} variant="ghost" />}>
                   {COPY.dialog.cancel}
                 </Dialog.Close>
-                <Button type="submit" variant="primary" icon="sparkle" disabled={!previewUrl}>
+                <Button type="submit" variant="primary" icon="sparkle" disabled={!previewUrl || readingVideo || readingPhoto}>
                   {U.submit}
                 </Button>
               </div>
