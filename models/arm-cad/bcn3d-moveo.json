@@ -1,0 +1,540 @@
+{
+ "design": "bcn3d-moveo",
+ "name": "BCN3D Moveo",
+ "source": "https://github.com/BCN3D/BCN3D-Moveo",
+ "license": "MIT",
+ "licenseUrl": "https://github.com/BCN3D/BCN3D-Moveo/blob/master/LICENSE",
+ "credit": "BCN3D Moveo by BCN3D Technologies, MIT licence. Assembled from the URDF in moveo_ros by Jesse Weisberg (MIT). Trace grouped, recoloured and exploded it; meshes thinned for the web.",
+ "glbUrl": "/models/arm-cad/bcn3d-moveo.glb",
+ "plateUrl": "/models/arm-cad/bcn3d-moveo-exploded.png",
+ "plateSize": [
+  1024,
+  1536
+ ],
+ "plateExplode": 1,
+ "heightM": 0.613,
+ "note": "Each link is one mesh in this model: its motors, belts and pulleys are inside it, not separate pieces. The base mesh includes the electronics box.",
+ "pieces": [
+  {
+   "id": "base",
+   "name": "Base, electronics box and J1 drive",
+   "drives": [
+    "J1"
+   ],
+   "match": [
+    "base",
+    "base housing",
+    "electronics box",
+    "base rotation",
+    "base drive",
+    "rotary plate",
+    "turntable",
+    "waist",
+    "j1",
+    "articulation 1"
+   ],
+   "triangles": 136910,
+   "anchor": {
+    "x": 0.402,
+    "y": 0.687,
+    "box": {
+     "x0": 0.08,
+     "y0": 0.591,
+     "x1": 0.719,
+     "y1": 0.8
+    },
+    "visiblePx": 399415
+   }
+  },
+  {
+   "id": "shoulder",
+   "name": "Shoulder (two NEMA 23)",
+   "drives": [
+    "J2"
+   ],
+   "match": [
+    "shoulder",
+    "shoulder drive",
+    "shoulder joint",
+    "turret",
+    "j2",
+    "articulation 2"
+   ],
+   "triangles": 94119,
+   "anchor": {
+    "x": 0.289,
+    "y": 0.594,
+    "box": {
+     "x0": 0.224,
+     "y0": 0.519,
+     "x1": 0.358,
+     "y1": 0.664
+    },
+    "visiblePx": 97656
+   }
+  },
+  {
+   "id": "upper",
+   "name": "Upper arm and elbow drive",
+   "drives": [
+    "J3"
+   ],
+   "match": [
+    "upper arm",
+    "lower arm",
+    "elbow",
+    "elbow drive",
+    "j3",
+    "articulation 3"
+   ],
+   "triangles": 75582,
+   "anchor": {
+    "x": 0.333,
+    "y": 0.451,
+    "box": {
+     "x0": 0.228,
+     "y0": 0.36,
+     "x1": 0.438,
+     "y1": 0.539
+    },
+    "visiblePx": 114339
+   }
+  },
+  {
+   "id": "forearm",
+   "name": "Forearm roll",
+   "drives": [
+    "J4"
+   ],
+   "match": [
+    "forearm",
+    "forearm roll",
+    "forearm link",
+    "j4"
+   ],
+   "triangles": 29792,
+   "anchor": {
+    "x": 0.457,
+    "y": 0.33,
+    "box": {
+     "x0": 0.385,
+     "y0": 0.286,
+     "x1": 0.536,
+     "y1": 0.373
+    },
+    "visiblePx": 45880
+   }
+  },
+  {
+   "id": "wrist",
+   "name": "Wrist pitch (NEMA 14)",
+   "drives": [
+    "J5"
+   ],
+   "match": [
+    "wrist",
+    "wrist pitch",
+    "wrist joint",
+    "j5",
+    "articulation 4"
+   ],
+   "triangles": 63741,
+   "anchor": {
+    "x": 0.629,
+    "y": 0.258,
+    "box": {
+     "x0": 0.568,
+     "y0": 0.229,
+     "x1": 0.688,
+     "y1": 0.292
+    },
+    "visiblePx": 27721
+   }
+  },
+  {
+   "id": "hand",
+   "name": "Gripper body and servo",
+   "drives": [],
+   "match": [
+    "gripper body",
+    "gripper base",
+    "flange",
+    "tool flange",
+    "wrist roll",
+    "servo"
+   ],
+   "triangles": 36399,
+   "anchor": {
+    "x": 0.741,
+    "y": 0.224,
+    "box": {
+     "x0": 0.694,
+     "y0": 0.2,
+     "x1": 0.797,
+     "y1": 0.261
+    },
+    "visiblePx": 19111
+   }
+  },
+  {
+   "id": "gripper",
+   "name": "Gripper fingers and gears",
+   "drives": [],
+   "match": [
+    "gripper",
+    "gripper fingers",
+    "fingers",
+    "claw",
+    "end effector",
+    "tool"
+   ],
+   "triangles": 24151,
+   "anchor": {
+    "x": 0.879,
+    "y": 0.258,
+    "box": {
+     "x0": 0.838,
+     "y0": 0.246,
+     "x1": 0.919,
+     "y1": 0.27
+    },
+    "visiblePx": 7062
+   }
+  }
+ ],
+ "print": {
+  "source": "https://github.com/BCN3D/BCN3D-Moveo",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/BCN3D/BCN3D-Moveo/blob/master/LICENSE",
+  "units": "mm",
+  "groups": [
+   {
+    "id": "base",
+    "name": "Articulation 1, base feet and electronics box",
+    "url": "/models/arm-cad/bcn3d-moveo-print/base.zip",
+    "bytes": 13961792,
+    "cad": [
+     "base"
+    ],
+    "parts": [
+     {
+      "file": "1M1.STL",
+      "size": [
+       160,
+       25.5,
+       160
+      ]
+     },
+     {
+      "file": "1M2.STL",
+      "size": [
+       160,
+       65,
+       160
+      ]
+     },
+     {
+      "file": "1M3.STL",
+      "size": [
+       75.3,
+       70,
+       75.3
+      ]
+     },
+     {
+      "file": "Potes.STL",
+      "size": [
+       74.9,
+       80,
+       74.9
+      ]
+     },
+     {
+      "file": "Box.STL",
+      "size": [
+       271.5,
+       88,
+       111
+      ]
+     },
+     {
+      "file": "Fan Module.STL",
+      "size": [
+       95,
+       32,
+       88
+      ]
+     },
+     {
+      "file": "Suport Drivers.STL",
+      "size": [
+       260,
+       10,
+       85
+      ]
+     }
+    ]
+   },
+   {
+    "id": "articulation-2",
+    "name": "Articulation 2 (shoulder) and belt tensioners",
+    "url": "/models/arm-cad/bcn3d-moveo-print/articulation-2.zip",
+    "bytes": 6581322,
+    "cad": [
+     "shoulder"
+    ],
+    "parts": [
+     {
+      "file": "2M1.STL",
+      "size": [
+       160,
+       200,
+       160
+      ]
+     },
+     {
+      "file": "2M2H.STL",
+      "size": [
+       120,
+       47.5,
+       138.5
+      ]
+     },
+     {
+      "file": "2M2M.STL",
+      "size": [
+       120,
+       47.5,
+       138.5
+      ]
+     },
+     {
+      "file": "T2M1BD.stl",
+      "size": [
+       22.2,
+       22,
+       41.5
+      ]
+     },
+     {
+      "file": "T2M1BI.stl",
+      "size": [
+       22.2,
+       22,
+       41.5
+      ]
+     }
+    ]
+   },
+   {
+    "id": "articulation-3",
+    "name": "Articulation 3 (upper arm, elbow)",
+    "url": "/models/arm-cad/bcn3d-moveo-print/articulation-3.zip",
+    "bytes": 2917890,
+    "cad": [
+     "upper",
+     "forearm"
+    ],
+    "parts": [
+     {
+      "file": "3M1.STL",
+      "size": [
+       134.6,
+       190.1,
+       95
+      ]
+     },
+     {
+      "file": "3M2.STL",
+      "size": [
+       175,
+       38.8,
+       95
+      ]
+     },
+     {
+      "file": "3M2C.STL",
+      "size": [
+       175,
+       38.8,
+       95
+      ]
+     },
+     {
+      "file": "T3M1C.stl",
+      "size": [
+       23.5,
+       31.5,
+       19.3
+      ]
+     }
+    ]
+   },
+   {
+    "id": "articulation-4",
+    "name": "Articulation 4 (wrist)",
+    "url": "/models/arm-cad/bcn3d-moveo-print/articulation-4.zip",
+    "bytes": 2952663,
+    "cad": [
+     "wrist",
+     "hand"
+    ],
+    "parts": [
+     {
+      "file": "4M1.STL",
+      "size": [
+       71.9,
+       130,
+       89.1
+      ]
+     },
+     {
+      "file": "4M2.STL",
+      "size": [
+       70,
+       24,
+       76
+      ]
+     },
+     {
+      "file": "4M2C.STL",
+      "size": [
+       70,
+       24,
+       76
+      ]
+     },
+     {
+      "file": "T4M1E.stl",
+      "size": [
+       11.7,
+       22.5,
+       22.9
+      ]
+     }
+    ]
+   },
+   {
+    "id": "covers",
+    "name": "Covers",
+    "url": "/models/arm-cad/bcn3d-moveo-print/covers.zip",
+    "bytes": 420045,
+    "cad": [
+     "shoulder",
+     "upper",
+     "wrist"
+    ],
+    "parts": [
+     {
+      "file": "Tapa 2M1.STL",
+      "size": [
+       63,
+       8,
+       63
+      ]
+     },
+     {
+      "file": "Tapa 3M1.STL",
+      "size": [
+       43,
+       6.3,
+       43
+      ]
+     },
+     {
+      "file": "Tapa 4M1.STL",
+      "size": [
+       38.5,
+       4.6,
+       38.5
+      ]
+     },
+     {
+      "file": "Tapa TBB.STL",
+      "size": [
+       41,
+       5,
+       19.8
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gripper",
+    "name": "Gripper (machine tool)",
+    "url": "/models/arm-cad/bcn3d-moveo-print/gripper.zip",
+    "bytes": 5295550,
+    "cad": [
+     "hand",
+     "gripper"
+    ],
+    "parts": [
+     {
+      "file": "Bottom Plate.STL",
+      "size": [
+       63.2,
+       21,
+       49
+      ]
+     },
+     {
+      "file": "Cilinder.STL",
+      "size": [
+       7,
+       8,
+       7
+      ]
+     },
+     {
+      "file": "Gripper Left.STL",
+      "size": [
+       71.5,
+       18,
+       21
+      ]
+     },
+     {
+      "file": "Gripper Right.STL",
+      "size": [
+       71.5,
+       18,
+       21
+      ]
+     },
+     {
+      "file": "Idol Gear.STL",
+      "size": [
+       59,
+       6,
+       30
+      ]
+     },
+     {
+      "file": "Pivot Arm.STL",
+      "size": [
+       48,
+       6,
+       8
+      ]
+     },
+     {
+      "file": "Servo Gear.STL",
+      "size": [
+       58.9,
+       6,
+       30
+      ]
+     },
+     {
+      "file": "Top Plate.STL",
+      "size": [
+       60,
+       21,
+       49
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

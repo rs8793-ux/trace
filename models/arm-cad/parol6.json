@@ -1,0 +1,797 @@
+{
+  "design": "parol6",
+  "name": "PAROL6",
+  "source": "https://github.com/Source-Robotics/robot_descriptions",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Robot model by Source Robotics, CC BY 4.0. Trace regrouped, recoloured and exploded it; the geometry is unchanged.",
+  "glbUrl": "/models/arm-cad/parol6.glb",
+  "plateUrl": "/models/arm-cad/parol6-exploded.png",
+  "plateSize": [
+    1024,
+    1536
+  ],
+  "plateExplode": 1,
+  "heightM": 0.42,
+  "note": "J4, J5 and J6 motors sit inside the elbow housing, forearm and wrist in the model; they are not separate meshes.",
+  "pieces": [
+    {
+      "id": "base",
+      "name": "Base housing",
+      "drives": [],
+      "match": [
+        "base housing",
+        "base",
+        "electronics case",
+        "main base"
+      ],
+      "triangles": 60312,
+      "anchor": {
+        "x": 0.235,
+        "y": 0.748,
+        "box": {
+          "x0": 0.08,
+          "y0": 0.684,
+          "x1": 0.4,
+          "y1": 0.814
+        },
+        "visiblePx": 176803
+      }
+    },
+    {
+      "id": "j1",
+      "name": "J1 base rotation drive",
+      "drives": [
+        "J1"
+      ],
+      "match": [
+        "base rotation",
+        "base drive",
+        "waist",
+        "turntable drive",
+        "j1"
+      ],
+      "triangles": 22296,
+      "anchor": {
+        "x": 0.452,
+        "y": 0.481,
+        "box": {
+          "x0": 0.412,
+          "y0": 0.441,
+          "x1": 0.483,
+          "y1": 0.52
+        },
+        "visiblePx": 22283
+      }
+    },
+    {
+      "id": "shoulder",
+      "name": "Shoulder turret",
+      "drives": [],
+      "match": [
+        "turret",
+        "shoulder housing",
+        "shoulder structure",
+        "swivel"
+      ],
+      "triangles": 6252,
+      "anchor": {
+        "x": 0.346,
+        "y": 0.594,
+        "box": {
+          "x0": 0.236,
+          "y0": 0.521,
+          "x1": 0.447,
+          "y1": 0.653
+        },
+        "visiblePx": 112062
+      }
+    },
+    {
+      "id": "j2",
+      "name": "J2 shoulder drive",
+      "drives": [
+        "J2"
+      ],
+      "match": [
+        "shoulder drive",
+        "shoulder motor",
+        "shoulder joint motor",
+        "j2"
+      ],
+      "triangles": 23808,
+      "anchor": {
+        "x": 0.171,
+        "y": 0.628,
+        "box": {
+          "x0": 0.107,
+          "y0": 0.586,
+          "x1": 0.24,
+          "y1": 0.671
+        },
+        "visiblePx": 39465
+      }
+    },
+    {
+      "id": "upper",
+      "name": "Upper arm",
+      "drives": [],
+      "match": [
+        "upper arm",
+        "lower arm"
+      ],
+      "triangles": 8112,
+      "anchor": {
+        "x": 0.367,
+        "y": 0.401,
+        "box": {
+          "x0": 0.304,
+          "y0": 0.297,
+          "x1": 0.443,
+          "y1": 0.499
+        },
+        "visiblePx": 117959
+      }
+    },
+    {
+      "id": "j3",
+      "name": "J3 elbow drive",
+      "drives": [
+        "J3"
+      ],
+      "match": [
+        "elbow drive",
+        "elbow motor",
+        "j3"
+      ],
+      "triangles": 24300,
+      "anchor": {
+        "x": 0.172,
+        "y": 0.463,
+        "box": {
+          "x0": 0.108,
+          "y0": 0.425,
+          "x1": 0.234,
+          "y1": 0.503
+        },
+        "visiblePx": 32939
+      }
+    },
+    {
+      "id": "elbow",
+      "name": "Elbow housing",
+      "drives": [
+        "J4"
+      ],
+      "match": [
+        "elbow housing",
+        "elbow part",
+        "elbow joint housing",
+        "forearm roll",
+        "j4"
+      ],
+      "triangles": 2858,
+      "anchor": {
+        "x": 0.361,
+        "y": 0.241,
+        "box": {
+          "x0": 0.274,
+          "y0": 0.186,
+          "x1": 0.436,
+          "y1": 0.294
+        },
+        "visiblePx": 83575
+      }
+    },
+    {
+      "id": "forearm",
+      "name": "Forearm",
+      "drives": [
+        "J5"
+      ],
+      "match": [
+        "forearm",
+        "wrist pitch",
+        "j5"
+      ],
+      "triangles": 7104,
+      "anchor": {
+        "x": 0.577,
+        "y": 0.248,
+        "box": {
+          "x0": 0.441,
+          "y0": 0.209,
+          "x1": 0.719,
+          "y1": 0.301
+        },
+        "visiblePx": 94905
+      }
+    },
+    {
+      "id": "wrist",
+      "name": "Wrist",
+      "drives": [
+        "J6"
+      ],
+      "match": [
+        "wrist",
+        "flange roll",
+        "wrist roll",
+        "j6"
+      ],
+      "triangles": 23444,
+      "anchor": {
+        "x": 0.752,
+        "y": 0.283,
+        "box": {
+          "x0": 0.688,
+          "y0": 0.247,
+          "x1": 0.822,
+          "y1": 0.318
+        },
+        "visiblePx": 44474
+      }
+    },
+    {
+      "id": "flange",
+      "name": "Tool flange",
+      "drives": [],
+      "match": [
+        "tool flange",
+        "flange"
+      ],
+      "triangles": 1146,
+      "anchor": {
+        "x": 0.893,
+        "y": 0.31,
+        "box": {
+          "x0": 0.867,
+          "y0": 0.285,
+          "x1": 0.919,
+          "y1": 0.336
+        },
+        "visiblePx": 13071
+      }
+    }
+  ],
+  "print": {
+    "source": "https://github.com/PCrnjak/PAROL6-Desktop-robot-arm",
+    "license": "CERN-OHL-S-2.0",
+    "licenseUrl": "https://ohwr.org/cern_ohl_s_v2.txt",
+    "units": "mm",
+    "groups": [
+      {
+        "id": "base",
+        "name": "Base and electronics case",
+        "url": "/models/arm-cad/parol6-print/base.zip",
+        "bytes": 7712325,
+        "cad": [
+          "base"
+        ],
+        "parts": [
+          {
+            "file": "Electronics_case_v1_1.STL",
+            "size": [
+              109,
+              59.8,
+              130.5
+            ]
+          },
+          {
+            "file": "J1_bottom_lid.STL",
+            "size": [
+              62.3,
+              62.8,
+              5
+            ]
+          },
+          {
+            "file": "fan_cover.STL",
+            "size": [
+              53,
+              59.8,
+              22.5
+            ]
+          },
+          {
+            "file": "lid_electronics.STL",
+            "size": [
+              105.4,
+              107.1,
+              10.3
+            ]
+          },
+          {
+            "file": "main_base_blocker.STL",
+            "size": [
+              118,
+              107,
+              70.5
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shoulder",
+        "name": "Shoulder turret and J1 drive",
+        "url": "/models/arm-cad/parol6-print/shoulder.zip",
+        "bytes": 5128938,
+        "cad": [
+          "shoulder",
+          "j1"
+        ],
+        "parts": [
+          {
+            "file": "J1_backplate.STL",
+            "size": [
+              46,
+              7,
+              46
+            ]
+          },
+          {
+            "file": "J1_belt_cover_rework.STL",
+            "size": [
+              114.9,
+              179.9,
+              20
+            ]
+          },
+          {
+            "file": "J1_rotation_shaft.STL",
+            "size": [
+              35,
+              40.7,
+              35
+            ]
+          },
+          {
+            "file": "J1_turret_motor_holder.STL",
+            "size": [
+              55.5,
+              20,
+              55
+            ]
+          },
+          {
+            "file": "J1_turret_rework_blocker.STL",
+            "size": [
+              113.5,
+              174.5,
+              75
+            ]
+          },
+          {
+            "file": "J1_wires_cover_rework.STL",
+            "size": [
+              8.8,
+              105.8,
+              6.5
+            ]
+          },
+          {
+            "file": "J2_limit_switch_cover.STL",
+            "size": [
+              40.3,
+              21.1,
+              5
+            ]
+          },
+          {
+            "file": "J2_stopper_block.STL",
+            "size": [
+              39.5,
+              46.1,
+              11.2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "upper-arm",
+        "name": "Upper arm, J2 and J3 pulleys",
+        "url": "/models/arm-cad/parol6-print/upper-arm.zip",
+        "bytes": 22475141,
+        "cad": [
+          "upper",
+          "j2",
+          "j3"
+        ],
+        "parts": [
+          {
+            "file": "38_pulley_J3.STL",
+            "size": [
+              40,
+              40,
+              37.6
+            ]
+          },
+          {
+            "file": "42_pulley.STL",
+            "size": [
+              15.6,
+              41,
+              41
+            ]
+          },
+          {
+            "file": "J2_bearing_backplate.STL",
+            "size": [
+              47,
+              5.8,
+              47
+            ]
+          },
+          {
+            "file": "J2_cover.STL",
+            "size": [
+              60,
+              12,
+              60
+            ]
+          },
+          {
+            "file": "J2_shaft.STL",
+            "size": [
+              35,
+              47.8,
+              35
+            ]
+          },
+          {
+            "file": "J3_limit_switch_cover.STL",
+            "size": [
+              40.4,
+              32.3,
+              7
+            ]
+          },
+          {
+            "file": "Upper_arm.STL",
+            "size": [
+              102,
+              230.7,
+              28
+            ]
+          },
+          {
+            "file": "Upper_arm_cover.STL",
+            "size": [
+              101.4,
+              157.7,
+              16.7
+            ]
+          },
+          {
+            "file": "Upper_arm_wires_cover.STL",
+            "size": [
+              39.3,
+              33,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "elbow",
+        "name": "Elbow housing (J4)",
+        "url": "/models/arm-cad/parol6-print/elbow.zip",
+        "bytes": 6430471,
+        "cad": [
+          "elbow"
+        ],
+        "parts": [
+          {
+            "file": "Elbow_lid_1.STL",
+            "size": [
+              64.5,
+              66.7,
+              8
+            ]
+          },
+          {
+            "file": "Elbow_lid_2.STL",
+            "size": [
+              48,
+              28.6,
+              2.7
+            ]
+          },
+          {
+            "file": "Elbow_part.STL",
+            "size": [
+              64.5,
+              102,
+              107.2
+            ]
+          },
+          {
+            "file": "J4_bearing_backplate.STL",
+            "size": [
+              38,
+              38,
+              5.5
+            ]
+          },
+          {
+            "file": "J4_limiter.STL",
+            "size": [
+              10.3,
+              11.7,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "id": "forearm",
+        "name": "Forearm (J5) and pulleys",
+        "url": "/models/arm-cad/parol6-print/forearm.zip",
+        "bytes": 13298134,
+        "cad": [
+          "forearm"
+        ],
+        "parts": [
+          {
+            "file": "HTD3_48_J5_pulley.STL",
+            "size": [
+              45,
+              45,
+              26.3
+            ]
+          },
+          {
+            "file": "J4_output_pulley.STL",
+            "size": [
+              45,
+              45,
+              60.3
+            ]
+          },
+          {
+            "file": "J5_belt_lid.STL",
+            "size": [
+              121,
+              57,
+              15.3
+            ]
+          },
+          {
+            "file": "J5_electronics_lid.STL",
+            "size": [
+              50.3,
+              71.4,
+              37.7
+            ]
+          },
+          {
+            "file": "J5_part.STL",
+            "size": [
+              133.8,
+              71.4,
+              74
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wrist",
+        "name": "Wrist (J6)",
+        "url": "/models/arm-cad/parol6-print/wrist.zip",
+        "bytes": 5326601,
+        "cad": [
+          "wrist",
+          "flange"
+        ],
+        "parts": [
+          {
+            "file": "wrist.STL",
+            "size": [
+              57,
+              54.1,
+              81
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "mechanics": {
+    "glbUrl": "/models/arm-cad/parol6-mechanics.glb",
+    "note": "Belts, pulleys, bearings and the J4–J6 motors are modelled by Trace from the PAROL6 parts list at their real sizes, on the joint axes of the official model; how far along each axis they sit is estimated.",
+    "items": [
+      {
+        "id": "j1-pulley-96",
+        "name": "J1 96-tooth pulley (printed)",
+        "host": "shoulder",
+        "joint": "J1"
+      },
+      {
+        "id": "j1-pulley-15",
+        "name": "J1 15-tooth pulley",
+        "host": "shoulder",
+        "joint": "J1"
+      },
+      {
+        "id": "j1-belt",
+        "name": "J1 belt HTD3 396, 6 mm",
+        "host": "shoulder",
+        "joint": "J1"
+      },
+      {
+        "id": "j1-thrust",
+        "name": "AXK3552 thrust bearing",
+        "host": "shoulder",
+        "joint": "J1"
+      },
+      {
+        "id": "j1-bearing-a",
+        "name": "NSK HR32907J bearing",
+        "host": "shoulder",
+        "joint": "J1"
+      },
+      {
+        "id": "j1-bearing-b",
+        "name": "NSK HR32907J bearing",
+        "host": "shoulder",
+        "joint": "J1"
+      },
+      {
+        "id": "j2-bearing-a",
+        "name": "NSK HR32907J bearing",
+        "host": "upper",
+        "joint": "J2"
+      },
+      {
+        "id": "j2-bearing-b",
+        "name": "NSK HR32907J bearing",
+        "host": "upper",
+        "joint": "J2"
+      },
+      {
+        "id": "j3-pulley-42",
+        "name": "J3 42-tooth pulley (printed)",
+        "host": "upper",
+        "joint": "J3"
+      },
+      {
+        "id": "j3-pulley-38",
+        "name": "J3 38-tooth pulley (printed)",
+        "host": "upper",
+        "joint": "J3"
+      },
+      {
+        "id": "j3-belt",
+        "name": "J3 belt HTD3 342, 6 mm",
+        "host": "upper",
+        "joint": "J3"
+      },
+      {
+        "id": "j3-bearing-a",
+        "name": "NSK HR32906J bearing",
+        "host": "elbow",
+        "joint": "J3"
+      },
+      {
+        "id": "j3-bearing-b",
+        "name": "NSK HR32906J bearing",
+        "host": "elbow",
+        "joint": "J3"
+      },
+      {
+        "id": "j4-pulley-48",
+        "name": "J4 48-tooth pulley (printed)",
+        "host": "elbow",
+        "joint": "J4"
+      },
+      {
+        "id": "j4-pulley-12",
+        "name": "J4 12-tooth pulley",
+        "host": "elbow",
+        "joint": "J4"
+      },
+      {
+        "id": "j4-belt",
+        "name": "J4 belt HTD3 201, 6 mm",
+        "host": "elbow",
+        "joint": "J4"
+      },
+      {
+        "id": "j4-motor",
+        "name": "J4 motor 17HS16-2004S1 (40 mm)",
+        "host": "elbow",
+        "joint": "J4"
+      },
+      {
+        "id": "j4-motor-stack",
+        "name": "J4 motor stator",
+        "host": "elbow",
+        "joint": "J4"
+      },
+      {
+        "id": "j4-motor-shaft",
+        "name": "J4 motor shaft",
+        "host": "elbow",
+        "joint": "J4"
+      },
+      {
+        "id": "j5-pulley-48",
+        "name": "J5 48-tooth pulley (printed)",
+        "host": "forearm",
+        "joint": "J5"
+      },
+      {
+        "id": "j5-pulley-12",
+        "name": "J5 12-tooth pulley",
+        "host": "forearm",
+        "joint": "J5"
+      },
+      {
+        "id": "j5-belt",
+        "name": "J5 belt HTD3 246, 6 mm",
+        "host": "forearm",
+        "joint": "J5"
+      },
+      {
+        "id": "j5-motor",
+        "name": "J5 motor 17HS16-2004S1 (40 mm)",
+        "host": "forearm",
+        "joint": "J5"
+      },
+      {
+        "id": "j5-motor-stack",
+        "name": "J5 motor stator",
+        "host": "forearm",
+        "joint": "J5"
+      },
+      {
+        "id": "j5-motor-shaft",
+        "name": "J5 motor shaft",
+        "host": "forearm",
+        "joint": "J5"
+      },
+      {
+        "id": "j4-bearing-a",
+        "name": "NSK HR32906J bearing",
+        "host": "forearm",
+        "joint": "J4"
+      },
+      {
+        "id": "j4-bearing-b",
+        "name": "NSK HR32906J bearing",
+        "host": "forearm",
+        "joint": "J4"
+      },
+      {
+        "id": "j5-bearing",
+        "name": "NSK HR32906J bearing",
+        "host": "wrist",
+        "joint": "J5"
+      },
+      {
+        "id": "j6-motor",
+        "name": "J6 motor 17HS08-1004S (20 mm)",
+        "host": "wrist",
+        "joint": "J6"
+      },
+      {
+        "id": "j6-motor-stack",
+        "name": "J6 motor stator",
+        "host": "wrist",
+        "joint": "J6"
+      },
+      {
+        "id": "j6-gearbox",
+        "name": "J6 gearbox EG17-G10 (10:1)",
+        "host": "wrist",
+        "joint": "J6"
+      },
+      {
+        "id": "j6-gearbox-shaft",
+        "name": "J6 gearbox output",
+        "host": "wrist",
+        "joint": "J6"
+      }
+    ]
+  }
+}
